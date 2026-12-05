@@ -5,7 +5,8 @@
 // - did: cosa ha fatto Remo per il cliente.
 // - anchor: l'unico link descrittivo verso il sito del cliente (oltre al link con il nome del sito).
 type L = { en: string; it: string };
-export interface Rank { kw: string; pos: number; vol: number; url: string }
+// by: 'remo' = posizione rilevata da Remo con una ricerca su Google; altrimenti dato Semrush (con volume e pagina)
+export interface Rank { kw: string; pos: number; vol?: number; url?: string; by?: 'remo' }
 export interface Detail {
   db?: string; // database Semrush usato (paese)
   ranks?: Rank[];
@@ -19,14 +20,17 @@ export const details: Record<string, Detail> = {
     db: 'Italia',
     ranks: [
       { kw: 'noleggio auto sassari', pos: 1, vol: 1000, url: 'https://www.rg-rent.com/' },
-      { kw: 'sassari noleggio furgoni', pos: 1, vol: 390, url: 'https://www.rg-rent.com/' },
-      { kw: 'noleggio furgoni a sassari', pos: 1, vol: 170, url: 'https://www.rg-rent.com/' },
-      { kw: 'furgone noleggio sassari', pos: 1, vol: 70, url: 'https://www.rg-rent.com/' },
+      { kw: 'noleggio furgone sassari', pos: 1, by: 'remo' },
+      { kw: 'noleggio furgoni a lungo termine sassari', pos: 1, by: 'remo' },
+      { kw: 'noleggio furgoni sassari senza carta di credito', pos: 1, by: 'remo' },
+      { kw: 'offerte noleggio furgoni sassari', pos: 1, by: 'remo' },
+      { kw: 'noleggio furgoni alghero senza carta di credito', pos: 1, by: 'remo' },
+      { kw: 'noleggio furgoni olbia senza carta di credito', pos: 1, by: 'remo' },
       { kw: 'noleggio furgoni sardegna', pos: 3, vol: 110, url: 'https://www.rg-rent.com/' },
-      { kw: 'autonoleggio sassari', pos: 4, vol: 480, url: 'https://www.rg-rent.com/' },
-      { kw: 'noleggio furgoni sassari', pos: 4, vol: 390, url: 'https://www.rg-rent.com/autonoleggio-lancia-ypsilon-5-porte' },
-      { kw: 'noleggio furgone senza carta di credito', pos: 4, vol: 260, url: 'https://www.rg-rent.com/' },
-      { kw: 'noleggio porto torres', pos: 5, vol: 110, url: 'https://www.rg-rent.com/noleggio-furgone-porto-torres' },
+      { kw: 'noleggio furgoni alghero', pos: 5, by: 'remo' },
+      { kw: 'noleggio furgoni olbia', pos: 5, by: 'remo' },
+      { kw: 'noleggio furgone alghero aeroporto', pos: 6, by: 'remo' },
+      { kw: 'noleggio furgone olbia aeroporto', pos: 7, by: 'remo' },
     ],
     did: {
       en: ['Website rebuilt around the searches people actually make', 'Local SEO for Sassari, Olbia, Alghero and Porto Torres', 'Google Business Profile fixed, starting from the wrong address', 'Ongoing management of site and Maps profile'],
@@ -37,15 +41,17 @@ export const details: Record<string, Detail> = {
   'luxury-boat-sardinia': {
     db: 'Italia',
     ranks: [
-      { kw: 'luxury boat', pos: 1, vol: 110, url: 'https://www.luxuryboat.it/' },
-      { kw: 'noleggio gommoni stintino', pos: 3, vol: 390, url: 'https://www.luxuryboat.it/' },
+      { kw: 'la vita carceraria all’asinara', pos: 1, by: 'remo' },
+      { kw: 'flora e fauna dell’asinara', pos: 2, by: 'remo' },
+      { kw: 'sentieri dell’asinara', pos: 2, by: 'remo' },
+      { kw: 'noleggio gommoni stintino', pos: 3, by: 'remo' },
       { kw: 'pirata barbarossa', pos: 3, vol: 320, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
-      { kw: 'pirata barba rossa', pos: 3, vol: 260, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
-      { kw: 'noleggio gommone stintino', pos: 3, vol: 210, url: 'https://www.luxuryboat.it/' },
-      { kw: 'noleggio barche stintino', pos: 3, vol: 110, url: 'https://www.luxuryboat.it/' },
-      { kw: 'stintino noleggio gommoni', pos: 4, vol: 320, url: 'https://www.luxuryboat.it/' },
-      { kw: 'bivacco dell’asinara', pos: 5, vol: 90, url: 'https://www.luxuryboat.it/trekking-asinara' },
-      { kw: 'pirata rosso', pos: 5, vol: 90, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
+      { kw: 'escursioni in gommone asinara', pos: 4, by: 'remo' },
+      { kw: 'escursioni asinara mezza giornata', pos: 4, by: 'remo' },
+      { kw: 'asinara catamarano giornata intera', pos: 4, by: 'remo' },
+      { kw: 'informazioni sull’asinara', pos: 4, by: 'remo' },
+      { kw: 'escursioni asinara catamarano', pos: 5, by: 'remo' },
+      { kw: 'guida per il Parco Nazionale dell’Asinara', pos: 6, by: 'remo' },
     ],
     did: {
       en: ['Website rebuilt from scratch', 'Google Maps profile created from nothing', 'Stories about Asinara — the prison, the pirate Barbarossa, trekking — that bring curious travellers to the tours'],
@@ -56,14 +62,16 @@ export const details: Record<string, Detail> = {
   'remo-scano-indian-music': {
     db: 'Italia',
     ranks: [
-      { kw: 'strumenti musicali indiani', pos: 2, vol: 140, url: 'https://www.remoscano.it/strumenti-musicali' },
+      { kw: 'lezioni di musica indiana', pos: 1, by: 'remo' },
+      { kw: 'corsi di musica indiana', pos: 1, by: 'remo' },
+      { kw: 'che cos’è l’alap', pos: 1, by: 'remo' },
+      { kw: 'il sitar', pos: 1, by: 'remo' },
+      { kw: 'esercizi musica indiana', pos: 1, by: 'remo' },
+      { kw: 'lezioni di sitar', pos: 2, by: 'remo' },
+      { kw: 'strumenti musicali indiani', pos: 2, by: 'remo' },
+      { kw: 'strumenti musicali dell’india', pos: 2, by: 'remo' },
+      { kw: 'storia della musica indiana', pos: 2, by: 'remo' },
       { kw: 'rabab', pos: 3, vol: 110, url: 'https://www.remoscano.it/rabab' },
-      { kw: 'strumenti indiani', pos: 4, vol: 210, url: 'https://www.remoscano.it/strumenti-musicali' },
-      { kw: 'strumenti musica indiana', pos: 4, vol: 170, url: 'https://www.remoscano.it/strumenti-musicali' },
-      { kw: 'sarod', pos: 4, vol: 140, url: 'https://www.remoscano.it/sarod' },
-      { kw: 'santoor', pos: 4, vol: 110, url: 'https://www.remoscano.it/santur' },
-      { kw: 'strumento musicale indiano', pos: 5, vol: 170, url: 'https://www.remoscano.it/strumenti-musicali' },
-      { kw: 'strumento indiano a corde', pos: 5, vol: 110, url: 'https://www.remoscano.it/strumenti-musicali' },
     ],
     did: {
       en: ['In-depth guides to 84 Indian instruments: history, making, technique and role', 'Exercises, history chapters and raga sheets', 'A dictionary of more than 700 Indian music terms', 'Students find the school while looking for information — no ads'],
@@ -72,6 +80,14 @@ export const details: Record<string, Detail> = {
     anchor: { en: 'online sitar and Indian music lessons', it: 'lezioni online di sitar e musica indiana' },
   },
   'kitesurfing-brazil': {
+    ranks: [
+      { kw: 'kitesurfing lesson in brazil', pos: 1, by: 'remo' },
+      { kw: 'downwind lessons in brazil', pos: 1, by: 'remo' },
+      { kw: 'strapless lessons for beginners in brazil', pos: 1, by: 'remo' },
+      { kw: 'twintip lessons for beginners in brazil', pos: 1, by: 'remo' },
+      { kw: 'kitesurfing lesson for beginners in brazil', pos: 4, by: 'remo' },
+      { kw: 'guajirù bed & breakfast for kitesurfing', pos: 6, by: 'remo' },
+    ],
     targets: ['kitesurfing brazil', 'kitesurf course for beginners brazil', 'ilha do guajiru kitesurf', 'windfoil brazil', 'kite pousada'],
     did: {
       en: ['English website for a kite guest house', 'Pages built around beginner courses and related sports like windfoil', 'Rooms, gear and Italian cooking presented as one experience'],
@@ -101,7 +117,15 @@ export const details: Record<string, Detail> = {
   },
   'ranu-giuliana-rais': {
     db: 'Italia',
-    ranks: [{ kw: 'ojos de dios', pos: 6, vol: 170, url: 'https://www.giulianarais.com/corsi-e-laboratori-di-tessitura-in-sardegna/laboratori-creativi/ojos-de-dios' }],
+    ranks: [
+      { kw: 'lezioni di tessitura in sardegna', pos: 1, by: 'remo' },
+      { kw: 'laboratori creativi di tessitura sardegna', pos: 1, by: 'remo' },
+      { kw: 'corso di tessitura a telaio sardegna', pos: 1, by: 'remo' },
+      { kw: 'corso di tessitura a telaio sassari', pos: 1, by: 'remo' },
+      { kw: 'lezioni di tessitura sassari', pos: 2, by: 'remo' },
+      { kw: 'laboratori di tessitura in sardegna', pos: 2, by: 'remo' },
+      { kw: 'laboratori di tessitura sassari', pos: 4, by: 'remo' },
+    ],
     targets: ['corsi di tessitura sardegna', 'tessitura sarda', 'tappeti sardi fatti a mano'],
     did: {
       en: ['Website for a Sardinian weaving artisan', 'Courses and creative workshops, also for children', 'A textile dictionary that keeps the craft’s words alive'],

@@ -42,10 +42,14 @@ const n = projects.length;
     }
     stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
     stage.addEventListener('pointerleave', () => { hover = false; });
-    stage.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); });
+    // il puntatore viene "catturato" solo quando si trascina davvero:
+    // un semplice clic deve arrivare al link della scheda
+    let pid = -1;
+    stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; dragging = true; lastX = e.clientX; moved = 0; pid = e.pointerId; });
     stage.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
+      if (!dragging || e.pointerId !== pid) return;
       const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+      if (moved > 6 && !stage.hasPointerCapture(pid)) stage.setPointerCapture(pid);
       angle += dx * 0.25; vel = dx * 6;
     });
     // trackpad: scorrimento orizzontale con due dita (lo scorrimento verticale resta alla pagina)
@@ -58,7 +62,7 @@ const n = projects.length;
       clearTimeout(wheelTimer);
       wheelTimer = window.setTimeout(() => { dragging = false; }, 140);
     }, { passive: false });
-    const end = () => { dragging = false; };
+    const end = () => { dragging = false; if (pid >= 0 && stage.hasPointerCapture(pid)) stage.releasePointerCapture(pid); };
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
     // dopo un trascinamento il rilascio non deve aprire il link
     stage.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
