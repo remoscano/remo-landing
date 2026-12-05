@@ -1,0 +1,85 @@
+---
+// Anello 3D che ruota da solo con tutti i lavori.
+// Si ferma quando passi sopra con il mouse, si può trascinare (anche col dito),
+// e con "riduci movimento" attivo diventa una griglia statica.
+import DotSphere from './DotSphere.astro';
+import { projects } from '../data/projects';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const n = projects.length;
+---
+<div class="stage" data-ring>
+  <div class="ring" style={`--n:${n}`}>
+    {projects.map((p, i) => (
+      <a class="item" href={p.url} rel="noopener" target="_blank" style={`--i:${i}`}
+         aria-label={`${p.name} — ${t[lang].visit}`} draggable="false">
+        <div class="vis"><DotSphere hue={p.hue} seed={i + 3} size={200} count={420} /></div>
+        <p class="label">{p.sector[lang]}</p>
+        <h3>{p.name}</h3>
+        <p class="desc">{p.text[lang]}</p>
+        <p class="host">{new URL(p.url).hostname.replace(/^www\./, '')} ↗</p>
+      </a>
+    ))}
+  </div>
+  <p class="tip" aria-hidden="true">{lang === 'en' ? 'Drag to explore' : 'Trascina per esplorare'}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ring]').forEach((stage) => {
+    const ring = stage.querySelector<HTMLElement>('.ring')!;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { stage.classList.add('static'); return; }
+    let angle = 0, vel = 0, dragging = false, hover = false, lastX = 0, moved = 0, visible = false, last = performance.now();
+    const AUTO = -6; // gradi al secondo
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); requestAnimationFrame(tick); } }).observe(stage);
+    function tick(now: number) {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      if (!dragging) {
+        vel += ((hover ? 0 : AUTO) - vel) * Math.min(1, dt * 2.5);
+        angle += vel * dt;
+      }
+      ring.style.setProperty('--a', `${angle}deg`);
+      if (visible) requestAnimationFrame(tick);
+    }
+    stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    stage.addEventListener('pointerleave', () => { hover = false; });
+    stage.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+      angle += dx * 0.25; vel = dx * 6;
+    });
+    const end = () => { dragging = false; };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    // dopo un trascinamento il rilascio non deve aprire il link
+    stage.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+</script>
+
+<style>
+  .stage{--w:260px;--r:540px;position:relative;height:560px;perspective:1600px;perspective-origin:50% 30%;
+    overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .stage:active{cursor:grabbing}
+  .ring{position:absolute;left:50%;top:40px;width:var(--w);margin-left:calc(var(--w) / -2);
+    transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg))}
+  .item{position:absolute;inset:0 auto auto 0;width:var(--w);display:grid;gap:8px;padding:14px 14px 20px;border-radius:24px;
+    background:rgba(255,255,255,.82);text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 30px 60px -40px rgba(60,40,120,.35);
+    transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));transition:background .4s}
+  .item:hover{background:#fff}
+  .vis{aspect-ratio:1/0.8;border-radius:16px;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(80% 80% at 50% 40%, #fff, var(--bg2))}
+  .vis :global(svg){width:78%;height:auto;pointer-events:none}
+  .label{margin-top:6px;font-size:11px}
+  h3{font-size:22px;letter-spacing:-.025em;line-height:1.1}
+  .desc{font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .host{font-size:13px;color:var(--muted)}
+  .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  @media (max-width:760px){.stage{--w:220px;--r:430px;height:520px;perspective:1100px}}
+  /* senza animazioni: griglia semplice */
+  .static{height:auto;perspective:none;mask-image:none;cursor:auto;overflow:visible}
+  .static .ring{position:static;margin:0;width:auto;transform:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .static .item{position:static;width:auto;transform:none}
+  .static .tip{display:none}
+</style>

@@ -2,9 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRing from '../components/ProjectRing.astro';
 import { services } from '../data/services';
-import { projects } from '../data/projects';
 import { routes, t, CAL_URL, type Lang } from '../i18n/ui';
 import { postUrl } from '../i18n/posts';
 
@@ -28,7 +27,7 @@ const c = {
     end: { label: '04 — Found', title: 'Be seen.<br><em>Truly.</em>', copy: 'A 30-minute conversation. No pitch, no pressure — an honest look at where you are.' },
     svcTitle: 'Three ways to <em>work together</em>',
     workTitle: 'Sites that <em>get found</em>',
-    workLead: 'Retreats, boats, craft, schools, music. Small businesses with something real to say — built to be understood by people, Google and AI.',
+    workLead: 'Eleven sites: retreats, boats, craft, schools, music. Small businesses with something real to say — built to be understood by people, Google and AI.',
     insTitle: 'Notes on search, AI and <em>clarity</em>',
   },
   it: {
@@ -44,7 +43,7 @@ const c = {
     end: { label: '04 — Trovato', title: 'Fatti vedere.<br><em>Davvero.</em>', copy: 'Una conversazione di 30 minuti. Niente vendita, niente pressione: uno sguardo onesto su dove sei.' },
     svcTitle: 'Tre modi per <em>lavorare insieme</em>',
     workTitle: 'Siti che si <em>fanno trovare</em>',
-    workLead: 'Ritiri, barche, artigianato, scuole, musica. Piccole attività con qualcosa di vero da dire, costruite per essere capite da persone, Google e AI.',
+    workLead: 'Undici siti: ritiri, barche, artigianato, scuole, musica. Piccole attività con qualcosa di vero da dire, costruite per essere capite da persone, Google e AI.',
     insTitle: 'Note su ricerca, AI e <em>chiarezza</em>',
   },
 }[lang];
@@ -106,10 +105,8 @@ const ld = [{
           <div><h2 class="h2" set:html={c.workTitle} /><p class="lead">{c.workLead}</p></div>
           <a class="link" href={routes.work[lang]}>{L.seeWork} →</a>
         </div>
-        <div class="work">
-          {projects.slice(0, 6).map((p, i) => <ProjectCard p={p} lang={lang} i={i} />)}
-        </div>
       </div>
+      <ProjectRing lang={lang} />
     </section>
 
     {posts.length > 0 && (
@@ -163,15 +160,14 @@ const ld = [{
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
   .head .lead{margin-top:18px}
   .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .post{display:grid;gap:14px;align-content:start;padding:30px;border-radius:28px;background:rgba(255,255,255,.7);text-decoration:none;
     transition:transform .5s,background .5s}
   .post:hover{transform:translateY(-4px);background:#fff}
   .post p:not(.label){color:var(--ink2);font-size:15.5px}
-  @media (max-width:980px){.svc,.work,.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  @media (max-width:980px){.svc,.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
   @media (max-width:760px){
-    .svc,.work,.posts{grid-template-columns:minmax(0,1fr)}
+    .svc,.posts{grid-template-columns:minmax(0,1fr)}
     .chapter .foot{flex-direction:column;align-items:flex-start}
     .right{text-align:left}
     .hint{display:none}
