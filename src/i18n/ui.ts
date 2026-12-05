@@ -3,15 +3,15 @@ export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'con
 
 export const CAL_URL = 'https://cal.com/remoscano';
 
-// Percorsi di ogni pagina nelle due lingue (gli URL italiani sono in italiano, per la SEO)
+// Percorsi di ogni pagina nelle due lingue. L'italiano è la lingua principale (senza prefisso), l'inglese sta sotto /en/.
 export const routes: Record<PageKey, Record<Lang, string>> = {
-  home: { en: '/', it: '/it/' },
-  services: { en: '/services/', it: '/it/servizi/' },
-  work: { en: '/work/', it: '/it/lavori/' },
-  insights: { en: '/insights/', it: '/it/articoli/' },
-  about: { en: '/about/', it: '/it/chi-sono/' },
-  contact: { en: '/contact/', it: '/it/contatti/' },
-  checkup: { en: '/free-check-up/', it: '/it/check-up-gratuito/' },
+  home: { it: '/', en: '/en/' },
+  services: { it: '/servizi/', en: '/en/services/' },
+  work: { it: '/lavori/', en: '/en/work/' },
+  insights: { it: '/articoli/', en: '/en/insights/' },
+  about: { it: '/chi-sono/', en: '/en/about/' },
+  contact: { it: '/contatti/', en: '/en/contact/' },
+  checkup: { it: '/check-up-gratuito/', en: '/en/free-check-up/' },
 };
 
 export const nav: PageKey[] = ['services', 'work', 'insights', 'about'];

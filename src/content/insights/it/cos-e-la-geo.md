@@ -41,4 +41,4 @@ Ogni volta che faccio questo lavoro con un cliente, il passo più difficile è i
 
 È questo che intendo con farsi trovare, dentro e fuori.
 
-*Vuoi sapere come gli assistenti AI descrivono oggi la tua attività? L'[Audit di Visibilità AI](/it/servizi/) parte proprio da lì.*
+*Vuoi sapere come gli assistenti AI descrivono oggi la tua attività? L'[Audit di Visibilità AI](/servizi/) parte proprio da lì.*

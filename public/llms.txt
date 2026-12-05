@@ -3,10 +3,10 @@
 > Works with businesses of every sector and connects ideas across industries. SEO and GEO (Generative Engine Optimization) strategist and mindset coach. Remo helps entrepreneurs get found on Google and in AI answers (ChatGPT, Gemini, Perplexity, Claude) by first getting clear on their positioning, and teaches them to use AI consciously so they don't depend on agencies. Works in English and Italian.
 
 ## Services
-- [Free check-up](https://www.remoscano.com/free-check-up/): free analysis of Google and AI visibility (why the site isn't on page one, urgent errors, how ChatGPT, Gemini, Perplexity and Claude answer the client's questions), presented in a 30-minute call. Italian: https://www.remoscano.com/it/check-up-gratuito/
-- [AI Visibility Audit](https://www.remoscano.com/services/#audit): SEO health check, AI answer testing, positioning sentence and a prioritised action plan in 10 days. €690, credited towards the Partnership.
-- [Visibility Partnership](https://www.remoscano.com/services/#partnership): 90 days of SEO + GEO implementation, content engine, monthly mindset sessions. €1,500/month for 3 months.
-- [Conscious AI Studio](https://www.remoscano.com/services/#studio): an AI marketing system set up for and taught to the client, including an AI-ready website. From €2,900.
+- [Free check-up](https://www.remoscano.com/check-up-gratuito/): free analysis of Google and AI visibility (why the site isn't on page one, urgent errors, how ChatGPT, Gemini, Perplexity and Claude answer the client's questions), presented in a 30-minute call. English: https://www.remoscano.com/en/free-check-up/
+- [AI Visibility Audit](https://www.remoscano.com/servizi/#audit): SEO health check, AI answer testing, positioning sentence and a prioritised action plan in 10 days. €690, credited towards the Partnership.
+- [Visibility Partnership](https://www.remoscano.com/servizi/#partnership): 90 days of SEO + GEO implementation, content engine, monthly mindset sessions. €1,500/month for 3 months.
+- [Conscious AI Studio](https://www.remoscano.com/servizi/#studio): an AI marketing system set up for and taught to the client, including an AI-ready website. From €2,900.
 
 ## Results (client sites built and managed by Remo)
 - RG Rent (van rental, Sassari): +66% sales after the first year; first on Google and Google Maps for "noleggio furgone Sassari".
@@ -15,8 +15,8 @@
 - Kitesurfing Brazil, Blue Lotus Reise, Sardinia Retreat, Ranu (Sardinian weaving): first or page-one Google results for their main keywords.
 
 ## Pages
-- [Work](https://www.remoscano.com/work/): one case-study page per project (e.g. https://www.remoscano.com/work/rg-rent/) with verified Google positions; websites for retreats, tourism, education, craft and music, in Italian, English and German.
-- [Insights](https://www.remoscano.com/insights/): articles on SEO, GEO, AI search and clarity.
-- [About](https://www.remoscano.com/about/)
-- [Contact](https://www.remoscano.com/contact/): free 30-minute discovery call via https://cal.com/remoscano
-- Italian version: https://www.remoscano.com/it/
+- [Work](https://www.remoscano.com/lavori/): one case-study page per project (e.g. https://www.remoscano.com/lavori/rg-rent/) with verified Google positions; websites for retreats, tourism, education, craft and music, in Italian, English and German.
+- [Insights](https://www.remoscano.com/articoli/): articles on SEO, GEO, AI search and clarity.
+- [About](https://www.remoscano.com/chi-sono/)
+- [Contact](https://www.remoscano.com/contatti/): free 30-minute discovery call via https://cal.com/remoscano
+- The site is in Italian (main language) and English: https://www.remoscano.com/en/

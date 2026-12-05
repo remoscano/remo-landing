@@ -44,7 +44,7 @@ const baseLd = {
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {Object.entries(alt).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p!, site).href} />)}
-  {alt.en && <link rel="alternate" hreflang="x-default" href={new URL(alt.en, site).href} />}
+  {alt.it && <link rel="alternate" hreflang="x-default" href={new URL(alt.it, site).href} />}
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />

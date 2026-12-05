@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import PostView from '../../../views/PostView.astro';
-import { postSlug } from '../../../i18n/posts';
+import PostView from '../../views/PostView.astro';
+import { postSlug } from '../../i18n/posts';
 export async function getStaticPaths() {
   const posts = await getCollection('insights', (p) => p.data.lang === 'it' && !p.data.draft);
   return posts.map((post) => ({ params: { slug: postSlug(post) }, props: { post } }));

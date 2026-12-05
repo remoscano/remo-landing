@@ -5,13 +5,13 @@ export default defineConfig({
   site: 'https://www.remoscano.com',
   trailingSlash: 'always',
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'it'],
+    defaultLocale: 'it',
+    locales: ['it', 'en'],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', it: 'it' } },
+      i18n: { defaultLocale: 'it', locales: { it: 'it', en: 'en' } },
     }),
   ],
 });

@@ -13,7 +13,7 @@ export interface Project {
   result?: { en: string; it: string };
 }
 
-export const projectUrl = (p: { slug: string }, lang: 'en' | 'it') => (lang === 'en' ? `/work/${p.slug}/` : `/it/lavori/${p.slug}/`);
+export const projectUrl = (p: { slug: string }, lang: 'en' | 'it') => (lang === 'en' ? `/en/work/${p.slug}/` : `/lavori/${p.slug}/`);
 
 export const projects: Project[] = [
   {

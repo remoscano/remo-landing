@@ -1,1 +1,9 @@
 /sitemap.xml /sitemap-index.xml 301
+/it/* /:splat 301
+/it / 301
+/services/ /en/services/ 301
+/work/* /en/work/:splat 301
+/insights/* /en/insights/:splat 301
+/about/ /en/about/ 301
+/contact/ /en/contact/ 301
+/free-check-up/ /en/free-check-up/ 301
