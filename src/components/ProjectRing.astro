@@ -22,7 +22,7 @@ const n = projects.length;
       </a>
     ))}
   </div>
-  <p class="tip" aria-hidden="true">{lang === 'en' ? 'Drag to explore' : 'Trascina per esplorare'}</p>
+  <p class="tip" aria-hidden="true">{lang === 'en' ? 'Drag or swipe to explore' : 'Trascina o scorri per esplorare'}</p>
 </div>
 
 <script>
@@ -49,6 +49,16 @@ const n = projects.length;
       const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
       angle += dx * 0.25; vel = dx * 6;
     });
+    // trackpad: scorrimento orizzontale con due dita (lo scorrimento verticale resta alla pagina)
+    let wheelTimer = 0;
+    stage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      dragging = true;
+      angle -= e.deltaX * 0.08; vel = -e.deltaX * 2.5;
+      clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => { dragging = false; }, 140);
+    }, { passive: false });
     const end = () => { dragging = false; };
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
     // dopo un trascinamento il rilascio non deve aprire il link
@@ -57,9 +67,9 @@ const n = projects.length;
 </script>
 
 <style>
-  .stage{--w:260px;--r:540px;position:relative;height:560px;perspective:1600px;perspective-origin:50% 30%;
-    overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
-    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .stage{--w:clamp(290px, 24vw, 400px);--r:max(560px, 62vw);position:relative;height:600px;perspective:2400px;perspective-origin:50% 30%;
+    overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none;
+    mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
   .stage:active{cursor:grabbing}
   .ring{position:absolute;left:50%;top:40px;width:var(--w);margin-left:calc(var(--w) / -2);
     transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg))}
@@ -72,7 +82,7 @@ const n = projects.length;
     background:radial-gradient(80% 80% at 50% 40%, #fff, var(--bg2))}
   .vis :global(svg){width:78%;height:auto;pointer-events:none}
   .label{margin-top:6px;font-size:11px}
-  h3{font-size:22px;letter-spacing:-.025em;line-height:1.1}
+  h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.025em;line-height:1.1}
   .desc{font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .host{font-size:13px;color:var(--muted)}
   .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--muted)}
