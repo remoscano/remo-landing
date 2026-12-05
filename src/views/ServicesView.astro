@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { services } from '../data/services';
-import { t, CAL_URL, routes, type Lang } from '../i18n/ui';
+import { t, routes, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = t[lang];
@@ -15,7 +15,7 @@ const c = {
     lead: 'I work alone, on purpose: fewer clients, more attention. Every project starts from the same question — what do you stand for? — and ends with you being understood by people, Google and AI.',
     steps: 'How it <em>works</em>',
     s: [
-      ['Discovery call', '30 minutes. I ask the questions no one else asks, and we see if I can help.'],
+      ['Free check-up', 'I analyse your Google and AI visibility for free and walk you through it in a 30-minute call.'],
       ['Clarity', 'We write your positioning in one precise sentence. Everything else is built on it.'],
       ['Build', 'SEO, GEO, content and AI workflows — aligned with who you actually are.'],
       ['Independence', 'You get the data, the system and the know-how. You stop depending on anyone, me included.'],
@@ -34,7 +34,7 @@ const c = {
     lead: 'Lavoro da solo, per scelta: meno clienti, più attenzione. Ogni progetto parte dalla stessa domanda, cosa rappresenti?, e finisce con te capito da persone, Google e AI.',
     steps: 'Come <em>funziona</em>',
     s: [
-      ['Call conoscitiva', '30 minuti. Faccio le domande che nessuno fa, e vediamo se posso aiutarti.'],
+      ['Check-up gratuito', 'Analizzo gratis la tua visibilità su Google e nelle AI e te la presento in una call di 30 minuti.'],
       ['Chiarezza', 'Scriviamo il tuo posizionamento in una frase precisa. Tutto il resto si costruisce su quella.'],
       ['Costruzione', 'SEO, GEO, contenuti e flussi AI, allineati con chi sei davvero.'],
       ['Indipendenza', 'Ricevi i dati, il sistema e le competenze. Non dipendi più da nessuno, nemmeno da me.'],
@@ -72,7 +72,7 @@ const ld = [
       </div>
     </div></section>
     <section class="band cta"><div class="wrap reveal">
-      <a class="btn" href={CAL_URL} rel="noopener">{L.book} →</a>
+      <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
     </div></section>
   </main>
 </Base>

@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'it';
-export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact';
+export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact' | 'checkup';
 
 export const CAL_URL = 'https://cal.com/remoscano';
 
@@ -11,6 +11,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   insights: { en: '/insights/', it: '/it/articoli/' },
   about: { en: '/about/', it: '/it/chi-sono/' },
   contact: { en: '/contact/', it: '/it/contatti/' },
+  checkup: { en: '/free-check-up/', it: '/it/check-up-gratuito/' },
 };
 
 export const nav: PageKey[] = ['services', 'work', 'insights', 'about'];
@@ -22,10 +23,11 @@ export const t = {
     insights: 'Insights',
     about: 'About',
     contact: 'Contact',
+    checkup: 'Free check-up',
     book: 'Book a discovery call',
     switchTo: 'Italiano',
     tagline: 'SEO · GEO · Conscious AI',
-    footer: 'Visibility for conscious entrepreneurs. Built without an agency, with AI used on purpose.',
+    footer: 'Visibility for businesses of every kind — inside and out. Built without an agency, with AI used on purpose.',
     readMore: 'Read',
     allInsights: 'All insights',
     visit: 'Visit site',
@@ -39,10 +41,11 @@ export const t = {
     insights: 'Articoli',
     about: 'Chi sono',
     contact: 'Contatti',
+    checkup: 'Check-up gratuito',
     book: 'Prenota una call conoscitiva',
     switchTo: 'English',
     tagline: 'SEO · GEO · AI consapevole',
-    footer: 'Visibilità per imprenditori consapevoli. Senza agenzie, con un uso intenzionale dell’AI.',
+    footer: 'Visibilità per attività di ogni tipo, dentro e fuori. Senza agenzie, con un uso intenzionale dell’AI.',
     readMore: 'Leggi',
     allInsights: 'Tutti gli articoli',
     visit: 'Visita il sito',

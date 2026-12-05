@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { CAL_URL, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Fonti dei valori di mercato (verificate a dicembre 2026):
+// - Milano Finanza: audit SEO 1.000–4.000 € una tantum
+// - GTM 80/20 (ottobre 2026): audit GEO/AI da consulente 1.500–5.000 $
+const c = {
+  en: {
+    title: 'Free SEO & AI visibility check-up | Remo Scano',
+    desc: 'Find out why you are not first on Google and whether ChatGPT, Gemini, Perplexity and Claude recommend you. A free check-up — the first part of an analysis agencies charge from €1,000.',
+    cta: 'Request it', label: 'Free check-up', h: 'Find out why<br>you’re not <em>first.</em>',
+    lead: 'I look at your site the way Google and AI assistants do, and tell you plainly what’s holding you back — and what to fix first.',
+    valueT: 'What it’s <em>worth</em>',
+    value: [
+      ['€1,000–4,000', 'what an agency usually charges for an SEO audit'],
+      ['$1,500–5,000', 'what consultants charge for an AI visibility audit'],
+      ['€0', 'what you pay me for the first part of that work'],
+    ],
+    valueNote: 'The check-up isn’t the full audit — it’s the part that tells you where you stand and what matters most. Just by getting in touch, you already save money: even if we never work together, you keep the results.',
+    sources: 'Market ranges: Milano Finanza (SEO audit), GTM 80/20, 2026 (AI visibility audit).',
+    getT: 'What you <em>get</em>',
+    get: [
+      ['On Google', ['Why your site isn’t on page one for the searches that matter', 'The 3 most urgent errors on your site, if there are any', 'What the businesses ranking above you do differently']],
+      ['In AI answers', ['5 questions your clients would ask, tested on ChatGPT, Gemini, Perplexity and Claude', 'Who gets recommended instead of you — and why', 'What’s missing for AI assistants to cite you']],
+    ],
+    howT: 'How it <em>works</em>',
+    how: [['Two minutes', 'Fill in the form and pick a time for a call.'], ['I analyse', 'Before the call I study your site, Google and the AI answers.'], ['30-minute call', 'I walk you through the results. You keep a written summary.']],
+    formT: 'Request your <em>check-up</em>',
+    f: { name: 'Your name', email: 'Email', site: 'Website', siteHint: 'e.g. yourbusiness.com', what: 'What do you offer, and to whom?', whatHint: 'e.g. yoga retreats in Sardinia for teachers', where: 'Where do you work? (optional)', send: 'Continue and choose a time →' },
+    formNote: 'No commitment. No newsletter you didn’t ask for. Your details go only into the booking.',
+    faqT: 'Why is it free?',
+    faq: 'Because I work with few people and I want to meet them first. If after the check-up you want to go further, the full AI Visibility Audit costs €690 — and it’s credited if you continue with the Partnership. If not, the results are yours.',
+  },
+  it: {
+    title: 'Check-up gratuito di visibilità SEO e AI | Remo Scano',
+    desc: 'Scopri perché non sei primo su Google e se ChatGPT, Gemini, Perplexity e Claude ti consigliano. Un check-up gratuito: la prima parte di un’analisi che le agenzie fanno pagare da 1.000 €.',
+    cta: 'Richiedilo', label: 'Check-up gratuito', h: 'Scopri perché<br>non sei <em>primo.</em>',
+    lead: 'Guardo il tuo sito come lo guardano Google e gli assistenti AI, e ti dico con parole semplici cosa ti frena e cosa sistemare per primo.',
+    valueT: 'Quanto <em>vale</em>',
+    value: [
+      ['1.000–4.000 €', 'quanto fa pagare di solito un’agenzia per un audit SEO'],
+      ['1.500–5.000 $', 'quanto chiedono i consulenti per un audit di visibilità AI'],
+      ['0 €', 'quanto paghi tu per la prima parte di quel lavoro'],
+    ],
+    valueNote: 'Il check-up non è l’audit completo: è la parte che ti dice dove sei e cosa conta di più. Già contattandomi risparmi: anche se non lavoreremo mai insieme, i risultati restano tuoi.',
+    sources: 'Valori di mercato: Milano Finanza (audit SEO), GTM 80/20, 2026 (audit di visibilità AI).',
+    getT: 'Cosa <em>ricevi</em>',
+    get: [
+      ['Su Google', ['Perché il tuo sito non è in prima pagina per le ricerche che contano', 'I 3 errori più urgenti sul sito, se ci sono', 'Cosa fanno di diverso le attività che ti stanno davanti']],
+      ['Nelle risposte delle AI', ['5 domande dei tuoi clienti, provate su ChatGPT, Gemini, Perplexity e Claude', 'Chi viene consigliato al posto tuo, e perché', 'Cosa manca perché gli assistenti AI ti citino']],
+    ],
+    howT: 'Come <em>funziona</em>',
+    how: [['Due minuti', 'Compili il modulo e scegli l’orario della call.'], ['Analizzo', 'Prima della call studio il tuo sito, Google e le risposte delle AI.'], ['Call di 30 minuti', 'Ti mostro i risultati. Ti resta un riepilogo scritto.']],
+    formT: 'Richiedi il tuo <em>check-up</em>',
+    f: { name: 'Il tuo nome', email: 'Email', site: 'Sito web', siteHint: 'es. latuaattivita.it', what: 'Cosa offri, e a chi?', whatHint: 'es. ritiri yoga in Sardegna per insegnanti', where: 'Dove lavori? (facoltativo)', send: 'Continua e scegli l’orario →' },
+    formNote: 'Nessun impegno. Nessuna newsletter non richiesta. I tuoi dati finiscono solo nella prenotazione.',
+    faqT: 'Perché è gratis?',
+    faq: 'Perché lavoro con poche persone e voglio conoscerle prima. Se dopo il check-up vuoi andare avanti, l’Audit di Visibilità AI completo costa 690 €, ed è scalato se prosegui con il Percorso. Se no, i risultati restano tuoi.',
+  },
+}[lang];
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Service', name: c.label, description: c.desc,
+  provider: { '@id': `${Astro.site!.origin}/#remo` }, url: new URL(routes.checkup[lang], Astro.site).href,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+}];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="checkup" jsonLd={ld}>
+  <main>
+    <PageHero label={c.label} title={c.h} lead={c.lead} hue={38}>
+      <a class="btn go" href="#form">{c.cta} ↓</a>
+    </PageHero>
+
+    <section class="band value"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.valueT} />
+      <div class="vgrid">
+        {c.value.map(([n, l], i) => (
+          <div class:list={['v reveal', { free: i === 2 }]}><p class="n">{n}</p><p>{l}</p></div>
+        ))}
+      </div>
+      <p class="lead vnote reveal">{c.valueNote}</p>
+      <p class="src">{c.sources}</p>
+    </div></section>
+
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.getT} />
+      <div class="gget">
+        {c.get.map(([t, items]) => (
+          <div class="g reveal"><h3 class="h3">{t}</h3><ul>{(items as string[]).map((x) => <li>{x}</li>)}</ul></div>
+        ))}
+      </div>
+    </div></section>
+
+    <section class="band"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.howT} />
+      <ol class="steps">{c.how.map(([h, p], i) => <li class="reveal"><span class="k">{i + 1}</span><h3 class="h3">{h}</h3><p>{p}</p></li>)}</ol>
+    </div></section>
+
+    <section class="band warmband" id="form"><div class="wrap fwrap">
+      <div>
+        <h2 class="h2" set:html={c.formT} />
+        <div class="why"><h3 class="h3">{c.faqT}</h3><p>{c.faq}</p></div>
+      </div>
+      <form class="form" data-cal={CAL_URL} data-lang={lang}>
+        <label>{c.f.name}<input name="name" required autocomplete="name" /></label>
+        <label>{c.f.email}<input name="email" type="email" required autocomplete="email" /></label>
+        <label>{c.f.site}<input name="site" required inputmode="url" autocomplete="url" placeholder={c.f.siteHint} /></label>
+        <label>{c.f.what}<textarea name="what" required rows="3" placeholder={c.f.whatHint}></textarea></label>
+        <label>{c.f.where}<input name="where" /></label>
+        <button class="btn" type="submit">{c.f.send}</button>
+        <p class="fnote">{c.formNote}</p>
+      </form>
+    </div></section>
+  </main>
+</Base>
+
+<script>
+  // Il modulo apre la prenotazione su Cal.com con i dati già compilati:
+  // Remo riceve sito e attività nelle note della prenotazione.
+  const form = document.querySelector<HTMLFormElement>('form.form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) ?? '').trim();
+    const en = form.dataset.lang === 'en';
+    const notes = (en ? 'Free check-up request' : 'Richiesta check-up gratuito') +
+      `\n${en ? 'Website' : 'Sito'}: ${v('site')}\n${en ? 'What they offer' : 'Cosa offre'}: ${v('what')}` +
+      (v('where') ? `\n${en ? 'Where' : 'Dove'}: ${v('where')}` : '');
+    const url = new URL(form.dataset.cal!);
+    url.searchParams.set('name', v('name'));
+    url.searchParams.set('email', v('email'));
+    url.searchParams.set('notes', notes);
+    window.location.href = url.toString();
+  });
+</script>
+
+<style>
+  .go{margin-top:30px}
+  .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,52px)}
+  .v{padding:30px;border-radius:28px;background:rgba(255,255,255,.75);display:grid;gap:10px;align-content:start}
+  .v .n{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+  .v p:not(.n){color:var(--ink2);font-size:15.5px}
+  .free{background:var(--ink);color:#fff}
+  .free p:not(.n){color:#cfcbd8}
+  .free .n{background:linear-gradient(135deg,#fff4dc,#f3c27d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .vnote{margin-top:34px;max-width:760px}
+  .src{margin-top:14px;font-size:13px;color:var(--muted)}
+  .gget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,52px)}
+  .g{padding:32px;border-radius:28px;background:rgba(255,255,255,.75)}
+  .g ul{list-style:none;margin-top:16px;display:grid}
+  .g li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative;color:var(--ink2)}
+  .g li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,52px)}
+  .steps li{display:grid;gap:10px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
+  .steps p{color:var(--ink2)}
+  .k{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
+  .warmband{background:linear-gradient(var(--bg),var(--warm))}
+  .fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+  .why{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:12px}
+  .why p{color:var(--ink2)}
+  .form{display:grid;gap:16px;padding:clamp(24px,3vw,36px);border-radius:28px;background:#fff;box-shadow:0 30px 60px -40px rgba(60,40,120,.35)}
+  label{display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+  input,textarea{font:inherit;font-size:16px;color:var(--ink);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);min-height:48px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--lilac);outline-offset:1px;background:#fff}
+  .form .btn{justify-self:start;border:0;cursor:pointer;font:inherit;font-size:16px;margin-top:6px}
+  .fnote{font-size:13px;color:var(--muted)}
+  @media (max-width:860px){.vgrid,.gget,.steps,.fwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
