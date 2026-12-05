@@ -1,5 +1,6 @@
 // Dettagli delle pagine progetto.
 // - ranks: posizioni verificate su Semrush (dicembre 2026). Solo dati reali: aggiornali quando rifai il controllo.
+//   In pagina compaiono solo le ricerche nei primi 5 posti, massimo 10.
 // - targets: ricerche su cui il sito è costruito (senza posizione dichiarata).
 // - did: cosa ha fatto Remo per il cliente.
 // - anchor: l'unico link descrittivo verso il sito del cliente (oltre al link con il nome del sito).
@@ -23,10 +24,9 @@ export const details: Record<string, Detail> = {
       { kw: 'furgone noleggio sassari', pos: 1, vol: 70, url: 'https://www.rg-rent.com/' },
       { kw: 'noleggio furgoni sardegna', pos: 3, vol: 110, url: 'https://www.rg-rent.com/' },
       { kw: 'autonoleggio sassari', pos: 4, vol: 480, url: 'https://www.rg-rent.com/' },
+      { kw: 'noleggio furgoni sassari', pos: 4, vol: 390, url: 'https://www.rg-rent.com/autonoleggio-lancia-ypsilon-5-porte' },
       { kw: 'noleggio furgone senza carta di credito', pos: 4, vol: 260, url: 'https://www.rg-rent.com/' },
       { kw: 'noleggio porto torres', pos: 5, vol: 110, url: 'https://www.rg-rent.com/noleggio-furgone-porto-torres' },
-      { kw: 'noleggio furgoni olbia', pos: 6, vol: 320, url: 'https://www.rg-rent.com/noleggio-furgone-olbia' },
-      { kw: 'noleggio furgoni alghero', pos: 7, vol: 110, url: 'https://www.rg-rent.com/copia-di-home' },
     ],
     did: {
       en: ['Website rebuilt around the searches people actually make', 'Local SEO for Sassari, Olbia, Alghero and Porto Torres', 'Google Business Profile fixed, starting from the wrong address', 'Ongoing management of site and Maps profile'],
@@ -37,14 +37,15 @@ export const details: Record<string, Detail> = {
   'luxury-boat-sardinia': {
     db: 'Italia',
     ranks: [
+      { kw: 'luxury boat', pos: 1, vol: 110, url: 'https://www.luxuryboat.it/' },
       { kw: 'noleggio gommoni stintino', pos: 3, vol: 390, url: 'https://www.luxuryboat.it/' },
-      { kw: 'noleggio gommone stintino', pos: 3, vol: 210, url: 'https://www.luxuryboat.it/' },
-      { kw: 'stintino noleggio gommoni', pos: 4, vol: 320, url: 'https://www.luxuryboat.it/' },
-      { kw: 'escursioni asinara da stintino prezzi', pos: 6, vol: 140, url: 'https://www.luxuryboat.it/escursioni-asinara-visite-guidate' },
       { kw: 'pirata barbarossa', pos: 3, vol: 320, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
-      { kw: 'carceri asinara', pos: 6, vol: 880, url: 'https://www.luxuryboat.it/la-vita-carceraria-all-asinara' },
-      { kw: 'cascata dell’asinara', pos: 7, vol: 480, url: 'https://www.luxuryboat.it/trekking-asinara' },
-      { kw: 'carcere asinara', pos: 8, vol: 1900, url: 'https://www.luxuryboat.it/la-vita-carceraria-all-asinara' },
+      { kw: 'pirata barba rossa', pos: 3, vol: 260, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
+      { kw: 'noleggio gommone stintino', pos: 3, vol: 210, url: 'https://www.luxuryboat.it/' },
+      { kw: 'noleggio barche stintino', pos: 3, vol: 110, url: 'https://www.luxuryboat.it/' },
+      { kw: 'stintino noleggio gommoni', pos: 4, vol: 320, url: 'https://www.luxuryboat.it/' },
+      { kw: 'bivacco dell’asinara', pos: 5, vol: 90, url: 'https://www.luxuryboat.it/trekking-asinara' },
+      { kw: 'pirata rosso', pos: 5, vol: 90, url: 'https://www.luxuryboat.it/il-pirata-barbarossa-e-il-castellaccio' },
     ],
     did: {
       en: ['Website rebuilt from scratch', 'Google Maps profile created from nothing', 'Stories about Asinara — the prison, the pirate Barbarossa, trekking — that bring curious travellers to the tours'],
@@ -60,11 +61,9 @@ export const details: Record<string, Detail> = {
       { kw: 'strumenti indiani', pos: 4, vol: 210, url: 'https://www.remoscano.it/strumenti-musicali' },
       { kw: 'strumenti musica indiana', pos: 4, vol: 170, url: 'https://www.remoscano.it/strumenti-musicali' },
       { kw: 'sarod', pos: 4, vol: 140, url: 'https://www.remoscano.it/sarod' },
+      { kw: 'santoor', pos: 4, vol: 110, url: 'https://www.remoscano.it/santur' },
       { kw: 'strumento musicale indiano', pos: 5, vol: 170, url: 'https://www.remoscano.it/strumenti-musicali' },
-      { kw: 'ghazal', pos: 6, vol: 260, url: 'https://www.remoscano.it/gazal-o-ghazal' },
-      { kw: 'qawwali', pos: 6, vol: 210, url: 'https://www.remoscano.it/kavval-qawwal' },
-      { kw: 'strumento indiano', pos: 7, vol: 260, url: 'https://www.remoscano.it/strumenti-musicali' },
-      { kw: 'sarangi', pos: 9, vol: 170, url: 'https://www.remoscano.it/sarangi' },
+      { kw: 'strumento indiano a corde', pos: 5, vol: 110, url: 'https://www.remoscano.it/strumenti-musicali' },
     ],
     did: {
       en: ['In-depth guides to 84 Indian instruments: history, making, technique and role', 'Exercises, history chapters and raga sheets', 'A dictionary of more than 700 Indian music terms', 'Students find the school while looking for information — no ads'],
