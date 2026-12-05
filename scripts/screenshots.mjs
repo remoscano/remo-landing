@@ -10,6 +10,7 @@ const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, d
 let ok = 0;
 for (const s of sites) {
   if (only && only.length && !only.includes(s.slug)) continue;
+  if (s.manual && !(only && only.includes(s.slug))) { console.log('skip (manual)', s.slug); continue; }
   const page = await ctx.newPage();
   try {
     await page.goto(s.url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});

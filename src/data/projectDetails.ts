@@ -67,8 +67,8 @@ export const details: Record<string, Detail> = {
       { kw: 'sarangi', pos: 9, vol: 170, url: 'https://www.remoscano.it/sarangi' },
     ],
     did: {
-      en: ['A library of in-depth guides on Indian instruments', 'Exercises, history chapters and raga sheets', 'A dictionary of Indian music terms', 'Students find the school while looking for information — no ads'],
-      it: ['Una biblioteca di schede approfondite sugli strumenti indiani', 'Esercizi, capitoli di storia e schede dei raga', 'Un dizionario dei termini della musica indiana', 'Gli studenti trovano la scuola mentre cercano informazioni, senza pubblicità'],
+      en: ['In-depth guides to 84 Indian instruments: history, making, technique and role', 'Exercises, history chapters and raga sheets', 'A dictionary of more than 700 Indian music terms', 'Students find the school while looking for information — no ads'],
+      it: ['Schede approfondite su 84 strumenti indiani: storia, costruzione, tecnica e ruolo', 'Esercizi, capitoli di storia e schede dei raga', 'Un dizionario con oltre 700 termini della musica indiana', 'Gli studenti trovano la scuola mentre cercano informazioni, senza pubblicità'],
     },
     anchor: { en: 'online sitar and Indian music lessons', it: 'lezioni online di sitar e musica indiana' },
   },

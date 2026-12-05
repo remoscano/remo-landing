@@ -9,7 +9,9 @@
   },
   {
     "slug": "remo-scano-indian-music",
-    "url": "https://www.remoscano.it"
+    "url": "https://www.remoscano.it",
+    "manual": true,
+    "note": "Immagine scelta da Remo: il processo automatico non la sovrascrive"
   },
   {
     "slug": "kitesurfing-brazil",
