@@ -15,9 +15,9 @@ for (const s of sites) {
     await page.goto(s.url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
     await page.waitForTimeout(4000);
     // chiude i banner dei cookie più comuni, se presenti
-    for (const name of ['Accetta', 'Accetta tutto', 'Accept', 'Accept All', 'Akzeptieren', 'Alle akzeptieren', 'OK', 'Got it']) {
+    for (const name of ['Accetta tutti', 'Accetta tutto', 'Accetta', 'Accept all', 'Accept All', 'Accept', 'Alle akzeptieren', 'Akzeptieren', 'OK', 'Got it']) {
       const b = page.getByRole('button', { name, exact: true });
-      if ((await b.count().catch(() => 0)) > 0) { await b.first().click({ timeout: 2000 }).catch(() => {}); break; }
+      if ((await b.count().catch(() => 0)) > 0) { await b.first().click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(2500); break; }
     }
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `src/assets/work/${s.slug}.jpg`, type: 'jpeg', quality: 82 });
