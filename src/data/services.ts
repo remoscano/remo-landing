@@ -1,5 +1,5 @@
 // L'offerta: tre prodotti chiari, pensati per un consulente che lavora da solo.
-// price: null = da definire (sul sito appare "su richiesta"). Remo: inserisci qui i prezzi.
+// Prezzi: modificali qui. price: null = sul sito appare "su richiesta".
 type L = { en: string; it: string };
 export interface Service {
   id: string;
@@ -20,7 +20,7 @@ export const services: Service[] = [
       en: 'Find out how Google and AI assistants see you today — and the exact steps to be recommended tomorrow.',
       it: 'Scopri come ti vedono oggi Google e gli assistenti AI, e i passi precisi per essere consigliato domani.',
     },
-    price: null,
+    price: { en: '€690 · one-off', it: '690 € · una tantum' },
     includes: {
       en: [
         'SEO health check: technical, content, authority',
@@ -40,8 +40,8 @@ export const services: Service[] = [
       ],
     },
     forWhom: {
-      en: 'For businesses that want a clear picture before investing.',
-      it: 'Per chi vuole un quadro chiaro prima di investire.',
+      en: 'Fully credited if you continue with the Partnership within 30 days.',
+      it: 'Scalato interamente se prosegui con il Percorso entro 30 giorni.',
     },
   },
   {
@@ -84,7 +84,7 @@ export const services: Service[] = [
       en: 'Your own AI marketing system, set up for you and taught to you — so you stop depending on agencies.',
       it: 'Il tuo sistema di marketing con l’AI, impostato per te e insegnato a te: così smetti di dipendere dalle agenzie.',
     },
-    price: null,
+    price: { en: 'From €2,900 · one-off', it: 'Da 2.900 € · una tantum' },
     includes: {
       en: [
         'A fast, AI-ready website you own (or a rebuild of yours)',
