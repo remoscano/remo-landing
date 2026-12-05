@@ -1,0 +1,42 @@
+/*
+VOICE   calmo, essenziale, luminoso — uno studio, non un'agenzia
+IDEA    una sfera di luce: fuori come ti vedono, dentro chi sei
+PICTURE particelle iridescenti che diventano sfera e poi luce calda
+COLOUR  bianco nebbia, inchiostro quasi nero, iridescenza lilla-cielo, oro caldo
+TYPE    Inter Tight per tutto, Instrument Serif corsivo per una parola sola
+*/
+:root{
+  --bg:#f7f6f3; --bg2:#efedf2; --paper:#fff; --ink:#16151a; --ink2:#3b3842; --muted:#6f6b78;
+  --line:rgba(22,21,26,.1); --warm:#fbf1e2; --gold:#c9852e; --lilac:#8f80eb; --sky:#78a8f2; --rose:#eb8fc7;
+  --sans:"Inter Tight", system-ui, -apple-system, sans-serif; --serif:"Instrument Serif", Georgia, serif;
+  --pad:clamp(20px,4vw,48px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+em,.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+.display{font-size:clamp(46px,8.4vw,128px);line-height:.95}
+.h2{font-size:clamp(36px,5.2vw,72px)}
+.h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.08}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink2);max-width:640px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(72px,11vw,150px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;
+  text-decoration:none;font-size:15px;transition:transform .3s,box-shadow .3s;min-height:44px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(120,80,30,.18)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.link{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .3s}
+.link:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:4px}
+.iris{background:
+  radial-gradient(60% 70% at 20% 10%, rgba(143,128,235,.18), transparent 60%),
+  radial-gradient(50% 60% at 85% 20%, rgba(120,168,242,.16), transparent 60%),
+  radial-gradient(60% 60% at 60% 90%, rgba(235,143,199,.12), transparent 60%), var(--bg)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services } from '../data/services';
+import { t, CAL_URL, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const c = {
+  en: {
+    title: 'Services — AI Visibility Audit, SEO & GEO partnership | Remo Scano',
+    desc: 'Three clear offers: an AI Visibility Audit, a 90-day SEO + GEO partnership, and a Conscious AI Studio that teaches you to run your marketing yourself.',
+    label: 'Services', h: 'Clear offers.<br><em>No agency.</em>',
+    lead: 'I work alone, on purpose: fewer clients, more attention. Every project starts from the same question — what do you stand for? — and ends with you being understood by people, Google and AI.',
+    steps: 'How it <em>works</em>',
+    s: [
+      ['Discovery call', '30 minutes. I ask the questions no one else asks, and we see if I can help.'],
+      ['Clarity', 'We write your positioning in one precise sentence. Everything else is built on it.'],
+      ['Build', 'SEO, GEO, content and AI workflows — aligned with who you actually are.'],
+      ['Independence', 'You get the data, the system and the know-how. You stop depending on anyone, me included.'],
+    ],
+    faqT: 'Questions', faq: [
+      ['What is GEO?', 'Generative Engine Optimization: the work of being understood, trusted and cited by AI assistants like ChatGPT, Gemini, Perplexity and Claude — not only ranked by Google.'],
+      ['Do I need a new website?', 'Not always. The Audit tells you. When a rebuild makes sense, I build fast, AI-ready sites you fully own.'],
+      ['Why the mindset sessions?', 'Because visibility starts with clarity. Positioning that doesn’t come from you won’t hold — not with clients, not with algorithms.'],
+      ['Which languages?', 'I work in Italian and English, and I’ve built sites in German too.'],
+    ],
+  },
+  it: {
+    title: 'Servizi — Audit di Visibilità AI, SEO e GEO | Remo Scano',
+    desc: 'Tre offerte chiare: un Audit di Visibilità AI, un percorso SEO + GEO di 90 giorni e uno Studio AI Consapevole che ti insegna a gestire il marketing da solo.',
+    label: 'Servizi', h: 'Offerte chiare.<br><em>Nessuna agenzia.</em>',
+    lead: 'Lavoro da solo, per scelta: meno clienti, più attenzione. Ogni progetto parte dalla stessa domanda, cosa rappresenti?, e finisce con te capito da persone, Google e AI.',
+    steps: 'Come <em>funziona</em>',
+    s: [
+      ['Call conoscitiva', '30 minuti. Faccio le domande che nessuno fa, e vediamo se posso aiutarti.'],
+      ['Chiarezza', 'Scriviamo il tuo posizionamento in una frase precisa. Tutto il resto si costruisce su quella.'],
+      ['Costruzione', 'SEO, GEO, contenuti e flussi AI, allineati con chi sei davvero.'],
+      ['Indipendenza', 'Ricevi i dati, il sistema e le competenze. Non dipendi più da nessuno, nemmeno da me.'],
+    ],
+    faqT: 'Domande', faq: [
+      ['Cos’è la GEO?', 'Generative Engine Optimization: il lavoro per essere capiti, ritenuti affidabili e citati dagli assistenti AI come ChatGPT, Gemini, Perplexity e Claude, non solo posizionati su Google.'],
+      ['Mi serve un sito nuovo?', 'Non sempre. Te lo dice l’Audit. Quando ha senso rifarlo, costruisco siti veloci e pronti per l’AI, interamente tuoi.'],
+      ['Perché le sessioni di mindset?', 'Perché la visibilità parte dalla chiarezza. Un posizionamento che non nasce da te non regge: né con i clienti, né con gli algoritmi.'],
+      ['In che lingue lavori?', 'Lavoro in italiano e in inglese, e ho realizzato siti anche in tedesco.'],
+    ],
+  },
+}[lang];
+const ld = [
+  ...services.map((s) => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], description: s.promise[lang],
+    provider: { '@id': `${Astro.site!.origin}/#remo` }, url: new URL(`${routes.services[lang]}#${s.id}`, Astro.site).href })),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="services" jsonLd={ld}>
+  <main>
+    <PageHero label={c.label} title={c.h} lead={c.lead} hue={255} />
+    <section class="band"><div class="wrap cards">
+      {services.map((s, i) => <ServiceCard s={s} lang={lang} full featured={i === 1} />)}
+    </div></section>
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.steps} />
+      <ol class="steps">
+        {c.s.map(([h, p], i) => <li class="reveal"><span class="n">{i + 1}</span><h3 class="h3">{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </div></section>
+    <section class="band"><div class="wrap faqw">
+      <h2 class="h2 reveal">{c.faqT}</h2>
+      <div class="faq">
+        {c.faq.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div></section>
+    <section class="band cta"><div class="wrap reveal">
+      <a class="btn" href={CAL_URL} rel="noopener">{L.book} →</a>
+    </div></section>
+  </main>
+</Base>
+<style>
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+  .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
+  .steps p{color:var(--ink2);font-size:15.5px}
+  .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
+  .faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+  details{border-top:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-size:20px;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--muted);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  summary::-webkit-details-marker{display:none}
+  details p{margin-top:12px;color:var(--ink2);max-width:640px}
+  .cta{padding-top:0;text-align:center}
+  @media (max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.steps,.faqw{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,35 @@
+---
+import type { Service } from '../data/services';
+import type { Lang } from '../i18n/ui';
+interface Props { s: Service; lang: Lang; full?: boolean; featured?: boolean }
+const { s, lang, full = false, featured = false } = Astro.props;
+const onRequest = lang === 'en' ? 'Fixed price · on request' : 'Prezzo fisso · su richiesta';
+---
+<article class:list={['card reveal', { featured }]} id={s.id}>
+  <p class="label">{s.kicker[lang]}</p>
+  <h3 class="h3">{s.name[lang]}</h3>
+  <p class="promise">{s.promise[lang]}</p>
+  {full && (
+    <ul>{s.includes[lang].map((i) => <li>{i}</li>)}</ul>
+  )}
+  <div class="meta">
+    <p class="price">{s.price ? s.price[lang] : onRequest}</p>
+    <p class="who">{s.forWhom[lang]}</p>
+  </div>
+</article>
+<style>
+  .card{display:flex;flex-direction:column;gap:16px;padding:clamp(26px,3vw,38px);border-radius:28px;background:rgba(255,255,255,.72);
+    box-shadow:0 1px 0 rgba(0,0,0,.03), 0 30px 60px -40px rgba(60,40,120,.25);backdrop-filter:blur(10px)}
+  .featured{background:var(--ink);color:#f3f1f6}
+  .featured .label,.featured .who{color:#a9a4b6}
+  .featured li{color:#dcd8e4;border-color:rgba(255,255,255,.12)}
+  .promise{color:inherit;opacity:.85;font-size:17px}
+  ul{list-style:none;display:grid;margin-top:6px}
+  li{padding:11px 0 11px 24px;border-top:1px solid var(--line);position:relative;font-size:15.5px;color:var(--ink2)}
+  li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .featured li::before{background:linear-gradient(135deg,#f5c37f,var(--gold))}
+  .meta{margin-top:auto;padding-top:14px}
+  .price{font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+  .who{font-size:14px;color:var(--muted);margin-top:6px}
+</style>

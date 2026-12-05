@@ -1,0 +1,25 @@
+---
+import DotSphere from './DotSphere.astro';
+interface Props { label: string; title: string; lead?: string; hue?: number }
+const { label, title, lead, hue = 250 } = Astro.props;
+---
+<section class="phero iris">
+  <div class="wrap grid">
+    <div>
+      <p class="label">{label}</p>
+      <h1 class="display" set:html={title} />
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    <DotSphere class="orb" hue={hue} seed={hue} size={360} count={900} />
+  </div>
+</section>
+<style>
+  .phero{padding:clamp(130px,18vh,190px) 0 clamp(56px,8vw,96px)}
+  .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+  .label{margin-bottom:22px}
+  .lead{margin-top:28px}
+  .orb{width:100%;max-width:360px;justify-self:end;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.orb{max-width:200px;justify-self:start;order:-1}}
+</style>

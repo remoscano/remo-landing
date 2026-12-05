@@ -1,0 +1,21 @@
+{
+  "name": "remoscano-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/inter-tight": "^5.3.0",
+    "astro": "^7.4.14",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import DotSphere from '../components/DotSphere.astro';
+import { t, CAL_URL, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const c = {
+  en: { title: 'Contact — book a discovery call | Remo Scano', desc: 'A free 30-minute conversation. No pitch, no pressure — an honest look at where you are online and whether I can help.',
+    label: 'Contact', h: 'Ready to be <em>found?</em>', lead: 'A 30-minute conversation. No pitch, no pressure — just an honest look at where you are and whether I can help.',
+    what: 'In the call', items: ['Where you stand today on Google and in AI answers', 'The gap between how you’re seen and who you are', 'Whether one of my services fits — or what to do on your own'], note: 'Free · 30 minutes · in English or Italian' },
+  it: { title: 'Contatti — prenota una call conoscitiva | Remo Scano', desc: 'Una conversazione gratuita di 30 minuti. Niente vendita, niente pressione: uno sguardo onesto su dove sei online e se posso aiutarti.',
+    label: 'Contatti', h: 'Pronto a farti <em>trovare?</em>', lead: 'Una conversazione di 30 minuti. Niente vendita, niente pressione: solo uno sguardo onesto su dove sei e se posso aiutarti.',
+    what: 'Nella call', items: ['Dove sei oggi su Google e nelle risposte delle AI', 'La distanza tra come ti vedono e chi sei', 'Se uno dei miei servizi fa per te, o cosa fare da solo'], note: 'Gratuita · 30 minuti · in italiano o in inglese' },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="contact">
+  <main class="contact iris">
+    <div class="wrap inner">
+      <DotSphere class="orb" hue={38} seed={9} size={320} count={800} />
+      <p class="label">{c.label}</p>
+      <h1 class="display" set:html={c.h} />
+      <p class="lead">{c.lead}</p>
+      <a class="btn big" href={CAL_URL} rel="noopener">{L.book} →</a>
+      <p class="note">{c.note}</p>
+      <div class="what">
+        <p class="label">{c.what}</p>
+        <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </main>
+</Base>
+<style>
+  .contact{min-height:100svh}
+  .inner{display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(120px,16vh,170px);padding-bottom:clamp(72px,10vw,130px)}
+  .orb{width:min(240px,50vw);height:auto;animation:spin 50s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .lead{margin:0 auto}
+  .big{padding:18px 32px;font-size:17px;margin-top:8px}
+  .note{font-size:14px;color:var(--muted)}
+  .what{margin-top:40px;padding:28px;border-radius:28px;background:rgba(255,255,255,.7);text-align:left;max-width:560px;width:100%}
+  ul{list-style:none;display:grid;margin-top:12px}
+  li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}
+</style>

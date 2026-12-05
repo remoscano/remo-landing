@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { postUrl, readingTime } from '../i18n/posts';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const cats = [...new Set(posts.map((p) => p.data.category))];
+const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const c = {
+  en: { title: 'Insights — SEO, GEO and conscious AI | Remo Scano', desc: 'Clear, practical notes on SEO, Generative Engine Optimization, AI search and the inner side of being visible.',
+    label: 'Insights', h: 'Search is changing.<br><em>Clarity</em> isn’t.', lead: 'Practical notes on SEO, GEO and AI search — and on the clarity that makes all of it work.' },
+  it: { title: 'Articoli — SEO, GEO e AI consapevole | Remo Scano', desc: 'Note chiare e pratiche su SEO, Generative Engine Optimization, ricerca con l’AI e il lato interiore dell’essere visibili.',
+    label: 'Articoli', h: 'La ricerca cambia.<br>La <em>chiarezza</em> no.', lead: 'Note pratiche su SEO, GEO e ricerca con l’AI, e sulla chiarezza che fa funzionare tutto il resto.' },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="insights">
+  <main>
+    <PageHero label={c.label} title={c.h} lead={c.lead} hue={280}>
+      {cats.length > 0 && <p class="cats">{cats.map((x) => <span>{x}</span>)}</p>}
+    </PageHero>
+    <section class="band"><div class="wrap list">
+      {posts.map((p) => (
+        <a class="row reveal" href={postUrl(p)}>
+          <p class="label">{p.data.category}</p>
+          <div>
+            <h2 class="h3">{p.data.title}</h2>
+            <p class="desc">{p.data.description}</p>
+          </div>
+          <p class="meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time><br>{readingTime(p.body)} {L.minRead}</p>
+        </a>
+      ))}
+    </div></section>
+  </main>
+</Base>
+<style>
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .cats span{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.7)}
+  .list{display:grid}
+  .row{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) minmax(0,.6fr);gap:28px;padding:34px 0;border-top:1px solid var(--line);
+    text-decoration:none;transition:padding .4s}
+  .row:hover{padding-left:12px}
+  .desc{margin-top:12px;color:var(--ink2);max-width:640px}
+  .meta{font-size:14px;color:var(--muted);text-align:right}
+  @media (max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:12px}.meta{text-align:left}}
+</style>
