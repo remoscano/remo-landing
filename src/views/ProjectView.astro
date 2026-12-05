@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import ProjectRing from '../components/ProjectRing.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { projects, projectUrl, type Project } from '../data/projects';
+import { details } from '../data/projectDetails';
+import { services } from '../data/services';
+import { routes, t, type Lang } from '../i18n/ui';
+
+interface Props { p: Project; lang: Lang }
+const { p, lang } = Astro.props;
+const L = t[lang];
+const d = details[p.slug];
+const i = projects.findIndex((x) => x.slug === p.slug);
+const host = new URL(p.url).hostname.replace(/^www\./, '');
+const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'it-IT');
+const path = (u: string) => { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\/$/, '') || host; };
+
+const c = {
+  en: {
+    back: 'All work', visit: `Visit ${host}`, did: 'What I did', result: 'Result',
+    ranksT: 'Where it ranks on Google', ranksNote: (db: string) => `Organic positions verified with Semrush, ${db} database, December 2026. Positions change over time.`,
+    kw: 'Search', pos: 'Position', vol: 'Monthly searches', page: 'Ranking page',
+    targetsT: 'Searches the site is built for', more: 'Want results like these?',
+    moreLead: 'Start with a free check-up: why you’re not first on Google, and what AI assistants say about you.',
+    others: 'More <em>work</em>',
+    intro: (a: string) => `Website and visibility work for ${p.name} — `,
+  },
+  it: {
+    back: 'Tutti i lavori', visit: `Visita ${host}`, did: 'Cosa ho fatto', result: 'Risultato',
+    ranksT: 'Dove si posiziona su Google', ranksNote: (db: string) => `Posizioni organiche verificate con Semrush, database ${db}, dicembre 2026. Le posizioni cambiano nel tempo.`,
+    kw: 'Ricerca', pos: 'Posizione', vol: 'Ricerche al mese', page: 'Pagina posizionata',
+    targetsT: 'Ricerche su cui il sito è costruito', more: 'Vuoi risultati così?',
+    moreLead: 'Parti da un check-up gratuito: perché non sei primo su Google, e cosa dicono di te gli assistenti AI.',
+    others: 'Altri <em>lavori</em>',
+    intro: (a: string) => `Sito e visibilità per ${p.name}: `,
+  },
+}[lang];
+
+const ranks = (d?.ranks ?? []).slice().sort((a, b) => a.pos - b.pos || b.vol - a.vol);
+const title = `${p.name} — ${p.sector[lang]}, ${p.place} | ${lang === 'en' ? 'Work' : 'Lavori'} | Remo Scano`;
+const desc = `${p.text[lang]} ${p.result ? p.result[lang] : ''}`.trim().slice(0, 158);
+const pageUrl = new URL(projectUrl(p, lang), Astro.site).href;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.name, url: pageUrl, inLanguage: lang,
+    about: { '@type': 'WebSite', name: p.name, url: p.url }, creator: { '@id': `${Astro.site!.origin}/#remo` }, description: desc },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Remo Scano', item: new URL(routes.home[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: L.work, item: new URL(routes.work[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: p.name, item: pageUrl } ] },
+];
+---
+<Base lang={lang} title={title} description={desc} page="work" alternates={{ en: projectUrl(p, 'en'), it: projectUrl(p, 'it') }} jsonLd={ld}>
+  <main>
+    <section class="top iris">
+      <div class="wrap grid">
+        <div class="txt">
+          <a class="back" href={routes.work[lang]}>← {c.back}</a>
+          <p class="label">{p.sector[lang]} · {p.place} · {p.langs}</p>
+          <h1 class="h2">{p.name}</h1>
+          <p class="lead">{c.intro('')}<a href={p.url} rel="noopener" target="_blank">{d.anchor[lang]}</a>. {p.text[lang]}</p>
+          <p class="btns">
+            <a class="btn" href={p.url} rel="noopener" target="_blank">{c.visit} ↗</a>
+            <a class="btn ghost" href={routes.checkup[lang]}>{L.checkup}</a>
+          </p>
+        </div>
+        <Shot slug={p.slug} hue={p.hue} seed={i + 3} host={host} alt={`${lang === 'en' ? 'Homepage of' : 'Homepage di'} ${p.name}`} eager />
+      </div>
+    </section>
+
+    <section class="band"><div class="wrap two">
+      {p.result && (
+        <div class="res reveal"><p class="label">{c.result}</p><p class="big">{p.result[lang]}</p></div>
+      )}
+      <div class="did reveal">
+        <p class="label">{c.did}</p>
+        <ul>{d.did[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div></section>
+
+    {ranks.length > 0 && (
+      <section class="band iris"><div class="wrap">
+        <h2 class="h3 reveal">{c.ranksT}</h2>
+        <div class="tbl reveal">
+          <table>
+            <thead><tr><th>{c.kw}</th><th class="num">{c.pos}</th><th class="num">{c.vol}</th><th>{c.page}</th></tr></thead>
+            <tbody>
+              {ranks.map((r) => (
+                <tr>
+                  <td class="kw">{r.kw}</td>
+                  <td class="num"><span class:list={['pos', { best: r.pos <= 3 }]}>{r.pos}</span></td>
+                  <td class="num">{fmt(r.vol)}</td>
+                  <td class="pg"><a href={r.url} rel="noopener" target="_blank">{path(r.url)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">{c.ranksNote(d.db ?? '')}</p>
+      </div></section>
+    )}
+
+    {d.targets && d.targets.length > 0 && (
+      <section class="band"><div class="wrap">
+        <h2 class="h3 reveal">{c.targetsT}</h2>
+        <p class="chips reveal">{d.targets.map((x) => <span>{x}</span>)}</p>
+      </div></section>
+    )}
+
+    <section class="band warm"><div class="wrap">
+      <div class="head reveal">
+        <div><h2 class="h2">{c.more}</h2><p class="lead">{c.moreLead}</p></div>
+        <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
+      </div>
+      <div class="svc">{services.map((s, k) => <ServiceCard s={s} lang={lang} featured={k === 1} />)}</div>
+    </div></section>
+
+    <section class="band others">
+      <div class="wrap"><h2 class="h2 reveal" set:html={c.others} /></div>
+      <ProjectRing lang={lang} />
+    </section>
+  </main>
+</Base>
+
+<style>
+  .top{padding:clamp(120px,16vh,170px) 0 clamp(56px,7vw,90px)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+  .txt{display:grid;gap:20px;align-content:start}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .lead a{color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:4px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .res,.did{padding:clamp(24px,3vw,36px);border-radius:28px;background:rgba(255,255,255,.75);display:grid;gap:14px;align-content:start}
+  .res{background:linear-gradient(135deg,rgba(245,195,127,.28),rgba(143,128,235,.12))}
+  .big{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;line-height:1.2}
+  .did ul{list-style:none;display:grid}
+  .did li{padding:11px 0 11px 24px;border-top:1px solid var(--line);position:relative;color:var(--ink2)}
+  .did li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .tbl{margin-top:24px;overflow-x:auto;border-radius:22px;background:rgba(255,255,255,.8)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:16px 18px;border-bottom:1px solid var(--line)}
+  td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;white-space:nowrap}
+  .kw{font-size:16px}
+  .pos{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:999px;background:var(--bg2);font-variant-numeric:tabular-nums}
+  .pos.best{background:linear-gradient(135deg,#fff4dc,#f3c27d)}
+  .pg a{color:var(--muted);font-size:14px;text-decoration:none;word-break:break-all}
+  .pg a:hover{color:var(--ink)}
+  .note{margin-top:12px;font-size:13px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .warm{background:linear-gradient(var(--warm),var(--bg))}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+  .head .lead{margin-top:14px}
+  .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .others .h2{margin-bottom:10px}
+  @media (max-width:900px){.grid,.two,.svc{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:600px){th:nth-child(4),td.pg{display:none}}
+</style>

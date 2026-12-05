@@ -2,8 +2,8 @@
 // Anello 3D che ruota da solo con tutti i lavori.
 // Si ferma quando passi sopra con il mouse, si può trascinare (anche col dito),
 // e con "riduci movimento" attivo diventa una griglia statica.
-import DotSphere from './DotSphere.astro';
-import { projects } from '../data/projects';
+import Shot from './Shot.astro';
+import { projects, projectUrl } from '../data/projects';
 import { t, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,13 +12,12 @@ const n = projects.length;
 <div class="stage" data-ring>
   <div class="ring" style={`--n:${n}`}>
     {projects.map((p, i) => (
-      <a class="item" href={p.url} rel="noopener" target="_blank" style={`--i:${i}`}
-         aria-label={`${p.name} — ${t[lang].visit}`} draggable="false">
-        <div class="vis"><DotSphere hue={p.hue} seed={i + 3} size={200} count={420} /></div>
+      <a class="item" href={projectUrl(p, lang)} style={`--i:${i}`} draggable="false">
+        <div class="vis"><Shot slug={p.slug} hue={p.hue} seed={i + 3} host="" alt="" frame={false} sizes="400px" /></div>
         <p class="label">{p.sector[lang]}</p>
         <h3>{p.name}</h3>
         {p.result ? <p class="result">{p.result[lang]}</p> : <p class="desc">{p.text[lang]}</p>}
-        <p class="host">{new URL(p.url).hostname.replace(/^www\./, '')} ↗</p>
+        <p class="host">{new URL(p.url).hostname.replace(/^www\./, '')} · {lang === 'en' ? 'case study' : 'caso studio'} →</p>
       </a>
     ))}
   </div>
@@ -78,9 +77,8 @@ const n = projects.length;
     box-shadow:0 30px 60px -40px rgba(60,40,120,.35);
     transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));transition:background .4s}
   .item:hover{background:#fff}
-  .vis{aspect-ratio:1/0.8;border-radius:16px;display:grid;place-items:center;overflow:hidden;
-    background:radial-gradient(80% 80% at 50% 40%, #fff, var(--bg2))}
-  .vis :global(svg){width:78%;height:auto;pointer-events:none}
+  .vis{border-radius:14px;overflow:hidden;pointer-events:none}
+  .vis :global(img){-webkit-user-drag:none}
   .label{margin-top:6px;font-size:11px}
   h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.025em;line-height:1.1}
   .desc{font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

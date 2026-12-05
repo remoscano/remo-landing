@@ -1,6 +1,7 @@
 // I siti realizzati da Remo. Descrizioni basate su ciò che ogni sito offre oggi.
 // hue = tonalità della piccola sfera di punti che rappresenta il progetto.
 export interface Project {
+  slug: string;
   name: string;
   url: string;
   hue: number;
@@ -12,8 +13,11 @@ export interface Project {
   result?: { en: string; it: string };
 }
 
+export const projectUrl = (p: { slug: string }, lang: 'en' | 'it') => (lang === 'en' ? `/work/${p.slug}/` : `/it/lavori/${p.slug}/`);
+
 export const projects: Project[] = [
   {
+    slug: 'rg-rent',
     name: 'RG Rent',
     url: 'https://www.rg-rent.com',
     hue: 0,
@@ -30,6 +34,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'luxury-boat-sardinia',
     name: 'Luxury Boat Sardinia',
     url: 'https://www.luxuryboat.it',
     hue: 200,
@@ -41,11 +46,12 @@ export const projects: Project[] = [
       it: 'Escursioni in catamarano all’Asinara e noleggio gommoni senza patente a Stintino, con guida del parco a bordo.',
     },
     result: {
-      en: 'Rebuilt from scratch, Google Maps profile created: now first on Google and Maps for “noleggio gommoni Stintino”.',
-      it: 'Rifatto da zero, scheda Google Maps creata: oggi primi su Google e su Maps per “noleggio gommoni Stintino”.',
+      en: 'Rebuilt from scratch, Google Maps profile created: now top 3 on Google for “noleggio gommoni Stintino”.',
+      it: 'Rifatto da zero, scheda Google Maps creata: oggi nella top 3 di Google per “noleggio gommoni Stintino”.',
     },
   },
   {
+    slug: 'remo-scano-indian-music',
     name: 'Remo Scano — Indian music',
     url: 'https://www.remoscano.it',
     hue: 265,
@@ -62,6 +68,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'kitesurfing-brazil',
     name: 'Kitesurfing Brazil',
     url: 'https://www.kitesurfingbrazil.com',
     hue: 45,
@@ -78,6 +85,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'blue-lotus-reise',
     name: 'Blue Lotus Reise',
     url: 'https://www.bluelotusreise.com',
     hue: 230,
@@ -94,6 +102,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'sardinia-retreat',
     name: 'Sardinia Retreat',
     url: 'https://www.sardiniaretreat.com',
     hue: 165,
@@ -110,6 +119,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'ranu-giuliana-rais',
     name: 'Ranu — Giuliana Rais',
     url: 'https://www.giulianarais.com',
     hue: 15,
@@ -126,6 +136,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'flagstone-academy',
     name: 'Flagstone Academy',
     url: 'https://www.flagstoneacademy.com',
     hue: 210,
@@ -142,6 +153,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'anne-wuchold',
     name: 'Anne Wuchold',
     url: 'https://www.annewuchold.com',
     hue: 30,
@@ -158,6 +170,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'federico-melis',
     name: 'Federico Melis',
     url: 'https://www.federicomelis.me',
     hue: 280,
@@ -174,6 +187,7 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'escursioni-la-maddalena',
     name: 'Escursioni La Maddalena',
     url: 'https://www.escursionimaddalena.com',
     hue: 190,

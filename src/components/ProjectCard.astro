@@ -1,29 +1,26 @@
 ---
-import DotSphere from './DotSphere.astro';
-import type { Project } from '../data/projects';
-import { t, type Lang } from '../i18n/ui';
+import Shot from './Shot.astro';
+import { projectUrl, type Project } from '../data/projects';
+import type { Lang } from '../i18n/ui';
 interface Props { p: Project; lang: Lang; i: number }
 const { p, lang, i } = Astro.props;
 const host = new URL(p.url).hostname.replace(/^www\./, '');
 ---
-<a class="proj reveal" href={p.url} rel="noopener" target="_blank" aria-label={`${p.name} — ${t[lang].visit}`}>
-  <div class="vis"><DotSphere hue={p.hue} seed={i + 3} size={240} count={520} /></div>
+<a class="proj reveal" href={projectUrl(p, lang)}>
+  <Shot slug={p.slug} hue={p.hue} seed={i + 3} host={host} alt="" sizes="(max-width: 640px) 92vw, 380px" />
   <div class="txt">
     <p class="label">{p.sector[lang]} · {p.place}</p>
     <h3 class="h3">{p.name}</h3>
     <p class="desc">{p.text[lang]}</p>
     {p.result && <p class="result">{p.result[lang]}</p>}
-    <p class="host">{host} <span aria-hidden="true">↗</span></p>
+    <p class="host">{lang === 'en' ? 'Read the case study' : 'Leggi il caso studio'} →</p>
   </div>
 </a>
 <style>
   .proj{display:grid;gap:18px;text-decoration:none;padding:18px 18px 26px;border-radius:28px;background:rgba(255,255,255,.6);
     transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .5s}
   .proj:hover{transform:translateY(-4px);background:#fff;box-shadow:0 30px 60px -36px rgba(60,40,120,.3)}
-  .vis{aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;overflow:hidden;
-    background:radial-gradient(80% 80% at 50% 40%, #fff, var(--bg2))}
-  .vis :global(svg){width:72%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-  .proj:hover .vis :global(svg){transform:scale(1.08) rotate(25deg)}
+
   .txt{padding:0 8px;display:grid;gap:10px}
   .desc{font-size:15.5px;color:var(--ink2)}
   .host{font-size:14px;color:var(--muted)}
