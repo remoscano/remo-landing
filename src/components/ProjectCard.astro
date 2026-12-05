@@ -12,6 +12,7 @@ const host = new URL(p.url).hostname.replace(/^www\./, '');
     <p class="label">{p.sector[lang]} · {p.place}</p>
     <h3 class="h3">{p.name}</h3>
     <p class="desc">{p.text[lang]}</p>
+    {p.result && <p class="result">{p.result[lang]}</p>}
     <p class="host">{host} <span aria-hidden="true">↗</span></p>
   </div>
 </a>
@@ -26,4 +27,8 @@ const host = new URL(p.url).hostname.replace(/^www\./, '');
   .txt{padding:0 8px;display:grid;gap:10px}
   .desc{font-size:15.5px;color:var(--ink2)}
   .host{font-size:14px;color:var(--muted)}
+  .result{font-size:15px;line-height:1.45;color:var(--ink);padding:12px 14px 12px 34px;border-radius:14px;position:relative;
+    background:linear-gradient(135deg,rgba(245,195,127,.22),rgba(143,128,235,.10))}
+  .result::before{content:"";position:absolute;left:14px;top:18px;width:8px;height:8px;border-radius:50%;
+    background:radial-gradient(circle,#fff4dc,#c9852e)}
 </style>
