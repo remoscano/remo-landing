@@ -7,10 +7,10 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = {
-  en: { title: 'Work — websites built to be found | Remo Scano', desc: 'Eleven websites for retreats, boat tours, schools, craft and music — in Italian, English and German, built to be understood by people, Google and AI.',
-    label: 'Work', h: 'Small businesses.<br><em>Real</em> stories.', lead: 'Eleven sites, three languages, one method: say clearly who you are, then make it easy to find.' },
-  it: { title: 'Lavori — siti costruiti per farsi trovare | Remo Scano', desc: 'Undici siti per ritiri, escursioni in barca, scuole, artigianato e musica, in italiano, inglese e tedesco, costruiti per essere capiti da persone, Google e AI.',
-    label: 'Lavori', h: 'Piccole attività.<br>Storie <em>vere.</em>', lead: 'Undici siti, tre lingue, un metodo: dire con chiarezza chi sei, poi renderlo facile da trovare.' },
+  en: { title: 'Work — websites built to be found | Remo Scano', desc: 'Websites for retreats, boat tours, schools, craft and music — in Italian, English and German, built to be understood by people, Google and AI.',
+    label: 'Work', h: 'Small businesses.<br><em>Real</em> stories.', lead: 'Different worlds, one method: say clearly who you are, then make it easy to find.' },
+  it: { title: 'Lavori — siti costruiti per farsi trovare | Remo Scano', desc: 'Siti per ritiri, escursioni in barca, scuole, artigianato e musica, in italiano, inglese e tedesco, costruiti per essere capiti da persone, Google e AI.',
+    label: 'Lavori', h: 'Piccole attività.<br>Storie <em>vere.</em>', lead: 'Mondi diversi, un solo metodo: dire con chiarezza chi sei, poi renderlo facile da trovare.' },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="work">
