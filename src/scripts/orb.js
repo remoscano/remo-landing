@@ -194,7 +194,7 @@ function startScene() {
 
     const s = cur.s;
     uniforms.uTime.value = reduceMotion ? 0 : time;
-    uniforms.uT1.value = clamp01(s - 0.9);           // sezione "Clarity"
+    uniforms.uT1.value = clamp01((s - 0.45) / 1.15); // la sfera inizia a formarsi già nel capitolo "Dispersi"
     uniforms.uT2.value = clamp01((s - 2.0) / 0.95);   // sezione "Inside"
     uniforms.uT3.value = clamp01((s - 3.05) / 0.85);  // sezione "Found"
 
