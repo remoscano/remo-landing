@@ -61,7 +61,7 @@ const ld = [{
   <div id="orb-fallback" aria-hidden="true"><DotSphere hue={255} seed={7} size={520} count={1400} /></div>
   <div id="veil"></div>
   <main id="story">
-    <section class="chapter in">
+    <section class="chapter hero in">
       <h1 class="title">{c.hero[0]}<br><Fragment set:html={c.hero[1]} /></h1>
       <div class="foot">
         <div><p class="label">{L.tagline}</p><p class="copy">{c.heroCopy}</p></div>
@@ -149,6 +149,7 @@ const ld = [{
   :global(body){background:radial-gradient(1200px 800px at 50% 45%, #fbfbfd 0%, var(--bg) 60%, var(--bg2) 100%) fixed}
   #story{position:relative;z-index:5}
   .chapter{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:clamp(96px,13vh,150px) var(--pad) clamp(36px,6vh,64px)}
+  .hero .title{align-self:center}
   .title{align-self:start;text-align:center;font-size:clamp(44px,8.4vw,128px);line-height:.95;letter-spacing:-.045em}
   .chapter .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative}
   .chapter .label{margin-bottom:12px}
