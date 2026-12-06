@@ -44,8 +44,16 @@ const c = {
 const ranks = (d?.ranks ?? []).filter((r) => r.pos <= 5).sort((a, b) => a.pos - b.pos || (b.vol ?? 0) - (a.vol ?? 0)).slice(0, 10);
 // volume e pagina compaiono solo se ci sono per tutte le righe
 const meta = ranks.length > 0 && ranks.every((r) => r.vol && r.url);
-const title = `${p.name} — ${p.sector[lang]}, ${p.place} | ${lang === 'en' ? 'Work' : 'Lavori'} | Remo Scano`;
-const desc = `${p.text[lang]} ${p.result ? p.result[lang] : ''}`.trim().slice(0, 158);
+const title = `${p.name} — ${p.sector[lang]}, ${p.place[lang]} | ${lang === 'en' ? 'Work' : 'Lavori'} | Remo Scano`;
+// descrizione per Google: al massimo ~155 caratteri, tagliata a fine parola
+const clip = (x: string, n = 155) => {
+  if (x.length <= n) return x;
+  const cut = x.slice(0, n - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:·—–-]+$/, '') + '…';
+};
+// frasi intere quando possibile: descrizione + risultato se ci sta, altrimenti solo la descrizione
+const full = `${p.text[lang]} ${p.result ? p.result[lang] : ''}`.trim();
+const desc = full.length <= 155 ? full : p.text[lang].length <= 155 ? p.text[lang] : clip(p.text[lang]);
 const pageUrl = new URL(projectUrl(p, lang), Astro.site).href;
 const ld = [
   { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.name, url: pageUrl, inLanguage: lang,
@@ -62,7 +70,7 @@ const ld = [
       <div class="wrap grid">
         <div class="txt">
           <a class="back" href={routes.work[lang]}>← {c.back}</a>
-          <p class="label">{p.sector[lang]} · {p.place} · {p.langs}</p>
+          <p class="label">{p.sector[lang]} · {p.place[lang]} · {p.langs}</p>
           <h1 class="h2">{p.name}</h1>
           <p class="lead">{c.intro('')}<a href={p.url} rel="noopener" target="_blank">{d.anchor[lang]}</a>. {p.text[lang]}</p>
           <p class="btns">

@@ -9,7 +9,7 @@ const host = new URL(p.url).hostname.replace(/^www\./, '');
 <a class="proj reveal" href={projectUrl(p, lang)}>
   <Shot slug={p.slug} hue={p.hue} seed={i + 3} host={host} alt="" sizes="(max-width: 640px) 92vw, 380px" />
   <div class="txt">
-    <p class="label">{p.sector[lang]} · {p.place}</p>
+    <p class="label">{p.sector[lang]} · {p.place[lang]}</p>
     <h3 class="h3">{p.name}</h3>
     <p class="desc">{p.text[lang]}</p>
     {p.result && <p class="result">{p.result[lang]}</p>}

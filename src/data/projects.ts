@@ -6,7 +6,7 @@ export interface Project {
   url: string;
   hue: number;
   sector: { en: string; it: string };
-  place: string;
+  place: { en: string; it: string };
   langs: string;
   text: { en: string; it: string };
   // Risultato ottenuto (raccontato da Remo). Appare in evidenza sulle schede.
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     url: 'https://www.rg-rent.com',
     hue: 0,
     sector: { en: 'Local business', it: 'Attività locale' },
-    place: 'Sassari, Sardinia',
+    place: { en: 'Sassari, Sardinia', it: 'Sassari, Sardegna' },
     langs: 'IT',
     text: {
       en: 'Van and car rental in Sassari with delivery across the island and long-term options for businesses.',
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     url: 'https://www.luxuryboat.it',
     hue: 200,
     sector: { en: 'Tourism', it: 'Turismo' },
-    place: 'Stintino, Sardinia',
+    place: { en: 'Stintino, Sardinia', it: 'Stintino, Sardegna' },
     langs: 'IT',
     text: {
       en: 'Catamaran excursions to Asinara National Park and licence-free dinghy rentals from Stintino, with a park guide on board.',
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     url: 'https://www.remoscano.it',
     hue: 265,
     sector: { en: 'Music education', it: 'Didattica musicale' },
-    place: 'Online',
+    place: { en: 'Online', it: 'Online' },
     langs: 'IT',
     text: {
       en: 'My own online school of sitar and Indian classical music, with instrument guides, exercises, history chapters, raga sheets and a dictionary.',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     url: 'https://www.kitesurfingbrazil.com',
     hue: 45,
     sector: { en: 'Hospitality', it: 'Ospitalità' },
-    place: 'Ilha do Guajiru, Brazil',
+    place: { en: 'Ilha do Guajiru, Brazil', it: 'Ilha do Guajiru, Brasile' },
     langs: 'EN',
     text: {
       en: 'A guest house in Brazil made for kitesurfers: lessons for every level, windfoil, gear, rooms and Italian cooking.',
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     url: 'https://www.bluelotusreise.com',
     hue: 230,
     sector: { en: 'Retreats', it: 'Ritiri' },
-    place: 'Egypt',
+    place: { en: 'Egypt', it: 'Egitto' },
     langs: 'DE',
     text: {
       en: 'A holistic journey in Egypt around the blue lotus: the Siwa oasis in the desert, sacred temples and a private Nile cruise, for 16 people at most.',
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     url: 'https://www.sardiniaretreat.com',
     hue: 165,
     sector: { en: 'Retreats', it: 'Ritiri' },
-    place: 'Sardinia',
+    place: { en: 'Sardinia', it: 'Sardegna' },
     langs: 'EN',
     text: {
       en: 'Seaside villas in Sardinia chosen for yoga teachers who run retreats, with private chef and yoga equipment included.',
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     url: 'https://www.giulianarais.com',
     hue: 15,
     sector: { en: 'Craft', it: 'Artigianato' },
-    place: 'Sardinia',
+    place: { en: 'Sardinia', it: 'Sardegna' },
     langs: 'IT',
     text: {
       en: 'Traditional Sardinian weaving courses and handmade rugs, plus a dictionary that preserves the craft’s own words.',
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     url: 'https://www.flagstoneacademy.com',
     hue: 210,
     sector: { en: 'Education', it: 'Formazione' },
-    place: 'Italy · India',
+    place: { en: 'Italy · India', it: 'Italia · India' },
     langs: 'EN',
     text: {
       en: 'Certified live-online Italian courses for nurses, hospitality and technical staff from India moving to work in Italy, with relocation support.',
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     url: 'https://www.annewuchold.com',
     hue: 30,
     sector: { en: 'Wellbeing', it: 'Benessere' },
-    place: 'Germany',
+    place: { en: 'Germany', it: 'Germania' },
     langs: 'DE',
     text: {
       en: 'Certified intensive trainings in Ayur-Yoga massage and Thai yoga massage with an experienced therapist and teacher.',
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     url: 'https://www.federicomelis.me',
     hue: 280,
     sector: { en: 'Arts', it: 'Arte' },
-    place: 'Rome',
+    place: { en: 'Rome', it: 'Roma' },
     langs: 'IT',
     text: {
       en: 'Personal site for an actor, director, voice actor and producer who also teaches communication.',
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     url: 'https://www.escursionimaddalena.com',
     hue: 190,
     sector: { en: 'Tourism', it: 'Turismo' },
-    place: 'Sardinia',
+    place: { en: 'Sardinia', it: 'Sardegna' },
     langs: 'IT',
     text: {
       en: 'Boat tours across the La Maddalena archipelago from three harbours: island-hopping days, sunset trips and private charters.',

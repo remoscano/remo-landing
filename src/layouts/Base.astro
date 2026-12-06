@@ -14,8 +14,9 @@ interface Props {
   jsonLd?: object[];
   ogType?: string;
   transparentHeader?: boolean;
+  noindex?: boolean;
 }
-const { lang, title, description, page, alternates, jsonLd = [], ogType = 'website', transparentHeader = false } = Astro.props;
+const { lang, title, description, page, alternates, jsonLd = [], ogType = 'website', transparentHeader = false, noindex = false } = Astro.props;
 const L = t[lang];
 const site = Astro.site!.origin;
 const alt: Partial<Record<Lang, string>> = alternates ?? (page ? routes[page] : {});
@@ -42,13 +43,13 @@ const baseLd = {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   {Object.entries(alt).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p!, site).href} />)}
   {alt.it && <link rel="alternate" hreflang="x-default" href={new URL(alt.it, site).href} />}
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  {!noindex && <meta property="og:url" content={canonical} />}
   <meta property="og:image" content={`${site}/og.jpg`} />
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
   <meta name="twitter:card" content="summary_large_image" />

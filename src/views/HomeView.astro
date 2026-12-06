@@ -65,7 +65,7 @@ const ld = [{
       <h1 class="title">{c.hero[0]}<br><Fragment set:html={c.hero[1]} /></h1>
       <div class="foot">
         <div><p class="label">{L.tagline}</p><p class="copy">{c.heroCopy}</p></div>
-        <p class="hint" aria-hidden="true">Scroll</p>
+        <p class="hint" aria-hidden="true">{lang === 'en' ? 'Scroll' : 'Scorri'}</p>
         <p class="copy right">Remo Scano<br>{lang === 'en' ? 'Strategy & mindset' : 'Strategia e mindset'}</p>
       </div>
     </section>
