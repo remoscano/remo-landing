@@ -1,7 +1,8 @@
 export type Lang = 'en' | 'it';
 export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact' | 'checkup';
 
-export const CAL_URL = 'https://cal.com/remoscano';
+// Evento da 30 minuti: il modulo del check-up passa qui nome, email e note
+export const CAL_URL = 'https://cal.com/remoscano/30min';
 
 // Percorsi di ogni pagina nelle due lingue. L'italiano è la lingua principale (senza prefisso), l'inglese sta sotto /en/.
 export const routes: Record<PageKey, Record<Lang, string>> = {
