@@ -135,6 +135,9 @@ const ld = [{
 </Base>
 
 <script>
+  import '../scripts/chapters.js';
+</script>
+<script>
   import '../scripts/orb.js';
 </script>
 
@@ -156,10 +159,11 @@ const ld = [{
   .copy{max-width:340px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
   .right{text-align:right}
   .hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;color:var(--muted)}
-  .chapter .title,.chapter .foot,.chapter .end{opacity:0;transform:translateY(24px);filter:blur(6px);
-    transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
-  .chapter:global(.in) .title,.chapter:global(.in) .foot,.chapter:global(.in) .end{opacity:1;transform:none;filter:none}
+  /* testo visibile di default; si nasconde per la comparsa solo con html.chapters-ready (vedi scripts/chapters.js) */
+  .chapter .title,.chapter .foot,.chapter .end{transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+  :global(html.chapters-ready) .chapter:not(:global(.in)) :is(.title,.foot,.end){opacity:0;transform:translateY(24px);filter:blur(6px)}
   .chapter:global(.in) .foot{transition-delay:.18s}
+  @media (prefers-reduced-motion:reduce){:global(html.chapters-ready) .chapter:not(:global(.in)) :is(.title,.foot,.end){opacity:1;transform:none;filter:none}}
   .end{align-self:center;text-align:center;display:grid;justify-items:center;gap:20px}
   .end .copy{text-align:center;max-width:460px}
   .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}

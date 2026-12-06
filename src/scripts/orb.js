@@ -4,13 +4,6 @@ const isMobile = window.matchMedia('(max-width: 760px)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COUNT = isMobile ? 3200 : 6500;
 
-// ---------- testi che compaiono ----------
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)),
-  { threshold: 0.4 }
-);
-document.querySelectorAll('.chapter').forEach((el) => io.observe(el));
-
 // ---------- scena 3D ----------
 // Se il browser non riesce ad attivare WebGL (accelerazione grafica spenta, alcune
 // macchine virtuali o browser di test), la pagina mostra una sfera statica al suo posto.
