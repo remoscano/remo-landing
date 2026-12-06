@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProjectRing from '../components/ProjectRing.astro';
+import DotSphere from '../components/DotSphere.astro';
 import { services } from '../data/services';
 import { routes, t, CAL_URL, type Lang } from '../i18n/ui';
 import { postUrl } from '../i18n/posts';
@@ -57,6 +58,7 @@ const ld = [{
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="home" jsonLd={ld}>
   <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="orb-fallback" aria-hidden="true"><DotSphere hue={255} seed={7} size={520} count={1400} /></div>
   <div id="veil"></div>
   <main id="story">
     <section class="chapter in">
@@ -138,6 +140,11 @@ const ld = [{
 
 <style>
   #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+  #orb-fallback{display:none;position:fixed;inset:0;z-index:0;place-items:center;pointer-events:none}
+  #orb-fallback :global(svg){width:min(62vw,560px);height:auto;opacity:.9;animation:spin 80s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  :global(html.no-webgl) #orb-fallback{display:grid}
+  :global(html.no-webgl) #scene{display:none}
   #veil{position:fixed;inset:0;background:var(--warm);opacity:0;z-index:1;pointer-events:none}
   :global(body){background:radial-gradient(1200px 800px at 50% 45%, #fbfbfd 0%, var(--bg) 60%, var(--bg2) 100%) fixed}
   #story{position:relative;z-index:5}
