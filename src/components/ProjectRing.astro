@@ -87,12 +87,15 @@ const n = projects.length;
   h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.025em;line-height:1.1}
   .desc{font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .host{font-size:13px;color:var(--muted)}
-  .result{font-size:14px;line-height:1.45;color:var(--ink);padding:10px 12px 10px 28px;border-radius:12px;position:relative;
+  /* il margine sotto è un bordo trasparente: così il testo tagliato non si vede a metà nel margine */
+  .result{font-size:14px;line-height:1.45;color:var(--ink);padding:10px 12px 0 28px;border-bottom:10px solid transparent;border-radius:12px;position:relative;
     background:linear-gradient(135deg,rgba(245,195,127,.25),rgba(143,128,235,.10));
     display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .result::before{content:"";position:absolute;left:11px;top:16px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff4dc,#c9852e)}
   .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--muted)}
-  @media (max-width:760px){.stage{--w:220px;--r:430px;height:520px;perspective:1100px}}
+  /* su telefono schede più larghe, così i risultati si leggono interi; il raggio cresce con la larghezza */
+  @media (max-width:760px){.stage{--w:min(76vw,290px);--r:calc(var(--w) * 1.95);height:580px;perspective:1100px}
+    .result{-webkit-line-clamp:5}}
   /* senza animazioni: griglia semplice */
   .static{height:auto;perspective:none;mask-image:none;cursor:auto;overflow:visible}
   .static .ring{position:static;margin:0;width:auto;transform:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}

@@ -99,6 +99,9 @@ const baseLd = {
   <script>
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    const top = document.querySelector('.top');
+    const onScroll = () => top?.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   </script>
 </body>
 </html>
@@ -106,6 +109,10 @@ const baseLd = {
 <style>
   .top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:16px;padding:18px var(--pad);font-size:14px}
   .name{font-weight:500;text-decoration:none;margin-right:auto}
+  /* quando si scorre, la barra prende uno sfondo sfocato: il nome e il menu non si mescolano più col testo sotto */
+  .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(247,246,243,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(22,21,26,.06);opacity:0;transition:opacity .3s}
+  .top.scrolled::before{opacity:1}
   nav a{color:var(--muted);text-decoration:none;transition:color .3s}
   nav a:hover,nav a[aria-current]{color:var(--ink)}
   .top nav{display:flex;gap:22px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.6);
