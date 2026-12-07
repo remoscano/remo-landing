@@ -210,7 +210,7 @@ export const projects: Project[] = [
     hue: 35,
     sector: { en: 'Festival', it: 'Festival' },
     place: { en: 'Sardinia', it: 'Sardegna' },
-    langs: 'IT',
+    langs: 'IT / EN',
     text: {
       en: 'A festival of yoga and Indian culture taking shape in Sardinia, designed on permaculture principles: ten areas, from Ayurveda to music, and an open call for venues and partners.',
       it: 'Un festival di yoga e cultura indiana che nasce in Sardegna, progettato con i principi della permacultura: dieci aree, dall’Ayurveda alla musica, e una chiamata aperta a luoghi e partner.',
