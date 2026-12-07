@@ -170,6 +170,7 @@ export const details: Record<string, Detail> = {
     anchor: { en: 'boat tours in the La Maddalena archipelago', it: 'escursioni in barca nell’arcipelago di La Maddalena' },
   },
   'sardinia-yoga-festival': {
+    ranks: [{ kw: 'sardinia yoga festival', pos: 1, by: 'remo' }],
     targets: ['yoga festival sardegna', 'festival yoga italia', 'festival cultura indiana', 'yoga festival sardinia'],
     did: {
       en: ['Scroll-driven one-page site that walks through the idea, the ten areas and the venue layout', 'Permaculture ethics, principles and project phases made readable and concrete', 'Direct WhatsApp calls to action for venues, sponsors and the founding team'],
