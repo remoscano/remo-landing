@@ -203,4 +203,21 @@ export const projects: Project[] = [
       it: 'Appena lanciato, con lo stesso metodo di Luxury Boat. Primi risultati dopo l’estate 2027.',
     },
   },
+  {
+    slug: 'sardinia-yoga-festival',
+    name: 'Sardinia Yoga Festival',
+    url: 'https://sardiniayogafestival.com',
+    hue: 35,
+    sector: { en: 'Festival', it: 'Festival' },
+    place: { en: 'Sardinia', it: 'Sardegna' },
+    langs: 'IT',
+    text: {
+      en: 'A festival of yoga and Indian culture taking shape in Sardinia, designed on permaculture principles: ten areas, from Ayurveda to music, and an open call for venues and partners.',
+      it: 'Un festival di yoga e cultura indiana che nasce in Sardegna, progettato con i principi della permacultura: dieci aree, dall’Ayurveda alla musica, e una chiamata aperta a luoghi e partner.',
+    },
+    result: {
+      en: 'Just launched, in its observation phase. The site gathers the founding team, venues and sponsors.',
+      it: 'Appena lanciato, in fase di osservazione. Il sito raccoglie il nucleo fondatore, i luoghi e gli sponsor.',
+    },
+  },
 ];

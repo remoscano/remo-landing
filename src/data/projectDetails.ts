@@ -169,4 +169,12 @@ export const details: Record<string, Detail> = {
     },
     anchor: { en: 'boat tours in the La Maddalena archipelago', it: 'escursioni in barca nell’arcipelago di La Maddalena' },
   },
+  'sardinia-yoga-festival': {
+    targets: ['yoga festival sardegna', 'festival yoga italia', 'festival cultura indiana', 'yoga festival sardinia'],
+    did: {
+      en: ['Scroll-driven one-page site that walks through the idea, the ten areas and the venue layout', 'Permaculture ethics, principles and project phases made readable and concrete', 'Direct WhatsApp calls to action for venues, sponsors and the founding team'],
+      it: ['Sito a una pagina guidato dallo scroll: l’idea, le dieci aree e la disposizione degli spazi', 'Etiche, principi e fasi della permacultura resi leggibili e concreti', 'Chiamate all’azione dirette su WhatsApp per luoghi, sponsor e nucleo fondatore'],
+    },
+    anchor: { en: 'a yoga and Indian culture festival in Sardinia', it: 'festival di yoga e cultura indiana in Sardegna' },
+  },
 };
