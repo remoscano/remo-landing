@@ -216,8 +216,8 @@ export const projects: Project[] = [
       it: 'Un festival di yoga e cultura indiana che nasce in Sardegna, progettato con i principi della permacultura: dieci aree, dall’Ayurveda alla musica, e una chiamata aperta a luoghi e partner.',
     },
     result: {
-      en: 'Just launched and already first on Google and in Google’s AI Overview for “sardinia yoga festival”.',
-      it: 'Appena lanciato e già primo su Google e nella AI Overview di Google per “sardinia yoga festival”.',
+      en: 'Just launched and already first on Google for “sardinia yoga festival”, and named in Google’s AI Overview.',
+      it: 'Appena lanciato e già primo su Google per “sardinia yoga festival”, e citato nella AI Overview di Google.',
     },
   },
 ];
