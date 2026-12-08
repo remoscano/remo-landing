@@ -3,10 +3,11 @@
 > Works with businesses of every sector and connects ideas across industries. SEO and GEO (Generative Engine Optimization) strategist and mindset coach. Remo helps entrepreneurs get found on Google and in AI answers (ChatGPT, Gemini, Perplexity, Claude) by first getting clear on their positioning, and teaches them to use AI consciously so they don't depend on agencies. Works in English and Italian.
 
 ## Services
-- [Free check-up](https://www.remoscano.com/check-up-gratuito/): free analysis of Google and AI visibility (why the site isn't on page one, urgent errors, how ChatGPT, Gemini, Perplexity and Claude answer the client's questions), presented in a 30-minute call. English: https://www.remoscano.com/en/free-check-up/
-- [AI Visibility Audit](https://www.remoscano.com/servizi/#audit): SEO health check, AI answer testing, positioning sentence and a prioritised action plan in 10 days. €690, credited towards the Partnership.
-- [Visibility Partnership](https://www.remoscano.com/servizi/#partnership): 90 days of SEO + GEO implementation, content engine, monthly mindset sessions. €1,500/month for 3 months.
-- [Conscious AI Studio](https://www.remoscano.com/servizi/#studio): an AI marketing system set up for and taught to the client, including an AI-ready website. From €2,900.
+- [Free SEO + AI Visibility Audit](https://www.remoscano.com/check-up-gratuito/): free analysis of Google and AI visibility (why the site isn't on page one, how ChatGPT, Gemini, Perplexity and Claude answer the client's questions, who gets recommended instead), delivered as a written report and a 30-minute call, no commitment. English: https://www.remoscano.com/en/free-check-up/
+- [Sprint Start](https://www.remoscano.com/servizi/#sprint): focused SEO + GEO work on the priorities found in the audit. Fixed price, set in a written proposal after the audit; monthly support afterwards only if the results come.
+- [Custom AI Setup](https://www.remoscano.com/servizi/#setup): an AI marketing system set up for and taught to the client, including an AI-ready website.
+- AI workshops for firms and SMEs: half a day online.
+- Pricing: every business is different; after the free audit the client receives a written proposal with three options and fixed prices.
 
 ## Results (client sites built and managed by Remo)
 - RG Rent (van rental, Sassari): +66% sales after the first year; first on Google and Google Maps for "noleggio furgone Sassari".

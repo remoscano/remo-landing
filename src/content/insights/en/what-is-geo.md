@@ -41,4 +41,4 @@ Every time I do this work with a client, the hardest step is the first one: sayi
 
 That's what I mean by getting found, inside and out.
 
-*Want to know how AI assistants describe your business today? The [AI Visibility Audit](/en/services/) starts exactly there.*
+*Want to know how AI assistants describe your business today? The [free SEO + AI visibility audit](/en/free-check-up/) starts exactly there.*

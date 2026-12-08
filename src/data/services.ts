@@ -1,4 +1,5 @@
-// L'offerta: tre prodotti chiari, pensati per un consulente che lavora da solo.
+// L'offerta: si parte dall'audit gratuito, poi Sprint Start o Setup AI su misura.
+// In inglese nessun prezzo: solo l'invito all'audit gratuito.
 // Prezzi: modificali qui. price: null = sul sito appare "su richiesta".
 type L = { en: string; it: string };
 export interface Service {
@@ -14,77 +15,75 @@ export interface Service {
 export const services: Service[] = [
   {
     id: 'audit',
-    name: { en: 'AI Visibility Audit', it: 'Audit di Visibilità AI' },
-    kicker: { en: 'Start here · one-off', it: 'Si parte da qui · una tantum' },
+    name: { en: 'Free SEO + AI Visibility Audit', it: 'Audit Visibilità SEO + AI gratuito' },
+    kicker: { en: 'Start here · free', it: 'Si parte da qui · gratuito' },
     promise: {
       en: 'Find out how Google and AI assistants see you today — and the exact steps to be recommended tomorrow.',
       it: 'Scopri come ti vedono oggi Google e gli assistenti AI, e i passi precisi per essere consigliato domani.',
     },
-    price: { en: '€690 · one-off', it: '690 € · una tantum' },
+    price: { en: 'Free · no commitment', it: 'Gratuito · senza impegno' },
     includes: {
       en: [
-        'SEO health check: technical, content, authority',
+        'Why your site isn’t on page one for the searches that matter',
         'AI answer test on ChatGPT, Gemini, Perplexity and Claude with the questions your clients ask',
-        'Your positioning in one clear sentence',
-        'Content gaps and trust-signal gaps',
-        'A prioritised action plan delivered in 10 days',
-        'One walkthrough call to decide together',
+        'Who gets recommended instead of you — and why',
+        'A written report with clear priorities',
+        'A 30-minute call to go through it together',
       ],
       it: [
-        'Check-up SEO: tecnico, contenuti, autorevolezza',
+        'Perché il sito non è in prima pagina per le ricerche che contano',
         'Test delle risposte di ChatGPT, Gemini, Perplexity e Claude alle domande dei tuoi clienti',
-        'Il tuo posizionamento in una frase chiara',
-        'Contenuti mancanti e segnali di fiducia mancanti',
-        'Un piano d’azione con priorità, consegnato in 10 giorni',
-        'Una call per leggerlo e decidere insieme',
+        'Chi viene consigliato al posto tuo, e perché',
+        'Un report scritto con le priorità',
+        'Una call di 30 minuti per leggerlo insieme',
       ],
     },
     forWhom: {
-      en: 'Fully credited if you continue with the Partnership within 30 days.',
-      it: 'Scalato interamente se prosegui con il Percorso entro 30 giorni.',
+      en: 'Written report + 30-minute call, no commitment.',
+      it: 'Report scritto + call di 30 minuti, senza impegno.',
     },
   },
   {
-    id: 'partnership',
-    name: { en: 'Visibility Partnership', it: 'Percorso Visibilità' },
-    kicker: { en: '90 days · done with you', it: '90 giorni · fatto insieme' },
+    id: 'sprint',
+    name: { en: 'Sprint Start', it: 'Sprint Start' },
+    kicker: { en: 'After the audit · done with you', it: 'Dopo l’audit · fatto insieme' },
     promise: {
-      en: 'Ninety days to rank higher, be cited by AI — and know exactly who you are and what you stand for.',
-      it: 'Novanta giorni per salire su Google, essere citato dalle AI e sapere esattamente chi sei e cosa rappresenti.',
+      en: 'A focused stretch of work on the priorities the audit uncovered: rank higher, be cited by AI — and know what you stand for.',
+      it: 'Un periodo di lavoro concentrato sulle priorità emerse dall’audit: salire su Google, essere citato dalle AI e sapere cosa rappresenti.',
     },
-    price: { en: '€1,500 / month · 3 months', it: '1.500 € / mese · 3 mesi' },
+    price: { en: 'Start with a free visibility audit', it: 'Prezzo fisso nella proposta dopo l’audit' },
     includes: {
       en: [
-        'Everything in the Audit',
+        'The audit’s priorities turned into a clear plan',
         'SEO + GEO implementation: structure, schema, content, citations',
         'A content engine built around your positioning',
-        'One mindset session a month for the inner work',
-        'WhatsApp support between sessions',
-        'A monthly report with real ranking and AI-mention data',
+        'Work on clarity and positioning, the inner side of visibility',
+        'WhatsApp support during the Sprint',
+        'A final report with real ranking and AI-mention data',
       ],
       it: [
-        'Tutto ciò che c’è nell’Audit',
+        'Le priorità dell’audit trasformate in un piano chiaro',
         'Implementazione SEO + GEO: struttura, schema, contenuti, citazioni',
         'Un sistema di contenuti costruito sul tuo posizionamento',
-        'Una sessione di mindset al mese per il lavoro interiore',
-        'Supporto su WhatsApp tra una sessione e l’altra',
-        'Un report mensile con dati reali su posizioni e menzioni AI',
+        'Lavoro su chiarezza e posizionamento, il lato interiore della visibilità',
+        'Supporto su WhatsApp durante lo Sprint',
+        'Un report finale con dati reali su posizioni e menzioni AI',
       ],
     },
     forWhom: {
-      en: 'Two spots per quarter. Applications reviewed personally.',
-      it: 'Due posti a trimestre. Valuto personalmente ogni richiesta.',
+      en: 'After the Sprint, if the results come, we can continue with monthly support.',
+      it: 'Dopo lo Sprint, se i risultati arrivano, possiamo continuare con un accompagnamento mensile.',
     },
   },
   {
-    id: 'studio',
-    name: { en: 'Conscious AI Studio', it: 'Studio AI Consapevole' },
+    id: 'setup',
+    name: { en: 'Custom AI Setup', it: 'Setup AI su misura' },
     kicker: { en: 'Learn it · own it', it: 'Impari · resta tuo' },
     promise: {
       en: 'Your own AI marketing system, set up for you and taught to you — so you stop depending on agencies.',
       it: 'Il tuo sistema di marketing con l’AI, impostato per te e insegnato a te: così smetti di dipendere dalle agenzie.',
     },
-    price: { en: 'From €2,900 · one-off', it: 'Da 2.900 € · una tantum' },
+    price: { en: 'Start with a free visibility audit', it: 'Da 1.500 €' },
     includes: {
       en: [
         'A fast, AI-ready website you own (or a rebuild of yours)',
@@ -102,8 +101,8 @@ export const services: Service[] = [
       ],
     },
     forWhom: {
-      en: 'For founders who want their time back — and their independence.',
-      it: 'Per chi vuole riprendersi il proprio tempo e la propria indipendenza.',
+      en: 'Also available: AI workshops for firms and SMEs, half a day online.',
+      it: 'Anche: Workshop AI per studi e PMI, da 690 € (mezza giornata online).',
     },
   },
 ];

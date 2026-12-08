@@ -10,17 +10,17 @@ const { lang } = Astro.props;
 // - GTM 80/20 (ottobre 2026): audit GEO/AI da consulente 1.500–5.000 $
 const c = {
   en: {
-    title: 'Free SEO & AI visibility check-up | Remo Scano',
-    desc: 'Find out why you are not first on Google and whether ChatGPT, Gemini, Perplexity and Claude recommend you. A free check-up — the first part of an analysis agencies charge from €1,000.',
-    cta: 'Request it', label: 'Free check-up', h: 'Find out why<br>you’re not <em>first.</em>',
+    title: 'Free SEO + AI visibility audit | Remo Scano',
+    desc: 'Find out why you are not first on Google and whether ChatGPT, Gemini, Perplexity and Claude recommend you. A free SEO + AI visibility audit: written report and a 30-minute call, no commitment.',
+    cta: 'Request it', label: 'Free SEO + AI visibility audit', h: 'Find out why<br>you’re not <em>first.</em>',
     lead: 'I look at your site the way Google and AI assistants do, and tell you plainly what’s holding you back — and what to fix first.',
     valueT: 'What it’s <em>worth</em>',
     value: [
       ['€1,000–4,000', 'what an agency usually charges for an SEO audit'],
       ['$1,500–5,000', 'what consultants charge for an AI visibility audit'],
-      ['€0', 'what you pay me for the first part of that work'],
+      ['€0', 'what you pay me for this audit'],
     ],
-    valueNote: 'The check-up isn’t the full audit — it’s the part that tells you where you stand and what matters most. Just by getting in touch, you already save money: even if we never work together, you keep the results.',
+    valueNote: 'The audit tells you where you stand and what matters most. Just by getting in touch, you already save money: even if we never work together, you keep the report.',
     sources: 'Market ranges: Milano Finanza (SEO audit), GTM 80/20, 2026 (AI visibility audit).',
     getT: 'What you <em>get</em>',
     get: [
@@ -28,25 +28,25 @@ const c = {
       ['In AI answers', ['5 questions your clients would ask, tested on ChatGPT, Gemini, Perplexity and Claude', 'Who gets recommended instead of you — and why', 'What’s missing for AI assistants to cite you']],
     ],
     howT: 'How it <em>works</em>',
-    how: [['Two minutes', 'Fill in the form and pick a time for a call.'], ['I analyse', 'Before the call I study your site, Google and the AI answers.'], ['30-minute call', 'I walk you through the results. You keep a written summary.']],
-    formT: 'Request your <em>check-up</em>',
+    how: [['Two minutes', 'Fill in the form and pick a time for a call.'], ['I analyse', 'Before the call I study your site, Google and the AI answers.'], ['30-minute call', 'I walk you through the results. You keep the written report.']],
+    formT: 'Request your <em>free audit</em>',
     f: { name: 'Your name', email: 'Email', site: 'Website', siteHint: 'e.g. yourbusiness.com', what: 'What do you offer, and to whom?', whatHint: 'e.g. yoga retreats in Sardinia for teachers', where: 'Where do you work? (optional)', send: 'Continue and choose a time →' },
     formNote: 'No commitment. No newsletter you didn’t ask for. Your details go only into the booking.',
     faqT: 'Why is it free?',
-    faq: 'Because I work with few people and I want to meet them first. If after the check-up you want to go further, the full AI Visibility Audit costs €690 — and it’s credited if you continue with the Partnership. If not, the results are yours.',
+    faq: 'Because I work with few people and I want to meet them first. If after the audit you want to go further, you get a written proposal with a fixed price. If not, the report is yours.',
   },
   it: {
-    title: 'Check-up gratuito di visibilità SEO e AI | Remo Scano',
-    desc: 'Scopri perché non sei primo su Google e se ChatGPT, Gemini, Perplexity e Claude ti consigliano. Un check-up gratuito: la prima parte di un’analisi che le agenzie fanno pagare da 1.000 €.',
-    cta: 'Richiedilo', label: 'Check-up gratuito', h: 'Scopri perché<br>non sei <em>primo.</em>',
+    title: 'Audit Visibilità SEO + AI gratuito | Remo Scano',
+    desc: 'Scopri perché non sei primo su Google e se ChatGPT, Gemini, Perplexity e Claude ti consigliano. Audit Visibilità SEO + AI gratuito: report scritto e call di 30 minuti, senza impegno.',
+    cta: 'Richiedilo', label: 'Audit Visibilità SEO + AI gratuito', h: 'Scopri perché<br>non sei <em>primo.</em>',
     lead: 'Guardo il tuo sito come lo guardano Google e gli assistenti AI, e ti dico con parole semplici cosa ti frena e cosa sistemare per primo.',
     valueT: 'Quanto <em>vale</em>',
     value: [
       ['1.000–4.000 €', 'quanto fa pagare di solito un’agenzia per un audit SEO'],
       ['1.500–5.000 $', 'quanto chiedono i consulenti per un audit di visibilità AI'],
-      ['0 €', 'quanto paghi tu per la prima parte di quel lavoro'],
+      ['0 €', 'quanto paghi tu per questo audit'],
     ],
-    valueNote: 'Il check-up non è l’audit completo: è la parte che ti dice dove sei e cosa conta di più. Già contattandomi risparmi: anche se non lavoreremo mai insieme, i risultati restano tuoi.',
+    valueNote: 'L’audit ti dice dove sei e cosa conta di più. Già contattandomi risparmi: anche se non lavoreremo mai insieme, il report resta tuo.',
     sources: 'Valori di mercato: Milano Finanza (audit SEO), GTM 80/20, 2026 (audit di visibilità AI).',
     getT: 'Cosa <em>ricevi</em>',
     get: [
@@ -54,12 +54,12 @@ const c = {
       ['Nelle risposte delle AI', ['5 domande dei tuoi clienti, provate su ChatGPT, Gemini, Perplexity e Claude', 'Chi viene consigliato al posto tuo, e perché', 'Cosa manca perché gli assistenti AI ti citino']],
     ],
     howT: 'Come <em>funziona</em>',
-    how: [['Due minuti', 'Compili il modulo e scegli l’orario della call.'], ['Analizzo', 'Prima della call studio il tuo sito, Google e le risposte delle AI.'], ['Call di 30 minuti', 'Ti mostro i risultati. Ti resta un riepilogo scritto.']],
-    formT: 'Richiedi il tuo <em>check-up</em>',
+    how: [['Due minuti', 'Compili il modulo e scegli l’orario della call.'], ['Analizzo', 'Prima della call studio il tuo sito, Google e le risposte delle AI.'], ['Call di 30 minuti', 'Ti mostro i risultati. Ti resta il report scritto.']],
+    formT: 'Richiedi il tuo <em>audit gratuito</em>',
     f: { name: 'Il tuo nome', email: 'Email', site: 'Sito web', siteHint: 'es. latuaattivita.it', what: 'Cosa offri, e a chi?', whatHint: 'es. ritiri yoga in Sardegna per insegnanti', where: 'Dove lavori? (facoltativo)', send: 'Continua e scegli l’orario →' },
     formNote: 'Nessun impegno. Nessuna newsletter non richiesta. I tuoi dati finiscono solo nella prenotazione.',
     faqT: 'Perché è gratis?',
-    faq: 'Perché lavoro con poche persone e voglio conoscerle prima. Se dopo il check-up vuoi andare avanti, l’Audit di Visibilità AI completo costa 690 €, ed è scalato se prosegui con il Percorso. Se no, i risultati restano tuoi.',
+    faq: 'Perché lavoro con poche persone e voglio conoscerle prima. Ogni attività è diversa. Dopo l’audit ricevi una proposta scritta con tre opzioni e prezzi fissi: sai quanto spendi prima di iniziare. Se non vuoi proseguire, il report resta tuo.',
   },
 }[lang];
 
@@ -127,7 +127,7 @@ const ld = [{
     const d = new FormData(form);
     const v = (k: string) => String(d.get(k) ?? '').trim();
     const en = form.dataset.lang === 'en';
-    const notes = (en ? 'Free check-up request' : 'Richiesta check-up gratuito') +
+    const notes = (en ? 'Free audit request' : 'Richiesta audit gratuito') +
       `\n${en ? 'Website' : 'Sito'}: ${v('site')}\n${en ? 'What they offer' : 'Cosa offre'}: ${v('what')}` +
       (v('where') ? `\n${en ? 'Where' : 'Dove'}: ${v('where')}` : '');
     const url = new URL(form.dataset.cal!);
