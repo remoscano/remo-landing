@@ -1,0 +1,71 @@
+---
+// Banner dei cookie e Google Analytics 4 (G-6NVHRNQXRJ, proprietà «Remo Scano»).
+// Google Analytics si carica SOLO dopo «Accetta»: prima nessuno script di Google, nessun cookie.
+// La scelta resta nel browser (localStorage 'rs-consenso' = 'si' | 'no').
+// Ogni link con data-cookie-prefs riapre il banner (piè di pagina in Base.astro).
+import { routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  it: { txt: 'Uso Google Analytics per capire quali pagine sono utili. I cookie di Analytics si attivano solo se li accetti.', si: 'Accetta', no: 'Rifiuta', info: 'Privacy', label: 'Cookie' },
+  en: { txt: 'I use Google Analytics to understand which pages are useful. Analytics cookies are set only if you accept them.', si: 'Accept', no: 'Decline', info: 'Privacy', label: 'Cookies' },
+}[lang];
+---
+<div id="rs-consenso" class="consenso" role="dialog" aria-live="polite" aria-label={t.label} hidden>
+  <p>{t.txt} <a href={routes.privacy[lang]}>{t.info}</a></p>
+  <div class="btns">
+    <button type="button" data-consenso="no">{t.no}</button>
+    <button type="button" data-consenso="si">{t.si}</button>
+  </div>
+</div>
+<style is:inline>
+.consenso{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:600px;margin:0 auto;padding:18px 20px;border-radius:24px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(30,20,60,.16);
+  font:15px/1.5 var(--sans);color:var(--ink)}
+.consenso[hidden]{display:none}
+.consenso p{margin:0 0 14px;color:var(--ink2)}
+.consenso a{color:var(--ink)}
+.consenso .btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.consenso button{font:inherit;font-weight:500;padding:11px 22px;border-radius:999px;cursor:pointer;min-width:120px;border:1px solid var(--ink)}
+.consenso button[data-consenso="no"]{background:transparent;color:var(--ink)}
+.consenso button[data-consenso="si"]{background:var(--ink);color:#fff}
+</style>
+<script is:inline>
+(function () {
+  var ID = 'G-6NVHRNQXRJ', K = 'rs-consenso', box = document.getElementById('rs-consenso');
+  function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
+  function carica() {
+    if (window.__rsGa) return; window.__rsGa = 1;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ID);
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function cancellaCookie() {
+    var host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^_ga/.test(n)) ['', '.' + host, '.www.' + host].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+  var v = get();
+  if (v === 'si') carica(); else if (v !== 'no') box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consenso]'); if (!b) return;
+    var scelta = b.getAttribute('data-consenso'), prima = get();
+    set(scelta); box.hidden = true;
+    if (scelta === 'si') carica();
+    else if (prima === 'si') { cancellaCookie(); location.reload(); }
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-cookie-prefs]'); if (!a) return;
+    e.preventDefault(); box.hidden = false;
+  });
+})();
+</script>
