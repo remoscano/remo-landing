@@ -11,6 +11,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/privacy/'),
       i18n: { defaultLocale: 'it', locales: { it: 'it', en: 'en' } },
     }),
   ],

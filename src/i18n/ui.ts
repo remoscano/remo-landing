@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'it';
-export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact' | 'checkup';
+export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact' | 'checkup' | 'privacy';
 
 // Evento da 30 minuti: il modulo del check-up passa qui nome, email e note
 export const CAL_URL = 'https://cal.com/remoscano/30min';
@@ -13,6 +13,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   about: { it: '/chi-sono/', en: '/en/about/' },
   contact: { it: '/contatti/', en: '/en/contact/' },
   checkup: { it: '/check-up-gratuito/', en: '/en/free-check-up/' },
+  privacy: { it: '/privacy/', en: '/en/privacy/' },
 };
 
 export const nav: PageKey[] = ['services', 'work', 'insights', 'about'];
@@ -27,6 +28,8 @@ export const t = {
     checkup: 'Free audit',
     book: 'Book a discovery call',
     switchTo: 'Italiano',
+    privacy: 'Privacy',
+    cookies: 'Cookies',
     tagline: 'SEO · GEO · Conscious AI',
     footer: 'Visibility for businesses of every kind — inside and out. Built without an agency, with AI used on purpose.',
     readMore: 'Read',
@@ -45,6 +48,8 @@ export const t = {
     checkup: 'Audit gratuito',
     book: 'Prenota una call conoscitiva',
     switchTo: 'English',
+    privacy: 'Privacy',
+    cookies: 'Cookie',
     tagline: 'SEO · GEO · AI consapevole',
     footer: 'Visibilità per attività di ogni tipo, dentro e fuori. Senza agenzie, con un uso intenzionale dell’AI.',
     readMore: 'Leggi',

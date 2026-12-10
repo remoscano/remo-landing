@@ -1,0 +1,47 @@
+---
+// Informativa privacy (IT /privacy/, EN /en/privacy/). Bozza: da far verificare a un consulente.
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  it: {
+    title: 'Privacy e cookie | Remo Scano', desc: 'Informativa sulla privacy e sui cookie di remoscano.com.', h: 'Privacy e cookie',
+    intro: 'Questo sito non richiede registrazione e non salva sul server i dati che inserisci. Uso un solo cookie facoltativo, quello di Google Analytics, e solo se lo accetti.',
+    items: [
+      ['Modulo dell’audit gratuito e prenotazioni', 'Il modulo non invia dati a questo sito: apre la prenotazione su Cal.com con nome, email e note già compilati. La prenotazione è gestita da Cal.com (Cal.com, Inc.) secondo la sua informativa. Uso questi dati solo per preparare e svolgere la call.'],
+      ['Statistiche (Google Analytics 4)', 'Se premi «Accetta» nel banner, Google Analytics (Google Ireland Ltd.) registra in forma aggregata le pagine visitate, la durata della visita, il tipo di dispositivo e la zona geografica approssimativa. Base giuridica: il tuo consenso. Se premi «Rifiuta», o non scegli, Google Analytics non viene caricato. Puoi cambiare idea in ogni momento dal link «Cookie» in fondo alla pagina. Google conserva i dati collegati ai cookie al massimo 14 mesi.'],
+      ['Hosting e statistiche senza cookie', 'Il sito è ospitato da Cloudflare, che può registrare dati tecnici (come l’indirizzo IP) per sicurezza e funzionamento, e conta le visite con Cloudflare Web Analytics, che non usa cookie.'],
+      ['Caratteri', 'I caratteri tipografici sono serviti da questo sito, non da Google Fonts.'],
+    ],
+    rights: 'Titolare: Remo Scano. Puoi chiedere l’accesso, la correzione o la cancellazione dei tuoi dati scrivendomi su WhatsApp al +39 371 330 3791. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.',
+    cookie: 'Cambia le preferenze sui cookie',
+  },
+  en: {
+    title: 'Privacy and cookies | Remo Scano', desc: 'Privacy and cookie notice for remoscano.com.', h: 'Privacy and cookies',
+    intro: 'This site requires no registration and does not store the data you enter on its server. It uses one optional cookie, Google Analytics, and only if you accept it.',
+    items: [
+      ['Free audit form and bookings', 'The form sends nothing to this site: it opens the booking page on Cal.com with your name, email and notes already filled in. The booking is handled by Cal.com (Cal.com, Inc.) under its own privacy policy. I use this data only to prepare and hold the call.'],
+      ['Statistics (Google Analytics 4)', 'If you press “Accept” in the banner, Google Analytics (Google Ireland Ltd.) records, in aggregate form, the pages visited, visit length, device type and approximate location. Legal basis: your consent. If you press “Decline”, or make no choice, Google Analytics is not loaded. You can change your mind at any time from the “Cookies” link at the bottom of the page. Google keeps cookie-linked data for at most 14 months.'],
+      ['Hosting and cookieless statistics', 'The site is hosted by Cloudflare, which may log technical data (such as IP address) for security and operation, and counts visits with Cloudflare Web Analytics, which uses no cookies.'],
+      ['Fonts', 'Fonts are served from this site, not from Google Fonts.'],
+    ],
+    rights: 'Data controller: Remo Scano. You can ask to access, correct or delete your data by messaging me on WhatsApp at +39 371 330 3791. You also have the right to lodge a complaint with your data protection authority.',
+    cookie: 'Change cookie preferences',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="privacy" noindex>
+  <main class="wrap privacy">
+    <h1 class="h2">{c.h}</h1>
+    <p class="lead">{c.intro}</p>
+    {c.items.map(([h, p]) => <section><h2 class="h3">{h}</h2><p>{p}</p></section>)}
+    <p>{c.rights}</p>
+    <p><a class="btn" href="#cookie" data-cookie-prefs>{c.cookie}</a></p>
+  </main>
+</Base>
+<style>
+  .privacy{display:grid;gap:22px;max-width:760px;padding-top:clamp(130px,18vh,180px);padding-bottom:clamp(72px,10vw,130px)}
+  .privacy p{color:var(--ink2);font-size:17px}
+  .privacy section{display:grid;gap:8px}
+</style>
