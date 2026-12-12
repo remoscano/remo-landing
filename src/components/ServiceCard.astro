@@ -3,7 +3,6 @@ import type { Service } from '../data/services';
 import type { Lang } from '../i18n/ui';
 interface Props { s: Service; lang: Lang; full?: boolean; featured?: boolean }
 const { s, lang, full = false, featured = false } = Astro.props;
-const onRequest = lang === 'en' ? 'Fixed price · on request' : 'Prezzo fisso · su richiesta';
 ---
 <article class:list={['card reveal', { featured }]} id={s.id}>
   <p class="label">{s.kicker[lang]}</p>
@@ -13,7 +12,7 @@ const onRequest = lang === 'en' ? 'Fixed price · on request' : 'Prezzo fisso ·
     <ul>{s.includes[lang].map((i) => <li>{i}</li>)}</ul>
   )}
   <div class="meta">
-    <p class="price">{s.price ? s.price[lang] : onRequest}</p>
+    {s.price && <p class="price">{s.price[lang]}</p>}
     <p class="who">{s.forWhom[lang]}</p>
   </div>
 </article>
