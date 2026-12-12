@@ -1,0 +1,184 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { sectorGroups, sectors, sectorUrl, type Sector } from '../data/sectors';
+import { productById, productUrl } from '../data/products';
+import { projects } from '../data/projects';
+import { postUrl, readingTime } from '../i18n/posts';
+import { routes, t, type Lang } from '../i18n/ui';
+interface Props { s: Sector; lang: Lang }
+const { s, lang } = Astro.props;
+const L = t[lang];
+const group = sectorGroups.find((g) => g.id === s.group)!;
+const n = s.name[lang];
+const c = {
+  en: {
+    h1: `${n}: <em>get found</em> and get chosen.`, back: 'All industries',
+    pains: 'Sound familiar?', asks: 'What your clients ask Google and AI',
+    asksNote: 'Questions like these, with your town and your services in them. If the answer isn’t you, it’s someone else.',
+    prods: 'What helps most', prodsLead: 'The services that usually make the biggest difference here. The free audit tells you where to start.',
+    how: 'How it <em>works</em>', steps: [
+      ['Free audit', 'I check where you stand on Google, Maps and in AI answers for the searches of your field.'],
+      ['Written proposal', 'Only what you need, with a fixed price agreed before we start.'],
+      ['The work', 'A focused stretch of work, done by me with AI as a working partner.'],
+      ['Real data', 'Before and after, measured: rankings, AI mentions, enquiries.'],
+    ],
+    work: 'Work in this field', noWork: 'I haven’t worked in this field yet: the method is the same one that works in the others.', seeWork: 'See all work',
+    posts: 'Articles for this field', others: 'Related industries', cta: 'Start with the free audit',
+    ctaLead: 'Find out how your business shows up today and what to do first. Written report + 30-minute call, no commitment.',
+  },
+  it: {
+    h1: `${n}: <em>farsi trovare</em> e farsi scegliere.`, back: 'Tutti i settori',
+    pains: 'Ti suona familiare?', asks: 'Cosa chiedono i tuoi clienti a Google e alle AI',
+    asksNote: 'Domande come queste, con la tua città e i tuoi servizi dentro. Se la risposta non sei tu, è qualcun altro.',
+    prods: 'Cosa serve di più', prodsLead: 'I servizi che di solito fanno più differenza in questo settore. L’audit gratuito ti dice da dove partire.',
+    how: 'Come <em>funziona</em>', steps: [
+      ['Audit gratuito', 'Guardo dove sei su Google, su Maps e nelle risposte AI per le ricerche del tuo settore.'],
+      ['Proposta scritta', 'Solo quello che ti serve, con un prezzo fisso deciso prima di iniziare.'],
+      ['Il lavoro', 'Un periodo di lavoro concentrato, fatto da me con l’AI come compagna di lavoro.'],
+      ['Dati veri', 'Prima e dopo, misurati: posizioni, menzioni AI, richieste.'],
+    ],
+    work: 'Lavori in questo settore', noWork: 'Non ho ancora lavorato in questo settore: il metodo è lo stesso che funziona negli altri.', seeWork: 'Vedi tutti i lavori',
+    posts: 'Articoli per questo settore', others: 'Settori vicini', cta: 'Parti dall’audit gratuito',
+    ctaLead: 'Scopri come appare oggi la tua attività e cosa fare per primo. Report scritto + call di 30 minuti, senza impegno.',
+  },
+}[lang];
+const prods = s.products.map((id) => productById(id)!).filter(Boolean);
+const work = (s.work ?? []).map((w) => projects.find((x) => x.slug === w)).filter((x) => !!x);
+const posts = (await getCollection('insights', (x) => x.data.lang === lang && !x.data.draft && (x.data.sectors ?? []).includes(s.id)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const others = sectors.filter((x) => x.group === s.group && x.id !== s.id);
+const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+const title = lang === 'en' ? `SEO, AI and websites for ${n} | Remo Scano` : `SEO, AI e siti per ${n} | Remo Scano`;
+const url = new URL(sectorUrl(s, lang), Astro.site).href;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: lang === 'en' ? `Visibility for ${n}` : `Visibilità per ${n}`,
+    serviceType: 'SEO, GEO and AI marketing', description: s.lead[lang], url, provider: { '@id': `${Astro.site!.origin}/#remo` },
+    audience: { '@type': 'BusinessAudience', name: n }, areaServed: ['IT', 'Worldwide'] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Remo Scano', item: new URL(routes.home[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: L.industries, item: new URL(routes.industries[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: n, item: url } ] },
+];
+---
+<Base lang={lang} title={title} description={s.lead[lang]} page="industries" alternates={{ it: sectorUrl(s, 'it'), en: sectorUrl(s, 'en') }} jsonLd={ld}>
+  <main>
+    <PageHero label={`${group.name[lang]} · ${n}`} title={c.h1} lead={s.lead[lang]} hue={s.hue}>
+      <p class="btns">
+        <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
+        <a class="btn ghost" href={routes.industries[lang]}>← {c.back}</a>
+      </p>
+    </PageHero>
+
+    <section class="band"><div class="wrap two">
+      <div class="box reveal">
+        <h2 class="h3">{c.pains}</h2>
+        <ul class="list">{s.pains[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="box asks reveal">
+        <h2 class="h3">{c.asks}</h2>
+        <ul class="q">{s.asks[lang].map((x) => <li>«{x}»</li>)}</ul>
+        <p class="note">{c.asksNote}</p>
+      </div>
+    </div></section>
+
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal">{c.prods}</h2>
+      <p class="lead reveal pl">{c.prodsLead}</p>
+      <ul class="prods">
+        {prods.map((p) => (
+          <li class="reveal"><a href={productUrl(p, lang)} style={`--h:${p.hue}`}>
+            <span class="dot" aria-hidden="true"></span>
+            <strong>{p.name[lang]}</strong>
+            <span>{p.short[lang]}</span>
+            <span class="go">→</span>
+          </a></li>
+        ))}
+      </ul>
+    </div></section>
+
+    <section class="band"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.how} />
+      <ol class="steps">
+        {c.steps.map(([h, x], i) => <li class="reveal"><span class="n">{i + 1}</span><h3 class="h3">{h}</h3><p>{x}</p></li>)}
+      </ol>
+    </div></section>
+
+    {posts.length > 0 && (
+      <section class="band"><div class="wrap">
+        <h2 class="h2 reveal">{c.posts}</h2>
+        <ul class="posts">
+          {posts.map((x) => (
+            <li class="reveal"><a href={postUrl(x)}>
+              <span class="pm">{fmt.format(x.data.date)} · {readingTime(x.body)} {L.minRead}</span>
+              <strong>{x.data.title}</strong>
+              <span class="pd">{x.data.description}</span>
+            </a></li>
+          ))}
+        </ul>
+      </div></section>
+    )}
+
+    <section class="band warm"><div class="wrap">
+      <h2 class="h2 reveal">{c.work}</h2>
+      {work.length > 0
+        ? <div class="work">{work.map((w, i) => <ProjectCard p={w!} lang={lang} i={i} />)}</div>
+        : <p class="lead reveal nw">{c.noWork} <a href={routes.work[lang]}>{c.seeWork} →</a></p>}
+    </div></section>
+
+    <section class="band"><div class="wrap ctab reveal">
+      <div><h2 class="h2">{c.cta}</h2><p class="lead">{c.ctaLead}</p></div>
+      <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
+    </div></section>
+
+    {others.length > 0 && (
+      <section class="band"><div class="wrap">
+        <h2 class="h3 reveal">{c.others}</h2>
+        <p class="chips reveal">{others.map((o) => <a href={sectorUrl(o, lang)}>{o.name[lang]}</a>)}</p>
+      </div></section>
+    )}
+  </main>
+</Base>
+<style>
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .box{padding:clamp(24px,3vw,36px);border-radius:28px;background:rgba(255,255,255,.75);display:grid;gap:14px;align-content:start}
+  .asks{background:var(--ink);color:#f3f1f6}
+  .list{list-style:none;display:grid}
+  .list li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative;font-size:16px;color:var(--ink2)}
+  .list li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .q{list-style:none;display:grid;gap:10px}
+  .q li{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.3;color:#fff;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.07)}
+  .asks .note{color:#a9a4b6;font-size:14px}
+  .pl{margin:14px 0 clamp(26px,4vw,40px)}
+  .prods{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .prods a{display:grid;gap:8px;padding:22px;border-radius:22px;background:rgba(255,255,255,.8);text-decoration:none;color:inherit;height:100%;position:relative}
+  .prods a:hover{background:#fff}
+  .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,hsl(var(--h) 70% 72%),hsl(calc(var(--h) + 40) 65% 58%))}
+  .prods strong{font-weight:400;font-size:19px;letter-spacing:-.02em;line-height:1.25;padding-right:20px}
+  .prods span{font-size:14.5px;color:var(--muted)}
+  .prods .go{position:absolute;top:20px;right:20px}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+  .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
+  .steps p{color:var(--ink2);font-size:15.5px}
+  .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
+  .posts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
+  .posts a{display:grid;gap:8px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:rgba(255,255,255,.75);text-decoration:none;color:inherit;height:100%}
+  .pm{font-size:13px;color:var(--muted)}
+  .posts strong{font-weight:400;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+  .pd{font-size:15px;color:var(--ink2)}
+  .warm{background:linear-gradient(var(--warm),var(--bg))}
+  .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
+  .nw{margin-top:16px}
+  .nw a{color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:4px}
+  .ctab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:32px;
+    background:linear-gradient(135deg,rgba(245,195,127,.28),rgba(143,128,235,.14))}
+  .ctab .lead{margin-top:12px;max-width:620px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chips a{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;text-decoration:none;color:inherit;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .chips a:hover{box-shadow:inset 0 0 0 1px var(--lilac)}
+  @media (max-width:980px){.prods,.work,.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.two,.prods,.work,.posts,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
