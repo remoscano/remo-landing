@@ -1,0 +1,44 @@
+---
+// Una prova nelle risposte AI: domanda, cosa dice l'AI e screenshot (cliccabile a grandezza piena).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { AiProof } from '../data/aiProof';
+import { projects, projectUrl } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+interface Props { p: AiProof; lang: Lang; showProject?: boolean }
+const { p, lang, showProject = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/ai/*.webp', { eager: true });
+const img = files[`../assets/ai/${p.img}.webp`]?.default;
+const proj = projects.find((x) => x.slug === p.project);
+const alt = lang === 'en' ? `${p.ai} answer to “${p.query}”` : `Risposta di ${p.ai} a «${p.query}»`;
+---
+<figure class="ai reveal">
+  <figcaption>
+    <p class="top">
+      <span class:list={['badge', p.ai === 'ChatGPT' ? 'gpt' : 'gem']}>{p.ai}</span>
+      {showProject && proj && <a class="proj" href={projectUrl(proj, lang)}>{proj.name}</a>}
+    </p>
+    <p class="q">«{p.query}»</p>
+    <p class="f">{p.finding[lang]}</p>
+  </figcaption>
+  {img && (
+    <a class="shot" href={img.src} target="_blank" rel="noopener" aria-label={lang === 'en' ? 'Open the full screenshot' : 'Apri lo screenshot intero'}>
+      <Image src={img} alt={alt} widths={[420, 640]} sizes="(max-width: 700px) 92vw, 420px" loading="lazy" />
+    </a>
+  )}
+</figure>
+<style>
+  .ai{display:grid;gap:14px;align-content:start;padding:18px;border-radius:24px;background:rgba(255,255,255,.75);
+    box-shadow:0 1px 0 rgba(0,0,0,.03),0 30px 60px -40px rgba(60,40,120,.25)}
+  figcaption{display:grid;gap:8px;padding:4px 4px 0}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;color:#fff}
+  .gpt{background:#10a37f}
+  .gem{background:linear-gradient(135deg,#4285f4,#9b72cb)}
+  .proj{font-size:14px;color:var(--muted);text-decoration:none}
+  .proj:hover{color:var(--ink)}
+  .q{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3}
+  .f{font-size:15px;color:var(--ink2)}
+  .shot{display:block;border-radius:14px;overflow:hidden;background:#131314;line-height:0}
+  .shot :global(img){width:100%;height:auto;max-height:360px;object-fit:cover;object-position:top}
+</style>

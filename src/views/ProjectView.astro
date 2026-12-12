@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import ProjectRing from '../components/ProjectRing.astro';
+import AiProofCard from '../components/AiProofCard.astro';
+import { aiProof, AI_PROOF_DATE } from '../data/aiProof';
 import ServiceCard from '../components/ServiceCard.astro';
 import { projects, projectUrl, type Project } from '../data/projects';
 import { details } from '../data/projectDetails';
@@ -40,6 +42,7 @@ const c = {
   },
 }[lang];
 
+const proofs = aiProof.filter((x) => x.project === p.slug);
 // solo le ricerche nei primi 5 posti, al massimo 10
 const ranks = (d?.ranks ?? []).filter((r) => r.pos <= 5).sort((a, b) => a.pos - b.pos || (b.vol ?? 0) - (a.vol ?? 0)).slice(0, 10);
 // volume e pagina compaiono solo se ci sono per tutte le righe
@@ -91,6 +94,14 @@ const ld = [
         <ul>{d.did[lang].map((x) => <li>{x}</li>)}</ul>
       </div>
     </div></section>
+
+    {proofs.length > 0 && (
+      <section class="band aiw"><div class="wrap">
+        <h2 class="h3 reveal">{lang === 'en' ? 'What AI assistants say' : 'Cosa dicono le AI'}</h2>
+        <p class="note reveal">{lang === 'en' ? `Questions asked in a new chat on ${AI_PROOF_DATE.en}. Answers change over time: these are real screenshots from that day.` : `Domande fatte in una chat nuova il ${AI_PROOF_DATE.it}. Le risposte cambiano nel tempo: questi sono screenshot reali di quel giorno.`}</p>
+        <div class="aig">{proofs.map((x) => <AiProofCard p={x} lang={lang} />)}</div>
+      </div></section>
+    )}
 
     {ranks.length > 0 && (
       <section class="band iris"><div class="wrap">
@@ -166,6 +177,7 @@ const ld = [
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
   .warm{background:linear-gradient(var(--warm),var(--bg))}
+  .aig{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:24px;align-items:start}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
   .head .lead{margin-top:14px}
   .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
