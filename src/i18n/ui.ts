@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'it';
-export type PageKey = 'home' | 'services' | 'work' | 'insights' | 'about' | 'contact' | 'checkup' | 'privacy';
+export type PageKey = 'home' | 'services' | 'industries' | 'work' | 'insights' | 'about' | 'contact' | 'checkup' | 'privacy';
 
 // Evento da 30 minuti: il modulo del check-up passa qui nome, email e note
 export const CAL_URL = 'https://cal.com/remoscano/30min';
@@ -8,6 +8,7 @@ export const CAL_URL = 'https://cal.com/remoscano/30min';
 export const routes: Record<PageKey, Record<Lang, string>> = {
   home: { it: '/', en: '/en/' },
   services: { it: '/servizi/', en: '/en/services/' },
+  industries: { it: '/settori/', en: '/en/industries/' },
   work: { it: '/lavori/', en: '/en/work/' },
   insights: { it: '/articoli/', en: '/en/insights/' },
   about: { it: '/chi-sono/', en: '/en/about/' },
@@ -16,11 +17,12 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   privacy: { it: '/privacy/', en: '/en/privacy/' },
 };
 
-export const nav: PageKey[] = ['services', 'work', 'insights', 'about'];
+export const nav: PageKey[] = ['services', 'industries', 'work', 'insights', 'about'];
 
 export const t = {
   en: {
     services: 'Services',
+    industries: 'Industries',
     work: 'Work',
     insights: 'Insights',
     about: 'About',
@@ -41,6 +43,7 @@ export const t = {
   },
   it: {
     services: 'Servizi',
+    industries: 'Settori',
     work: 'Lavori',
     insights: 'Articoli',
     about: 'Chi sono',

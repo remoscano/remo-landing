@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import { pillars, productUrl, type Product } from '../data/products';
 import { projects } from '../data/projects';
+import { sectors, sectorUrl } from '../data/sectors';
 import { postUrl, readingTime } from '../i18n/posts';
 import { routes, t, type Lang } from '../i18n/ui';
 interface Props { p: Product; lang: Lang }
@@ -40,6 +41,7 @@ const c = {
 }[lang];
 const posts = (await getCollection('insights', (x) => x.data.lang === lang && x.data.service === p.id && !x.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const inSectors = sectors.filter((x) => x.products.includes(p.id));
 const work = (p.work ?? []).map((s) => projects.find((x) => x.slug === s)).filter((x) => !!x);
 const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
 const title = `${p.name[lang]} | Remo Scano`;
@@ -79,6 +81,10 @@ const ld = [
       <h2 class="h3">{c.who}</h2>
       <p class="chips">{p.forWhom[lang].map((x) => <span>{x}</span>)}</p>
       <p class="note">{c.whoNote}</p>
+      {inSectors.length > 0 && <>
+        <h3 class="h3 sh">{lang === 'en' ? 'By industry' : 'Per settore'}</h3>
+        <p class="chips links">{inSectors.map((x) => <a href={sectorUrl(x, lang)}>{x.name[lang]}</a>)}</p>
+      </>}
     </div></section>
 
     <section class="band iris"><div class="wrap">
@@ -142,6 +148,9 @@ const ld = [
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
   .note{margin-top:14px;font-size:14px;color:var(--muted)}
+  .sh{margin-top:clamp(28px,4vw,40px)}
+  .links a{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;text-decoration:none;color:inherit}
+  .links a:hover{box-shadow:inset 0 0 0 1px var(--lilac);background:#fff}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
   .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
   .steps p{color:var(--ink2);font-size:15.5px}

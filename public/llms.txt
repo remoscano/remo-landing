@@ -37,6 +37,56 @@ Work less:
 - [Custom AI Setup](https://www.remoscano.com/servizi/setup-ai/): Your AI marketing system, set up for you and taught to you. English: https://www.remoscano.com/en/services/custom-ai-setup/
 - [AI Workshops for Teams](https://www.remoscano.com/servizi/workshop-ai/): A hands-on half day to use AI in everyday work, on your real cases. English: https://www.remoscano.com/en/services/ai-workshops/
 
+## Industries
+One page per kind of business, with typical problems, what clients ask Google and AI, and the services that help most. Index: https://www.remoscano.com/settori/ (English: https://www.remoscano.com/en/industries/)
+
+Tourism & hospitality:
+- [Hotels & B&Bs](https://www.remoscano.com/settori/hotel-bb/) · English: https://www.remoscano.com/en/industries/hotels-bnbs/
+- [Holiday homes & short lets](https://www.remoscano.com/settori/case-vacanza-affitti-brevi/) · English: https://www.remoscano.com/en/industries/holiday-rentals/
+- [Restaurants, bars & venues](https://www.remoscano.com/settori/ristoranti-bar/) · English: https://www.remoscano.com/en/industries/restaurants-bars/
+- [Tours, excursions & boat rentals](https://www.remoscano.com/settori/escursioni-tour-noleggi-barche/) · English: https://www.remoscano.com/en/industries/tours-boat-rentals/
+- [Travel agencies & tour operators](https://www.remoscano.com/settori/agenzie-viaggio-tour-operator/) · English: https://www.remoscano.com/en/industries/travel-agencies-tour-operators/
+- [Retreats, yoga & wellness holidays](https://www.remoscano.com/settori/ritiri-yoga-benessere/) · English: https://www.remoscano.com/en/industries/retreats-yoga-wellness/
+- [Events, festivals & weddings](https://www.remoscano.com/settori/eventi-festival-matrimoni/) · English: https://www.remoscano.com/en/industries/events-festivals-weddings/
+
+Health & wellbeing:
+- [Dentists & dental clinics](https://www.remoscano.com/settori/dentisti/) · English: https://www.remoscano.com/en/industries/dentists/
+- [Medical practices & clinics](https://www.remoscano.com/settori/studi-medici-cliniche/) · English: https://www.remoscano.com/en/industries/medical-practices-clinics/
+- [Physiotherapists & osteopaths](https://www.remoscano.com/settori/fisioterapisti-osteopati/) · English: https://www.remoscano.com/en/industries/physiotherapists-osteopaths/
+- [Psychologists, therapists & counsellors](https://www.remoscano.com/settori/psicologi-terapeuti/) · English: https://www.remoscano.com/en/industries/psychologists-therapists/
+- [Beauty salons, hairdressers & spas](https://www.remoscano.com/settori/estetica-parrucchieri-spa/) · English: https://www.remoscano.com/en/industries/beauty-hair-spa/
+- [Gyms, fitness studios & personal trainers](https://www.remoscano.com/settori/palestre-personal-trainer/) · English: https://www.remoscano.com/en/industries/gyms-personal-trainers/
+- [Nutritionists & dietitians](https://www.remoscano.com/settori/nutrizionisti-dietisti/) · English: https://www.remoscano.com/en/industries/nutritionists-dietitians/
+
+Professionals & firms:
+- [Lawyers & law firms](https://www.remoscano.com/settori/avvocati-studi-legali/) · English: https://www.remoscano.com/en/industries/lawyers-law-firms/
+- [Accountants & payroll consultants](https://www.remoscano.com/settori/commercialisti-consulenti-lavoro/) · English: https://www.remoscano.com/en/industries/accountants-payroll/
+- [Architects, engineers & surveyors](https://www.remoscano.com/settori/architetti-ingegneri-geometri/) · English: https://www.remoscano.com/en/industries/architects-engineers/
+- [Consultants, coaches & trainers](https://www.remoscano.com/settori/consulenti-coach-formatori/) · English: https://www.remoscano.com/en/industries/consultants-coaches/
+- [Real estate agencies & agents](https://www.remoscano.com/settori/agenzie-immobiliari/) · English: https://www.remoscano.com/en/industries/real-estate-agencies/
+
+Retail, craft & services:
+- [Local shops & businesses](https://www.remoscano.com/settori/negozi-locali/) · English: https://www.remoscano.com/en/industries/local-shops/
+- [E-commerce & online shops](https://www.remoscano.com/settori/e-commerce/) · English: https://www.remoscano.com/en/industries/ecommerce/
+- [Artisans & workshops](https://www.remoscano.com/settori/artigiani-laboratori/) · English: https://www.remoscano.com/en/industries/artisans-workshops/
+- [Wineries & food producers](https://www.remoscano.com/settori/cantine-produttori-agroalimentari/) · English: https://www.remoscano.com/en/industries/wineries-food-producers/
+- [Contractors & home services](https://www.remoscano.com/settori/imprese-edili-servizi-casa/) · English: https://www.remoscano.com/en/industries/contractors-home-services/
+- [Car, van & vehicle rentals](https://www.remoscano.com/settori/noleggi-auto-furgoni/) · English: https://www.remoscano.com/en/industries/car-van-rentals/
+- [Garages, body shops & dealers](https://www.remoscano.com/settori/officine-concessionari/) · English: https://www.remoscano.com/en/industries/garages-dealers/
+
+Culture, arts & education:
+- [Schools, courses & academies](https://www.remoscano.com/settori/scuole-corsi-accademie/) · English: https://www.remoscano.com/en/industries/schools-courses-academies/
+- [Teachers, tutors & online courses](https://www.remoscano.com/settori/insegnanti-tutor-online/) · English: https://www.remoscano.com/en/industries/teachers-online-tutors/
+- [Musicians, artists & creatives](https://www.remoscano.com/settori/musicisti-artisti/) · English: https://www.remoscano.com/en/industries/musicians-artists/
+- [Photographers & videographers](https://www.remoscano.com/settori/fotografi-videomaker/) · English: https://www.remoscano.com/en/industries/photographers-videographers/
+- [Authors, publishers & podcasters](https://www.remoscano.com/settori/autori-editori/) · English: https://www.remoscano.com/en/industries/authors-publishers/
+- [Associations & nonprofits](https://www.remoscano.com/settori/associazioni-no-profit/) · English: https://www.remoscano.com/en/industries/associations-nonprofits/
+
+Companies & B2B:
+- [Manufacturing & SMEs](https://www.remoscano.com/settori/pmi-produzione/) · English: https://www.remoscano.com/en/industries/manufacturing-smes/
+- [B2B services](https://www.remoscano.com/settori/servizi-alle-imprese-b2b/) · English: https://www.remoscano.com/en/industries/b2b-services/
+- [Startups & SaaS](https://www.remoscano.com/settori/startup-saas/) · English: https://www.remoscano.com/en/industries/startups-saas/
+
 ## Results (client sites built and managed by Remo)
 - RG Rent (van rental, Sassari): +66% sales after the first year; first on Google and Google Maps for "noleggio furgone Sassari".
 - Luxury Boat Sardinia (Stintino): site rebuilt and Google Maps profile created; first on Google and Maps for "noleggio gommoni Stintino".
