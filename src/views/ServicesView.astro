@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { products, productUrl } from '../data/products';
 import { services } from '../data/services';
 import { t, routes, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -9,10 +11,11 @@ const { lang } = Astro.props;
 const L = t[lang];
 const c = {
   en: {
-    title: 'Services — Free SEO + AI visibility audit | Remo Scano',
+    title: 'Services — Google Maps, GEO, SEO, websites and AI | Remo Scano',
     desc: 'Start with a free SEO + AI visibility audit: why you’re not first on Google, and what AI assistants say about you. Then a written proposal built around your business.',
     label: 'Services', h: 'Clear offers.<br><em>No agency.</em>',
     lead: 'I work alone, on purpose: fewer clients, more attention. Every project starts from the same question — what do you stand for? — and ends with you being understood by people, Google and AI.',
+    whatT: 'What I can <em>do for you</em>', whatL: 'Ten services in three areas. Each has its own page, with the articles on the topic.', startT: 'Where to <em>start</em>',
     steps: 'How it <em>works</em>',
     s: [
       ['Free audit', 'I analyse your Google and AI visibility for free: you get a written report and we go through it in a 30-minute call.'],
@@ -29,10 +32,11 @@ const c = {
     ],
   },
   it: {
-    title: 'Servizi — Audit SEO + AI gratuito, Sprint e Setup AI | Remo Scano',
-    desc: 'Si parte da un Audit Visibilità SEO + AI gratuito. Poi uno Sprint Start sulle priorità emerse o un Setup AI su misura, con prezzi fissi decisi prima di iniziare.',
+    title: 'Servizi — Google Maps, GEO, SEO, siti e AI | Remo Scano',
+    desc: 'Scheda Google Maps, visibilità nelle AI, SEO, siti, contenuti e automazioni. Si parte da un audit SEO + AI gratuito, poi una proposta su misura.',
     label: 'Servizi', h: 'Offerte chiare.<br><em>Nessuna agenzia.</em>',
     lead: 'Lavoro da solo, per scelta: meno clienti, più attenzione. Ogni progetto parte dalla stessa domanda, cosa rappresenti?, e finisce con te capito da persone, Google e AI.',
+    whatT: 'Cosa posso <em>fare per te</em>', whatL: 'Dieci servizi in tre aree. Ognuno ha la sua pagina, con gli articoli sul tema.', startT: 'Da dove <em>si parte</em>',
     steps: 'Come <em>funziona</em>',
     s: [
       ['Audit gratuito', 'Analizzo gratis la tua visibilità su Google e nelle AI: ricevi un report scritto e lo leggiamo insieme in una call di 30 minuti.'],
@@ -50,16 +54,22 @@ const c = {
   },
 }[lang];
 const ld = [
-  ...services.map((s) => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], description: s.promise[lang],
-    provider: { '@id': `${Astro.site!.origin}/#remo` }, url: new URL(`${routes.services[lang]}#${s.id}`, Astro.site).href })),
+  ...products.map((p) => ({ '@context': 'https://schema.org', '@type': 'Service', name: p.name[lang], serviceType: p.serviceType, description: p.short[lang],
+    provider: { '@id': `${Astro.site!.origin}/#remo` }, url: new URL(productUrl(p, lang), Astro.site).href })),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="services" jsonLd={ld}>
   <main>
     <PageHero label={c.label} title={c.h} lead={c.lead} hue={255} />
-    <section class="band"><div class="wrap cards">
-      {services.map((s, i) => <ServiceCard s={s} lang={lang} full featured={i === 1} />)}
+    <section class="band"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.whatT} />
+      <p class="lead reveal wl">{c.whatL}</p>
+      <ProductGrid lang={lang} />
+    </div></section>
+    <section class="band"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.startT} />
+      <div class="cards">{services.map((s, i) => <ServiceCard s={s} lang={lang} full featured={i === 1} />)}</div>
     </div></section>
     <section class="band iris"><div class="wrap">
       <h2 class="h2 reveal" set:html={c.steps} />
@@ -79,7 +89,8 @@ const ld = [
   </main>
 </Base>
 <style>
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:clamp(28px,4vw,44px)}
+  .wl{margin:14px 0 clamp(28px,4vw,44px)}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
   .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
   .steps p{color:var(--ink2);font-size:15.5px}

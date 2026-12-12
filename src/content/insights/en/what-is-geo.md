@@ -5,6 +5,7 @@ date: 2026-12-05
 category: "GEO & AI Search"
 lang: en
 translationKey: what-is-geo
+service: ai-visibility
 ---
 
 More and more people don't search anymore. They ask. "Which yoga retreat in Sardinia is good for beginners?" "Who can help me with SEO in Italy?" And instead of ten blue links, they get one answer — sometimes with your name in it, often without.

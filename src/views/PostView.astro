@@ -4,12 +4,14 @@ import Base from '../layouts/Base.astro';
 import DotSphere from '../components/DotSphere.astro';
 import { postAlternates, readingTime } from '../i18n/posts';
 import { routes, t, CAL_URL } from '../i18n/ui';
+import { productById, productUrl } from '../data/products';
 interface Props { post: CollectionEntry<'insights'> }
 const { post } = Astro.props;
 const { lang } = post.data;
 const L = t[lang];
 const { Content } = await render(post);
 const alternates = await postAlternates(post);
+const prod = post.data.service ? productById(post.data.service) : undefined;
 const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ld = [{
@@ -35,6 +37,14 @@ const ld = [{
       </div>
     </header>
     <article class="wrap narrow prose"><Content /></article>
+    {prod && (
+      <aside class="wrap narrow"><a class="prod" href={productUrl(prod, lang)}>
+        <span class="label">{lang === 'en' ? 'Service' : 'Servizio'}</span>
+        <strong>{prod.name[lang]}</strong>
+        <span>{prod.short[lang]}</span>
+        <span class="go">{lang === 'en' ? 'See how I can help' : 'Scopri come posso aiutarti'} →</span>
+      </a></aside>
+    )}
     <aside class="wrap narrow end">
       <DotSphere hue={38} seed={4} size={160} count={360} />
       <a class="btn" href={CAL_URL} rel="noopener">{L.book} →</a>
@@ -55,6 +65,11 @@ const ld = [{
   .prose :global(li){margin-bottom:.5em}
   .prose :global(a){color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:3px}
   .prose :global(em){font-size:1.08em}
+  .prod{display:grid;gap:8px;padding:clamp(22px,3vw,32px);border-radius:24px;text-decoration:none;color:inherit;margin-bottom:28px;
+    background:linear-gradient(135deg,rgba(245,195,127,.25),rgba(143,128,235,.12))}
+  .prod strong{font-weight:400;font-size:24px;letter-spacing:-.02em}
+  .prod span{color:var(--ink2);font-size:16px}
+  .prod .go{color:var(--ink);font-size:15px;margin-top:4px}
   .end{display:flex;align-items:center;gap:24px;padding-bottom:clamp(72px,10vw,130px)}
   .end :global(svg){width:110px;height:auto}
 </style>

@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import ProductGrid from '../components/ProductGrid.astro';
 import ProjectRing from '../components/ProjectRing.astro';
 import DotSphere from '../components/DotSphere.astro';
-import { services } from '../data/services';
+import { products } from '../data/products';
 import { routes, t, CAL_URL, type Lang } from '../i18n/ui';
 import { postUrl } from '../i18n/posts';
 
@@ -26,7 +26,7 @@ const c = {
       { label: '03 — Inside', title: 'What’s <em>inside</em><br>gets found.', l: 'You learn to use AI consciously — so your marketing runs without you, and you get your time back for what matters.', r: 'AI as a tool, not a master.' },
     ],
     end: { label: '04 — Found', title: 'Be seen.<br><em>Truly.</em>', copy: 'Start with a free SEO + AI visibility audit: why you’re not first on Google, and what AI assistants say about you.' },
-    svcTitle: 'Three ways to <em>work together</em>',
+    svcTitle: 'What I can <em>do for you</em>',
     workTitle: 'Sites that <em>get found</em>',
     workLead: 'From boats in Sardinia to temples in Egypt: small businesses with something real to say — built to be understood by people, Google and AI.',
     insTitle: 'Notes on search, AI and <em>clarity</em>',
@@ -42,7 +42,7 @@ const c = {
       { label: '03 — Dentro', title: 'Ciò che è <em>dentro</em><br>viene trovato.', l: 'Impari a usare l’AI in modo consapevole: il tuo marketing va avanti senza di te, e tu ritrovi tempo per ciò che conta.', r: 'L’AI come strumento, non come padrone.' },
     ],
     end: { label: '04 — Trovato', title: 'Fatti vedere.<br><em>Davvero.</em>', copy: 'Parti dall’Audit Visibilità SEO + AI gratuito: perché non sei primo su Google, e cosa dicono di te gli assistenti AI.' },
-    svcTitle: 'Tre modi per <em>lavorare insieme</em>',
+    svcTitle: 'Cosa posso <em>fare per te</em>',
     workTitle: 'Siti che si <em>fanno trovare</em>',
     workLead: 'Dalle barche in Sardegna ai templi d’Egitto: piccole attività con qualcosa di vero da dire, costruite per essere capite da persone, Google e AI.',
     insTitle: 'Note su ricerca, AI e <em>chiarezza</em>',
@@ -53,7 +53,7 @@ const ld = [{
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Remo Scano',
   url: new URL(routes.home[lang], Astro.site).href, description: c.desc, founder: { '@id': `${Astro.site!.origin}/#remo` },
   areaServed: ['IT', 'EU', 'Worldwide'], availableLanguage: ['en', 'it'],
-  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name[lang], description: s.promise[lang] } })),
+  makesOffer: products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name[lang], description: p.short[lang] } })),
 }];
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="home" jsonLd={ld}>
@@ -95,8 +95,8 @@ const ld = [{
           <h2 class="h2" set:html={c.svcTitle} />
           <a class="link" href={routes.services[lang]}>{L.seeServices} →</a>
         </div>
-        <div class="svc">
-          {services.map((s, i) => <ServiceCard s={s} lang={lang} featured={i === 1} />)}
+        <div class="svcg">
+          <ProductGrid lang={lang} />
         </div>
       </div>
     </section>

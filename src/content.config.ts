@@ -1,8 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { productIds } from './data/products';
 
 // Articoli: un file .md per articolo, in src/content/insights/en o /it.
 // translationKey collega la versione inglese a quella italiana dello stesso articolo.
+// service: id del prodotto a cui l'articolo appartiene (src/data/products.ts); l'articolo compare nella pagina di quel prodotto.
 const insights = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
   schema: z.object({
@@ -13,6 +15,7 @@ const insights = defineCollection({
     category: z.enum(['GEO & AI Search', 'SEO', 'Conscious AI', 'Inner work']),
     lang: z.enum(['en', 'it']),
     translationKey: z.string(),
+    service: z.enum(productIds).optional(),
     draft: z.boolean().default(false),
   }),
 });
