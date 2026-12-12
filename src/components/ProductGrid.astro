@@ -2,10 +2,10 @@
 // Griglia dei prodotti divisa per area (Farsi trovare / Farsi scegliere / Lavorare meno).
 import { pillars, products, productUrl } from '../data/products';
 import type { Lang } from '../i18n/ui';
-interface Props { lang: Lang; exclude?: string }
-const { lang, exclude } = Astro.props;
+interface Props { lang: Lang; exclude?: string; compact?: boolean }
+const { lang, exclude, compact = false } = Astro.props;
 ---
-<div class="pillars">
+<div class:list={['pillars', { compact }]}>
   {pillars.map((pl, k) => (
     <section class="pl reveal">
       <p class="label"><span class="n">{k + 1}</span>{pl.name[lang]}</p>
@@ -14,7 +14,7 @@ const { lang, exclude } = Astro.props;
         {products.filter((p) => p.pillar === pl.id && p.id !== exclude).map((p) => (
           <li><a href={productUrl(p, lang)} style={`--h:${p.hue}`}>
             <span class="dot" aria-hidden="true"></span>
-            <span class="t"><strong>{p.name[lang]}</strong><span>{p.short[lang]}</span></span>
+            <span class="t"><strong>{p.name[lang]}</strong>{!compact && <span>{p.short[lang]}</span>}</span>
             <span class="ar" aria-hidden="true">→</span>
           </a></li>
         ))}
@@ -39,5 +39,8 @@ const { lang, exclude } = Astro.props;
   .ar{color:var(--muted);transition:transform .3s;margin-top:2px}
   a:hover .ar{transform:translateX(4px);color:var(--ink)}
   a:hover strong{text-decoration:underline;text-decoration-color:var(--lilac);text-underline-offset:4px}
+  .compact a{padding:11px 0}
+  .compact strong{font-size:16.5px}
+  .compact .dot{margin-top:6px}
   @media (max-width:980px){.pillars{grid-template-columns:minmax(0,1fr)}}
 </style>
