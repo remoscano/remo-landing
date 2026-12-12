@@ -11,6 +11,8 @@ export interface Project {
   text: { en: string; it: string };
   // Risultato ottenuto (raccontato da Remo). Appare in evidenza sulle schede.
   result?: { en: string; it: string };
+  // true se il sito è in prima pagina su Google per le sue ricerche principali, senza pubblicità (lo dice il risultato).
+  page1?: boolean;
 }
 
 export const projectUrl = (p: { slug: string }, lang: 'en' | 'it') => (lang === 'en' ? `/en/work/${p.slug}/` : `/lavori/${p.slug}/`);
@@ -18,6 +20,7 @@ export const projectUrl = (p: { slug: string }, lang: 'en' | 'it') => (lang === 
 export const projects: Project[] = [
   {
     slug: 'rg-rent',
+    page1: true,
     name: 'RG Rent',
     url: 'https://www.rg-rent.com',
     hue: 0,
@@ -35,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'luxury-boat-sardinia',
+    page1: true,
     name: 'Luxury Boat Sardinia',
     url: 'https://www.luxuryboat.it',
     hue: 200,
@@ -69,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'kitesurfing-brazil',
+    page1: true,
     name: 'Kitesurfing Brazil',
     url: 'https://www.kitesurfingbrazil.com',
     hue: 45,
@@ -86,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'blue-lotus-reise',
+    page1: true,
     name: 'Blue Lotus Reise',
     url: 'https://www.bluelotusreise.com',
     hue: 230,
@@ -103,6 +109,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sardinia-retreat',
+    page1: true,
     name: 'Sardinia Retreat',
     url: 'https://www.sardiniaretreat.com',
     hue: 165,
@@ -120,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ranu-giuliana-rais',
+    page1: true,
     name: 'Ranu — Giuliana Rais',
     url: 'https://www.giulianarais.com',
     hue: 15,
@@ -171,6 +179,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'federico-melis',
+    page1: true,
     name: 'Federico Melis',
     url: 'https://www.federicomelis.me',
     hue: 280,
@@ -205,6 +214,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sardinia-yoga-festival',
+    page1: true,
     name: 'Sardinia Yoga Festival',
     url: 'https://sardiniayogafestival.com',
     hue: 35,

@@ -7,6 +7,7 @@ import { aiProof, AI_PROOF_DATE } from '../data/aiProof';
 import ProjectRing from '../components/ProjectRing.astro';
 import DotSphere from '../components/DotSphere.astro';
 import { products } from '../data/products';
+import { projects } from '../data/projects';
 import { routes, t, CAL_URL, type Lang } from '../i18n/ui';
 import { postUrl } from '../i18n/posts';
 
@@ -14,6 +15,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = t[lang];
 const proofs = aiProof.filter((x) => x.featured);
+// Numeri in evidenza: calcolati dai dati, così restano veri quando si aggiunge un sito o una prova.
+const langCount = new Set(projects.flatMap((p) => p.langs.split('/').map((x) => x.trim()))).size;
+const stats = [
+  { n: String(projects.length), it: 'siti realizzati, dalla Sardegna al Brasile', en: 'sites built, from Sardinia to Brazil' },
+  { n: String(langCount), it: 'lingue: italiano, inglese e tedesco', en: 'languages: Italian, English and German' },
+  { n: String(projects.filter((p) => p.page1).length), it: 'in prima pagina su Google, senza pubblicità a pagamento', en: 'on Google’s first page, without paid ads' },
+  { n: String(new Set(aiProof.map((x) => x.project)).size), it: `citati da ChatGPT o Gemini (prove del ${AI_PROOF_DATE.it})`, en: `named by ChatGPT or Gemini (checked ${AI_PROOF_DATE.en})` },
+];
 const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 
@@ -92,6 +101,12 @@ const ld = [{
   </main>
 
   <div class="after">
+    <section class="band stats" aria-label={lang === 'en' ? 'Results in numbers' : 'I risultati in numeri'}>
+      <div class="wrap">
+        <ul class="statg">{stats.map((x) => <li class="reveal"><strong>{x.n}</strong><span>{x[lang]}</span></li>)}</ul>
+        <p class="statn"><a class="link" href={routes.work[lang]}>{lang === 'en' ? 'See every case study' : 'Guarda tutti i casi studio'} →</a></p>
+      </div>
+    </section>
     <section class="band warm">
       <div class="wrap">
         <div class="head reveal">
@@ -183,6 +198,14 @@ const ld = [{
   .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
   .after{position:relative;z-index:5;background:var(--bg)}
+  .stats{padding-block:clamp(56px,8vw,96px)}
+  .statg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .statg li{display:grid;gap:10px;align-content:start;padding:28px;border-radius:28px;background:rgba(255,255,255,.75)}
+  .statg strong{font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.05em;font-weight:500;font-variant-numeric:tabular-nums}
+  .statg span{font-size:15px;line-height:1.4;color:var(--ink2)}
+  .statn{margin-top:24px}
+  @media (max-width:980px){.statg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:420px){.statg{gap:12px}.statg li{padding:20px}}
   .warm{background:linear-gradient(var(--warm), var(--bg))}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
   .head .lead{margin-top:18px}
