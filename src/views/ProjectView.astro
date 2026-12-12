@@ -126,7 +126,7 @@ const ld = [
         <div><h2 class="h2">{c.more}</h2><p class="lead">{c.moreLead}</p></div>
         <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
       </div>
-      <div class="svc">{services.map((s, k) => <ServiceCard s={s} lang={lang} featured={k === 1} />)}</div>
+      <div class="svc">{services.filter((s) => s.id === 'audit' || s.id === 'sprint').map((s) => <ServiceCard s={s} lang={lang} featured={s.id === 'sprint'} />)}</div>
     </div></section>
 
     <section class="band others">
