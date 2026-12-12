@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProductGrid from '../components/ProductGrid.astro';
+import AiProofCard from '../components/AiProofCard.astro';
+import { aiProof, AI_PROOF_DATE } from '../data/aiProof';
 import ProjectRing from '../components/ProjectRing.astro';
 import DotSphere from '../components/DotSphere.astro';
 import { products } from '../data/products';
@@ -11,6 +13,7 @@ import { postUrl } from '../i18n/posts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = t[lang];
+const proofs = aiProof.filter((x) => x.featured);
 const posts = (await getCollection('insights', (p) => p.data.lang === lang && !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 
@@ -102,6 +105,16 @@ const ld = [{
       </div>
     </section>
 
+    <section class="band aip">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><h2 class="h2" set:html={lang === 'en' ? 'When people ask AI, <em>my clients come up</em>' : 'Quando chiedono all’AI, <em>escono i miei clienti</em>'} />
+          <p class="lead">{lang === 'en' ? `Real ChatGPT answers, asked in a new chat on ${AI_PROOF_DATE.en}. Every case study shows the full set, Gemini included.` : `Risposte reali di ChatGPT, chieste in una chat nuova il ${AI_PROOF_DATE.it}. In ogni caso studio trovi tutte le prove, anche su Gemini.`}</p></div>
+        </div>
+        <div class="aiscroll">{proofs.map((x) => <AiProofCard p={x} lang={lang} showProject />)}</div>
+      </div>
+    </section>
+
     <section class="band">
       <div class="wrap">
         <div class="head reveal">
@@ -174,6 +187,8 @@ const ld = [{
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
   .head .lead{margin-top:18px}
   .bysec{margin-top:24px}
+  .aiscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:20px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;align-items:start}
+  .aiscroll > :global(*){scroll-snap-align:start}
   .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
     .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .post{display:grid;gap:14px;align-content:start;padding:30px;border-radius:28px;background:rgba(255,255,255,.7);text-decoration:none;
