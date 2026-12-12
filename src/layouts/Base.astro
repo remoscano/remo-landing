@@ -3,6 +3,7 @@ import '@fontsource/inter-tight/latin-400.css';
 import '@fontsource/inter-tight/latin-500.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/global.css';
+import Newsletter from '../components/Newsletter.astro';
 import Consenso from '../components/Consenso.astro';
 import { routes, nav, t, CAL_URL, type Lang, type PageKey } from '../i18n/ui';
 
@@ -84,6 +85,7 @@ const baseLd = {
   <slot />
 
   <footer class="foot">
+    <div class="wrap"><Newsletter lang={lang} /></div>
     <div class="wrap fgrid">
       <div>
         <p class="fname">Remo Scano</p>

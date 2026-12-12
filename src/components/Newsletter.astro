@@ -1,0 +1,89 @@
+---
+// Iscrizione alla newsletter (Brevo, lista «Newsletter remoscano.com»).
+// Il modulo invia l'email direttamente al modulo Brevo: nessun dato passa da questo sito.
+// Quando su Brevo è attiva la doppia conferma, metti DOUBLE_OPTIN a true: cambia il messaggio dopo l'invio.
+import { routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const BREVO_ACTION = 'https://f3afd924.sibforms.com/serve/MUIFAM4LL5-POWtkbYf_IVIfWph5kHjUe5a2ubkWHrDqNPd5KLOZUpf0wp-kBUNWsP-B1NRh2tO1-VUyyT4yfAuG6EhnTsbeLzpuAnP0xmB051X0XUKGnNOHsvM8DZ0ocD8QE32D7LTuDm6VPiTTVknrVYfT-dVF_v4czvZ8MHK4Y8TtQ4C6yOfihwINghGTy3qSuAzbqsmMs0OndA==';
+const DOUBLE_OPTIN = false;
+
+const c = {
+  it: {
+    h: 'Un articolo, due volte al mese',
+    p: 'Come farsi trovare su Google e nelle risposte delle AI, con esempi veri. Niente pubblicità, ti cancelli quando vuoi.',
+    label: 'La tua email', ph: 'nome@esempio.it', send: 'Iscriviti',
+    ok: DOUBLE_OPTIN ? 'Quasi fatto: controlla la tua email e clicca il link per confermare.' : 'Grazie, sei iscritto. Ti scrivo quando esce il prossimo articolo.',
+    bad: 'Controlla l’indirizzo email.', err: 'Qualcosa non ha funzionato. Riprova tra poco.',
+    note: 'Iscrivendoti accetti di ricevere le mie email. Dettagli nella',
+  },
+  en: {
+    h: 'One article, twice a month',
+    p: 'How to get found on Google and in AI answers, with real examples. No ads, unsubscribe any time.',
+    label: 'Your email', ph: 'name@example.com', send: 'Subscribe',
+    ok: DOUBLE_OPTIN ? 'Almost there: check your inbox and click the link to confirm.' : 'Thanks, you’re in. I’ll write when the next article is out.',
+    bad: 'Please check the email address.', err: 'Something went wrong. Please try again shortly.',
+    note: 'By subscribing you agree to receive my emails. Details in the',
+  },
+}[lang];
+---
+<section class="nl" aria-labelledby="nl-h">
+  <div class="nl-txt">
+    <h2 id="nl-h" class="h3">{c.h}</h2>
+    <p>{c.p}</p>
+  </div>
+  <form class="nl-form" action={BREVO_ACTION} method="post" data-ok={c.ok} data-bad={c.bad} data-err={c.err} novalidate>
+    <label class="sr" for="nl-email">{c.label}</label>
+    <div class="nl-row">
+      <input id="nl-email" name="EMAIL" type="email" required autocomplete="email" inputmode="email" placeholder={c.ph} />
+      <button class="btn" type="submit">{c.send}</button>
+    </div>
+    <input class="nl-hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="locale" value={lang} />
+    <input type="hidden" name="html_type" value="simple" />
+    <p class="nl-msg" role="status" aria-live="polite"></p>
+    <p class="nl-note">{c.note} <a href={routes.privacy[lang]}>{lang === 'en' ? 'privacy notice' : 'informativa privacy'}</a>.</p>
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.nl-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = form.querySelector<HTMLElement>('.nl-msg')!;
+      const email = form.querySelector<HTMLInputElement>('input[name=EMAIL]')!;
+      if (!email.checkValidity() || !email.value.includes('.')) { msg.textContent = form.dataset.bad!; email.focus(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button')!;
+      btn.disabled = true;
+      try {
+        // Brevo non permette di leggere la risposta da un altro dominio: l'invio va, ma la risposta resta opaca.
+        await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+        form.classList.add('done');
+        msg.textContent = form.dataset.ok!;
+      } catch {
+        msg.textContent = form.dataset.err!;
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;
+    padding:clamp(24px,3.5vw,40px);border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:clamp(40px,6vw,72px)}
+  .nl-txt h2{color:#fff}
+  .nl-txt p{margin-top:10px;color:#b9b5c3;font-size:15.5px;line-height:1.5;max-width:420px}
+  .nl-row{display:flex;gap:10px}
+  .nl input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);padding:14px 16px;border-radius:999px;border:0;background:#f7f6f3;min-height:48px}
+  .nl input[type=email]:focus{outline:2px solid var(--lilac);outline-offset:1px;background:#fff}
+  .nl .btn{background:#fff;color:var(--ink);border:0;cursor:pointer;font:inherit;font-size:15px;white-space:nowrap}
+  .nl .btn:disabled{opacity:.5;cursor:default}
+  .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nl-msg{min-height:1.4em;margin-top:10px;font-size:14.5px;color:#fff}
+  .nl-note{font-size:12.5px;color:#9a96a6}
+  .nl-note a{color:inherit}
+  .done .nl-row{display:none}
+  @media (max-width:760px){.nl{grid-template-columns:minmax(0,1fr)}.nl-row{flex-direction:column}.nl .btn{justify-self:start;align-self:flex-start}}
+</style>
