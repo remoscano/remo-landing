@@ -12,10 +12,11 @@ export const pillars = [
 ] as const;
 export type PillarId = (typeof pillars)[number]['id'];
 
+// Ordine = ordine nella griglia, area per area.
 export const productIds = [
-  'google-maps', 'ai-visibility', 'seo', 'authority',
-  'website', 'content', 'brand',
-  'automation', 'dashboard', 'ai-setup',
+  'google-maps', 'ai-visibility', 'ai-monitoring', 'entity', 'seo', 'keywords', 'authority', 'pr',
+  'brand', 'visual-identity', 'website', 'landing', 'copywriting', 'content', 'short-video', 'ai-creative',
+  'workflow-audit', 'automation', 'voice-agent', 'crm', 'dashboard', 'ai-setup', 'workshop',
 ] as const;
 export type ProductId = (typeof productIds)[number];
 
@@ -36,7 +37,7 @@ export interface Product {
   serviceType: string; // per schema.org
 }
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   {
     id: 'google-maps', pillar: 'found', hue: 150, serviceType: 'Local SEO',
     slug: { it: 'scheda-google-maps', en: 'google-maps-local-seo' },
@@ -112,8 +113,8 @@ export const products: Product[] = [
   {
     id: 'seo', pillar: 'found', hue: 205, serviceType: 'Search Engine Optimization',
     slug: { it: 'seo-sito', en: 'website-seo' },
-    name: { it: 'SEO del sito', en: 'Website SEO' },
-    short: { it: 'Salire su Google per le ricerche che portano clienti, non solo visite.', en: 'Rank on Google for searches that bring clients, not just visits.' },
+    name: { it: 'SEO tecnica del sito', en: 'Technical SEO' },
+    short: { it: 'Indicizzazione, velocità, struttura e dati strutturati: le basi per salire su Google.', en: 'Indexing, speed, structure and structured data: the basics to rank on Google.' },
     h1: { it: 'Prima pagina su Google, <em>per le ricerche giuste</em>.', en: 'Page one on Google, <em>for the right searches</em>.' },
     lead: {
       it: 'Trovo le ricerche che fanno i tuoi clienti quando sono pronti a scegliere, sistemo la parte tecnica del sito e costruisco una pagina forte per ognuna. È il metodo con cui i miei siti sono in prima pagina senza pubblicità.',
@@ -149,7 +150,7 @@ export const products: Product[] = [
     id: 'authority', pillar: 'found', hue: 35, serviceType: 'Digital PR and Link Building',
     slug: { it: 'autorevolezza-citazioni', en: 'authority-citations' },
     name: { it: 'Autorevolezza e citazioni', en: 'Authority & Citations' },
-    short: { it: 'Recensioni, directory, articoli e link che dicono a Google e alle AI che sei affidabile.', en: 'Reviews, directories, articles and links that tell Google and AI you can be trusted.' },
+    short: { it: 'Recensioni, directory, link e collaborazioni che dicono a Google e alle AI che sei affidabile.', en: 'Reviews, directories, links and partnerships that tell Google and AI you can be trusted.' },
     h1: { it: 'Non basta dirlo tu. <em>Devono dirlo gli altri.</em>', en: 'Saying it yourself isn’t enough. <em>Others have to say it.</em>' },
     lead: {
       it: 'Google e le AI si fidano di chi viene nominato da fonti esterne credibili. Costruisco questa rete con metodo: recensioni, directory di settore, articoli, interviste e collaborazioni vere, senza link comprati.',
@@ -362,21 +363,21 @@ export const products: Product[] = [
   },
   {
     id: 'ai-setup', pillar: 'free', hue: 45, serviceType: 'AI Training and Consulting',
-    slug: { it: 'setup-ai-workshop', en: 'ai-setup-workshops' },
-    name: { it: 'Setup AI e workshop', en: 'AI Setup & Workshops' },
+    slug: { it: 'setup-ai', en: 'custom-ai-setup' },
+    name: { it: 'Setup AI su misura', en: 'Custom AI Setup' },
     short: { it: 'Il tuo sistema di marketing con l’AI, impostato per te e insegnato a te.', en: 'Your AI marketing system, set up for you and taught to you.' },
     h1: { it: 'Usa l’AI come un esperto, <em>senza dipendere da nessuno</em>.', en: 'Use AI like an expert, <em>without depending on anyone</em>.' },
     lead: {
-      it: 'Ti preparo strumenti, istruzioni e flussi di lavoro con l’AI su misura per la tua attività, e ti insegno a usarli finché li gestisci da solo. Per studi e piccole aziende anche in forma di workshop per il team.',
-      en: 'I prepare AI tools, instructions and workflows tailored to your business, and teach you to use them until you run them alone. For firms and small companies also as a team workshop.',
+      it: 'Ti preparo strumenti, istruzioni e flussi di lavoro con l’AI su misura per la tua attività, e ti insegno a usarli finché li gestisci da solo.',
+      en: 'I prepare AI tools, instructions and workflows tailored to your business, and teach you to use them until you run them alone.',
     },
     signs: {
       it: ['Paghi un’agenzia per cose che potresti fare tu', 'Usi ChatGPT ma i risultati sono generici', 'Il team usa l’AI ognuno a modo suo', 'Vuoi capire cosa l’AI può fare davvero per te'],
       en: ['You pay an agency for things you could do yourself', 'You use ChatGPT but results are generic', 'Everyone on the team uses AI their own way', 'You want to know what AI can really do for you'],
     },
     includes: {
-      it: ['Analisi delle attività ripetitive che l’AI può alleggerire', 'La tua voce e le tue regole salvate come istruzioni riutilizzabili (skill e progetti)', 'Flussi per articoli, post, newsletter, risposte ai clienti e preventivi', 'Sessioni pratiche individuali, online', 'Workshop di mezza giornata per studi e PMI', 'Una routine mensile semplice da seguire da soli'],
-      en: ['Analysis of the repetitive tasks AI can lighten', 'Your voice and rules saved as reusable instructions (skills and projects)', 'Workflows for articles, posts, newsletters, client replies and quotes', 'Hands-on one-to-one sessions, online', 'Half-day workshops for firms and SMEs', 'A simple monthly routine to follow on your own'],
+      it: ['Analisi delle attività ripetitive che l’AI può alleggerire', 'La tua voce e le tue regole salvate come istruzioni riutilizzabili (skill e progetti)', 'Flussi per articoli, post, newsletter, risposte ai clienti e preventivi', 'Sessioni pratiche individuali, online', 'Un assistente AI per la tua attività, con le tue informazioni', 'Una routine mensile semplice da seguire da soli'],
+      en: ['Analysis of the repetitive tasks AI can lighten', 'Your voice and rules saved as reusable instructions (skills and projects)', 'Workflows for articles, posts, newsletters, client replies and quotes', 'Hands-on one-to-one sessions, online', 'An AI assistant for your business, with your information', 'A simple monthly routine to follow on your own'],
     },
     forWhom: {
       it: ['Freelance e professionisti', 'Studi e piccole aziende', 'Artisti e insegnanti', 'Chi vuole smettere di dipendere dalle agenzie'],
@@ -396,6 +397,10 @@ export const products: Product[] = [
     },
   },
 ];
+
+import { moreProducts } from './products-more';
+const all = [...baseProducts, ...moreProducts];
+export const products: Product[] = productIds.map((id) => all.find((p) => p.id === id)!);
 
 export const productUrl = (p: Product, lang: 'en' | 'it') => (lang === 'en' ? `/en/services/${p.slug.en}/` : `/servizi/${p.slug.it}/`);
 export const productById = (id: string) => products.find((p) => p.id === id);
