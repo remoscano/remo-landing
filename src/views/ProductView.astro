@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { pillars, productUrl, type Product } from '../data/products';
+import { projects } from '../data/projects';
+import { postUrl, readingTime } from '../i18n/posts';
+import { routes, t, type Lang } from '../i18n/ui';
+interface Props { p: Product; lang: Lang }
+const { p, lang } = Astro.props;
+const L = t[lang];
+const pillar = pillars.find((x) => x.id === p.pillar)!;
+const c = {
+  en: {
+    back: 'All services', signs: 'You need this if…', inc: 'What’s included', who: 'Who it’s for',
+    whoNote: 'These are examples: if people need to find you, it’s for you too.',
+    how: 'How it <em>works</em>', steps: [
+      ['Free audit', 'I look at where you stand today on Google and in AI answers, and we go through it in a 30-minute call.'],
+      ['Written proposal', 'Only what you need, with a fixed price agreed before we start.'],
+      ['The work', 'A focused stretch of work, with WhatsApp updates.'],
+      ['Real data', 'Before and after, measured: rankings, AI mentions, enquiries.'],
+    ],
+    work: 'Examples from my work', posts: 'Articles on this topic', faq: 'Questions', others: 'Other <em>services</em>',
+    cta: 'Start with the free audit', ctaLead: 'Find out where you stand today and what to do first. Written report + 30-minute call, no commitment.',
+  },
+  it: {
+    back: 'Tutti i servizi', signs: 'Ti serve se…', inc: 'Cosa comprende', who: 'Per chi è',
+    whoNote: 'Sono esempi: se hai bisogno che ti trovino, è anche per te.',
+    how: 'Come <em>funziona</em>', steps: [
+      ['Audit gratuito', 'Guardo dove sei oggi su Google e nelle risposte AI, e lo leggiamo insieme in una call di 30 minuti.'],
+      ['Proposta scritta', 'Solo quello che ti serve, con un prezzo fisso deciso prima di iniziare.'],
+      ['Il lavoro', 'Un periodo di lavoro concentrato, con aggiornamenti su WhatsApp.'],
+      ['Dati veri', 'Prima e dopo, misurati: posizioni, menzioni AI, richieste.'],
+    ],
+    work: 'Esempi dai miei lavori', posts: 'Articoli sul tema', faq: 'Domande', others: 'Altri <em>servizi</em>',
+    cta: 'Parti dall’audit gratuito', ctaLead: 'Scopri dove sei oggi e cosa fare per primo. Report scritto + call di 30 minuti, senza impegno.',
+  },
+}[lang];
+const posts = (await getCollection('insights', (x) => x.data.lang === lang && x.data.service === p.id && !x.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const work = (p.work ?? []).map((s) => projects.find((x) => x.slug === s)).filter((x) => !!x);
+const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+const title = `${p.name[lang]} | Remo Scano`;
+const desc = p.short[lang] + (lang === 'en' ? ' Start with a free SEO + AI visibility audit.' : ' Si parte da un audit SEO + AI gratuito.');
+const url = new URL(productUrl(p, lang), Astro.site).href;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: p.name[lang], serviceType: p.serviceType, description: p.lead[lang], url,
+    provider: { '@id': `${Astro.site!.origin}/#remo` }, areaServed: ['IT', 'Worldwide'], availableLanguage: ['it', 'en'] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Remo Scano', item: new URL(routes.home[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: L.services, item: new URL(routes.services[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: p.name[lang], item: url } ] },
+];
+---
+<Base lang={lang} title={title} description={desc} page="services" alternates={{ it: productUrl(p, 'it'), en: productUrl(p, 'en') }} jsonLd={ld}>
+  <main>
+    <PageHero label={`${pillar.name[lang]} · ${p.name[lang]}`} title={p.h1[lang]} lead={p.lead[lang]} hue={p.hue}>
+      <p class="btns">
+        <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
+        <a class="btn ghost" href={routes.services[lang]}>← {c.back}</a>
+      </p>
+    </PageHero>
+
+    <section class="band"><div class="wrap two">
+      <div class="box reveal">
+        <h2 class="h3">{c.signs}</h2>
+        <ul class="list">{p.signs[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="box inc reveal">
+        <h2 class="h3">{c.inc}</h2>
+        <ul class="list">{p.includes[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div></section>
+
+    <section class="band who"><div class="wrap reveal">
+      <h2 class="h3">{c.who}</h2>
+      <p class="chips">{p.forWhom[lang].map((x) => <span>{x}</span>)}</p>
+      <p class="note">{c.whoNote}</p>
+    </div></section>
+
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.how} />
+      <ol class="steps">
+        {c.steps.map(([h, s], i) => <li class="reveal"><span class="n">{i + 1}</span><h3 class="h3">{h}</h3><p>{s}</p></li>)}
+      </ol>
+    </div></section>
+
+    {posts.length > 0 && (
+      <section class="band"><div class="wrap">
+        <h2 class="h2 reveal">{c.posts}</h2>
+        <ul class="posts">
+          {posts.map((x) => (
+            <li class="reveal"><a href={postUrl(x)}>
+              <span class="pm">{fmt.format(x.data.date)} · {readingTime(x.body)} {L.minRead}</span>
+              <strong>{x.data.title}</strong>
+              <span class="pd">{x.data.description}</span>
+            </a></li>
+          ))}
+        </ul>
+      </div></section>
+    )}
+
+    {work.length > 0 && (
+      <section class="band warm"><div class="wrap">
+        <h2 class="h2 reveal">{c.work}</h2>
+        <div class="work">{work.map((w, i) => <ProjectCard p={w!} lang={lang} i={i} />)}</div>
+      </div></section>
+    )}
+
+    <section class="band"><div class="wrap faqw">
+      <h2 class="h2 reveal">{c.faq}</h2>
+      <div class="faq">
+        {p.faq[lang].map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div></section>
+
+    <section class="band"><div class="wrap ctab reveal">
+      <div><h2 class="h2">{c.cta}</h2><p class="lead">{c.ctaLead}</p></div>
+      <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
+    </div></section>
+
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.others} />
+      <div class="og"><ProductGrid lang={lang} exclude={p.id} /></div>
+    </div></section>
+  </main>
+</Base>
+<style>
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .box{padding:clamp(24px,3vw,36px);border-radius:28px;background:rgba(255,255,255,.75);display:grid;gap:14px;align-content:start}
+  .inc{background:var(--ink);color:#f3f1f6}
+  .list{list-style:none;display:grid}
+  .list li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative;font-size:16px;color:var(--ink2)}
+  .list li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .inc .list li{color:#dcd8e4;border-color:rgba(255,255,255,.12)}
+  .inc .list li::before{background:linear-gradient(135deg,#f5c37f,var(--gold))}
+  .who{padding-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .note{margin-top:14px;font-size:14px;color:var(--muted)}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+  .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
+  .steps p{color:var(--ink2);font-size:15.5px}
+  .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
+  .posts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
+  .posts a{display:grid;gap:8px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:rgba(255,255,255,.75);text-decoration:none;color:inherit;height:100%}
+  .posts a:hover{background:#fff}
+  .pm{font-size:13px;color:var(--muted)}
+  .posts strong{font-weight:400;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+  .pd{font-size:15px;color:var(--ink2)}
+  .warm{background:linear-gradient(var(--warm),var(--bg))}
+  .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
+  .faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+  details{border-top:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-size:20px;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--muted);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  summary::-webkit-details-marker{display:none}
+  details p{margin-top:12px;color:var(--ink2);max-width:640px}
+  .ctab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:32px;
+    background:linear-gradient(135deg,rgba(245,195,127,.28),rgba(143,128,235,.14))}
+  .ctab .lead{margin-top:12px;max-width:620px}
+  .og{margin-top:clamp(28px,4vw,44px)}
+  @media (max-width:980px){.work,.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.two,.work,.posts,.steps,.faqw{grid-template-columns:minmax(0,1fr)}}
+</style>

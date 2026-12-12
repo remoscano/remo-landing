@@ -1,4 +1,5 @@
-// L'offerta: si parte dall'audit gratuito, poi Sprint Start o Setup AI su misura.
+// Come si lavora: si parte dall'audit gratuito, poi uno Sprint sulle priorità emerse.
+// I singoli prodotti (Maps, GEO, SEO…) sono in src/data/products.ts.
 // Nessun prezzo in euro sul sito (scelta di Remo, dicembre 2026): il prezzo arriva nella proposta dopo l'audit.
 // price: riga breve sotto la card; null = nessuna riga.
 type L = { en: string; it: string };
@@ -46,10 +47,10 @@ export const services: Service[] = [
   {
     id: 'sprint',
     name: { en: 'Sprint Start', it: 'Sprint Start' },
-    kicker: { en: 'After the audit · done with you', it: 'Dopo l’audit · fatto insieme' },
+    kicker: { en: 'How we work · done with you', it: 'Come lavoro · fatto insieme' },
     promise: {
-      en: 'A focused stretch of work on the priorities the audit uncovered: rank higher, be cited by AI — and know what you stand for.',
-      it: 'Un periodo di lavoro concentrato sulle priorità emerse dall’audit: salire su Google, essere citato dalle AI e sapere cosa rappresenti.',
+      en: 'A focused stretch of work on the priorities the audit uncovered, combining the services you need: rank higher, be cited by AI — and know what you stand for.',
+      it: 'Un periodo di lavoro concentrato sulle priorità emerse dall’audit, unendo i servizi che ti servono: salire su Google, essere citato dalle AI e sapere cosa rappresenti.',
     },
     price: null,
     includes: {
@@ -73,36 +74,6 @@ export const services: Service[] = [
     forWhom: {
       en: 'After the Sprint, if the results come, we can continue with monthly support.',
       it: 'Dopo lo Sprint, se i risultati arrivano, possiamo continuare con un accompagnamento mensile.',
-    },
-  },
-  {
-    id: 'setup',
-    name: { en: 'Custom AI Setup', it: 'Setup AI su misura' },
-    kicker: { en: 'Learn it · own it', it: 'Impari · resta tuo' },
-    promise: {
-      en: 'Your own AI marketing system, set up for you and taught to you — so you stop depending on agencies.',
-      it: 'Il tuo sistema di marketing con l’AI, impostato per te e insegnato a te: così smetti di dipendere dalle agenzie.',
-    },
-    price: null,
-    includes: {
-      en: [
-        'A fast, AI-ready website you own (or a rebuild of yours)',
-        'Your brand voice and prompts, saved as reusable AI skills',
-        'Workflows for articles, social posts and newsletters',
-        'Hands-on sessions until you run it alone',
-        'A simple monthly routine that takes hours, not days',
-      ],
-      it: [
-        'Un sito veloce e pronto per l’AI, tutto tuo (o il rifacimento del tuo)',
-        'La tua voce e i tuoi prompt, salvati come skill AI riutilizzabili',
-        'Flussi di lavoro per articoli, post social e newsletter',
-        'Sessioni pratiche finché non lo gestisci da solo',
-        'Una routine mensile semplice: ore, non giorni',
-      ],
-    },
-    forWhom: {
-      en: 'Also available: AI workshops for firms and SMEs, half a day online.',
-      it: 'Anche: Workshop AI per studi e PMI, mezza giornata online.',
     },
   },
 ];

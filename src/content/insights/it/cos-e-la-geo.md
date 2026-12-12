@@ -5,6 +5,7 @@ date: 2026-12-05
 category: "GEO & AI Search"
 lang: it
 translationKey: what-is-geo
+service: ai-visibility
 ---
 
 Sempre più persone non cercano più. Chiedono. «Qual è un buon ritiro yoga in Sardegna per principianti?» «Chi mi può aiutare con la SEO in Italia?» E invece di dieci link blu ricevono una sola risposta: a volte con il tuo nome dentro, spesso senza.
