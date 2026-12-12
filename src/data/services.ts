@@ -1,6 +1,6 @@
 // L'offerta: si parte dall'audit gratuito, poi Sprint Start o Setup AI su misura.
-// In inglese nessun prezzo: solo l'invito all'audit gratuito.
-// Prezzi: modificali qui. price: null = sul sito appare "su richiesta".
+// Nessun prezzo in euro sul sito (scelta di Remo, dicembre 2026): il prezzo arriva nella proposta dopo l'audit.
+// price: riga breve sotto la card; null = nessuna riga.
 type L = { en: string; it: string };
 export interface Service {
   id: string;
@@ -51,7 +51,7 @@ export const services: Service[] = [
       en: 'A focused stretch of work on the priorities the audit uncovered: rank higher, be cited by AI — and know what you stand for.',
       it: 'Un periodo di lavoro concentrato sulle priorità emerse dall’audit: salire su Google, essere citato dalle AI e sapere cosa rappresenti.',
     },
-    price: { en: 'Start with a free visibility audit', it: 'Prezzo fisso nella proposta dopo l’audit' },
+    price: null,
     includes: {
       en: [
         'The audit’s priorities turned into a clear plan',
@@ -83,7 +83,7 @@ export const services: Service[] = [
       en: 'Your own AI marketing system, set up for you and taught to you — so you stop depending on agencies.',
       it: 'Il tuo sistema di marketing con l’AI, impostato per te e insegnato a te: così smetti di dipendere dalle agenzie.',
     },
-    price: { en: 'Start with a free visibility audit', it: 'Da 1.500 €' },
+    price: null,
     includes: {
       en: [
         'A fast, AI-ready website you own (or a rebuild of yours)',
@@ -102,7 +102,7 @@ export const services: Service[] = [
     },
     forWhom: {
       en: 'Also available: AI workshops for firms and SMEs, half a day online.',
-      it: 'Anche: Workshop AI per studi e PMI, da 690 € (mezza giornata online).',
+      it: 'Anche: Workshop AI per studi e PMI, mezza giornata online.',
     },
   },
 ];
