@@ -52,7 +52,7 @@ const desc = p.short[lang] + (lang === 'en' ? ' Start with a free SEO + AI visib
 const url = new URL(productUrl(p, lang), Astro.site).href;
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Service', name: p.name[lang], serviceType: p.serviceType, description: p.lead[lang], url,
-    provider: { '@id': `${Astro.site!.origin}/#remo` }, areaServed: ['IT', 'Worldwide'], availableLanguage: ['it', 'en'] },
+    provider: { '@id': `${Astro.site!.origin}/#remo` }, areaServed: ['IT', 'Worldwide'], availableLanguage: ['it', 'en', 'de'] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Remo Scano', item: new URL(routes.home[lang], Astro.site).href },
