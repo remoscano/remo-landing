@@ -98,8 +98,9 @@ const ld = [
     {proofs.length > 0 && (
       <section class="band aiw"><div class="wrap">
         <h2 class="h3 reveal">{lang === 'en' ? 'What AI assistants say' : 'Cosa dicono le AI'}</h2>
-        <p class="note reveal">{lang === 'en' ? `Questions asked in a new chat on ${AI_PROOF_DATE.en}. Answers change over time: these are real screenshots from that day.` : `Domande fatte in una chat nuova il ${AI_PROOF_DATE.it}. Le risposte cambiano nel tempo: questi sono screenshot reali di quel giorno.`}</p>
+        <p class="note reveal">{lang === 'en' ? 'AI answers change over time, so I check them every month.' : 'Le risposte delle AI cambiano nel tempo: le ricontrollo ogni mese.'}</p>
         <div class="aig">{proofs.map((x) => <AiProofCard p={x} lang={lang} />)}</div>
+        <p class="upd">{lang === 'en' ? 'Last updated' : 'Ultimo aggiornamento'}: {AI_PROOF_DATE[lang]}</p>
       </div></section>
     )}
 
@@ -174,6 +175,7 @@ const ld = [
   .pg a:hover{color:var(--ink)}
   .slim{max-width:760px}
   .note{margin-top:12px;font-size:13px;color:var(--muted)}
+  .upd{margin-top:14px;font-size:12px;letter-spacing:.02em;color:var(--muted)}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
   .warm{background:linear-gradient(var(--warm),var(--bg))}
