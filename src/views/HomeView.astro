@@ -55,7 +55,8 @@ const c = {
 const ld = [{
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Remo Scano',
   url: new URL(routes.home[lang], Astro.site).href, description: c.desc, founder: { '@id': `${Astro.site!.origin}/#remo` },
-  areaServed: ['IT', 'EU', 'Worldwide'], availableLanguage: ['en', 'it'],
+  areaServed: ['IT', 'EU', 'Worldwide'], availableLanguage: ['it', 'en', 'de'],
+  slogan: lang === 'en' ? 'One person’s attention, agency speed, with AI as the lever.' : 'L’attenzione di una persona sola, la velocità di un’agenzia, con l’AI come leva.',
   makesOffer: products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name[lang], description: p.short[lang] } })),
 }];
 ---
