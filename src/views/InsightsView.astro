@@ -20,7 +20,7 @@ const c = {
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="insights">
   <main>
-    <PageHero label={c.label} title={c.h} lead={c.lead} hue={280}>
+    <PageHero label={c.label} title={c.h} lead={c.lead} seed={280}>
       {cats.length > 0 && <p class="cats">{cats.map((x) => <span>{x}</span>)}</p>}
     </PageHero>
     <section class="band"><div class="wrap list">
@@ -39,7 +39,7 @@ const c = {
 </Base>
 <style>
   .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-  .cats span{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.7)}
+  .cats span{font-size:13px;padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.7)}
   .list{display:grid}
   .row{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) minmax(0,.6fr);gap:28px;padding:34px 0;border-top:1px solid var(--line);
     text-decoration:none;transition:padding .4s}

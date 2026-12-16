@@ -15,7 +15,7 @@ const c = {
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="work">
   <main>
-    <PageHero label={c.label} title={c.h} lead={c.lead} hue={200} />
+    <PageHero label={c.label} title={c.h} lead={c.lead} seed={200} />
     <section class="band"><div class="wrap grid">
       {projects.map((p, i) => <ProjectCard p={p} lang={lang} i={i} />)}
     </div></section>

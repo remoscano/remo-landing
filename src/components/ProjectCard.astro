@@ -7,7 +7,7 @@ const { p, lang, i } = Astro.props;
 const host = new URL(p.url).hostname.replace(/^www\./, '');
 ---
 <a class="proj reveal" href={projectUrl(p, lang)}>
-  <Shot slug={p.slug} hue={p.hue} seed={i + 3} host={host} alt="" sizes="(max-width: 640px) 92vw, 380px" />
+  <Shot slug={p.slug} seed={i + 3} host={host} alt="" sizes="(max-width: 640px) 92vw, 380px" />
   <div class="txt">
     <p class="label">{p.sector[lang]} · {p.place[lang]}</p>
     <h3 class="h3">{p.name}</h3>
@@ -17,15 +17,14 @@ const host = new URL(p.url).hostname.replace(/^www\./, '');
   </div>
 </a>
 <style>
-  .proj{display:grid;gap:18px;text-decoration:none;padding:18px 18px 26px;border-radius:28px;background:rgba(255,255,255,.6);
-    transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .5s}
-  .proj:hover{transform:translateY(-4px);background:#fff;box-shadow:0 30px 60px -36px rgba(60,40,120,.3)}
+  .proj{display:grid;gap:18px;text-decoration:none;padding:12px 12px 24px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(22,21,26,.08);
+    transition:background-color .16s var(--ease)}
+  .proj:hover{background:var(--warm)}
+  .proj > :global(.shot){border-radius:6px}
 
   .txt{padding:0 8px;display:grid;gap:10px}
   .desc{font-size:15.5px;color:var(--ink2)}
   .host{font-size:14px;color:var(--muted)}
-  .result{font-size:15px;line-height:1.45;color:var(--ink);padding:12px 14px 12px 34px;border-radius:14px;position:relative;
-    background:linear-gradient(135deg,rgba(245,195,127,.22),rgba(143,128,235,.10))}
-  .result::before{content:"";position:absolute;left:14px;top:18px;width:8px;height:8px;border-radius:50%;
-    background:radial-gradient(circle,#fff4dc,#c9852e)}
+  .result{font-size:15px;line-height:1.45;color:var(--ink);padding:12px 14px;border-radius:8px;
+    background:var(--warm)}
 </style>
