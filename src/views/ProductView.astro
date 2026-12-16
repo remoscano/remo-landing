@@ -62,7 +62,7 @@ const ld = [
 ---
 <Base lang={lang} title={title} description={desc} page="services" alternates={{ it: productUrl(p, 'it'), en: productUrl(p, 'en') }} jsonLd={ld}>
   <main>
-    <PageHero label={`${pillar.name[lang]} · ${p.name[lang]}`} title={p.h1[lang]} lead={p.lead[lang]} hue={p.hue}>
+    <PageHero label={`${pillar.name[lang]} · ${p.name[lang]}`} title={p.h1[lang]} lead={p.lead[lang]} seed={p.hue}>
       <p class="btns">
         <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
         <a class="btn ghost" href={routes.services[lang]}>← {c.back}</a>
@@ -90,7 +90,7 @@ const ld = [
       </>}
     </div></section>
 
-    <section class="band iris"><div class="wrap">
+    <section class="band"><div class="wrap">
       <h2 class="h2 reveal" set:html={c.how} />
       <ol class="steps">
         {c.steps.map(([h, s], i) => <li class="reveal"><span class="n">{i + 1}</span><h3 class="h3">{h}</h3><p>{s}</p></li>)}
@@ -138,7 +138,7 @@ const ld = [
       <a class="btn" href={routes.checkup[lang]}>{L.checkup} →</a>
     </div></section>
 
-    <section class="band iris"><div class="wrap">
+    <section class="band"><div class="wrap">
       <h2 class="h2 reveal" set:html={c.others} />
       <div class="og"><ProductGrid lang={lang} exclude={p.id} compact /></div>
     </div></section>
@@ -147,31 +147,31 @@ const ld = [
 <style>
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-  .box{padding:clamp(24px,3vw,36px);border-radius:28px;background:rgba(255,255,255,.75);display:grid;gap:14px;align-content:start}
+  .box{padding:clamp(24px,3vw,36px);border-radius:16px;background:rgba(255,255,255,.75);display:grid;gap:14px;align-content:start}
   .inc{background:var(--ink);color:#f3f1f6}
   .list{list-style:none;display:grid}
   .list li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative;font-size:16px;color:var(--ink2)}
-  .list li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--sky))}
+  .list li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
   .inc .list li{color:#dcd8e4;border-color:rgba(255,255,255,.12)}
-  .inc .list li::before{background:linear-gradient(135deg,#f5c37f,var(--gold))}
+  .inc .list li::before{background:var(--gold)}
   .who{padding-top:0}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .chips span{padding:10px 16px;border-radius:8px;background:#fff;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
   .note{margin-top:14px;font-size:14px;color:var(--muted)}
   .sh{margin-top:clamp(28px,4vw,40px)}
-  .links a{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;text-decoration:none;color:inherit}
-  .links a:hover{box-shadow:inset 0 0 0 1px var(--lilac);background:#fff}
+  .links a{padding:9px 15px;border-radius:8px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;text-decoration:none;color:inherit}
+  .links a:hover{box-shadow:inset 0 0 0 1px var(--gold);background:#fff}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
   .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
   .steps p{color:var(--ink2);font-size:15.5px}
   .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold)}
   .posts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
-  .posts a{display:grid;gap:8px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:rgba(255,255,255,.75);text-decoration:none;color:inherit;height:100%}
+  .posts a{display:grid;gap:8px;padding:clamp(22px,2.6vw,30px);border-radius:16px;background:rgba(255,255,255,.75);text-decoration:none;color:inherit;height:100%}
   .posts a:hover{background:#fff}
   .pm{font-size:13px;color:var(--muted)}
   .posts strong{font-weight:400;font-size:21px;letter-spacing:-.02em;line-height:1.2}
   .pd{font-size:15px;color:var(--ink2)}
-  .aiscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:20px;overflow-x:auto;padding-bottom:12px;margin-top:clamp(24px,3vw,36px);align-items:start}
+  .aiscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:20px;overflow-x:auto;padding-bottom:12px;margin-top:clamp(24px,3vw,36px)}
   .warm{background:linear-gradient(var(--warm),var(--bg))}
   .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
   .faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
@@ -181,8 +181,8 @@ const ld = [
   details[open] summary::after{transform:rotate(45deg)}
   summary::-webkit-details-marker{display:none}
   details p{margin-top:12px;color:var(--ink2);max-width:640px}
-  .ctab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:32px;
-    background:linear-gradient(135deg,rgba(245,195,127,.28),rgba(143,128,235,.14))}
+  .ctab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:16px;
+    background:var(--warm)}
   .ctab .lead{margin-top:12px;max-width:620px}
   .og{margin-top:clamp(28px,4vw,44px)}
   @media (max-width:980px){.work,.posts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}

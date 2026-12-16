@@ -28,7 +28,7 @@ const ld = [{
 ---
 <Base lang={lang} title={`${post.data.title} | Remo Scano`} description={post.data.description} page="insights" alternates={alternates} jsonLd={ld} ogType="article">
   <main>
-    <header class="ph iris">
+    <header class="ph">
       <div class="wrap narrow">
         <a class="back" href={routes.insights[lang]}>← {L.insights}</a>
         <p class="label">{post.data.category}</p>
@@ -46,7 +46,7 @@ const ld = [{
       </a></aside>
     )}
     <aside class="wrap narrow end">
-      <DotSphere hue={38} seed={4} size={160} count={360} />
+      <DotSphere seed={4} size={160} count={360} />
       <a class="btn" href={CAL_URL} rel="noopener">{L.book} →</a>
     </aside>
   </main>
@@ -63,10 +63,10 @@ const ld = [{
   .prose :global(strong){color:var(--ink);font-weight:500}
   .prose :global(ul),.prose :global(ol){padding-left:1.2em}
   .prose :global(li){margin-bottom:.5em}
-  .prose :global(a){color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:3px}
+  .prose :global(a){color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
   .prose :global(em){font-size:1.08em}
-  .prod{display:grid;gap:8px;padding:clamp(22px,3vw,32px);border-radius:24px;text-decoration:none;color:inherit;margin-bottom:28px;
-    background:linear-gradient(135deg,rgba(245,195,127,.25),rgba(143,128,235,.12))}
+  .prod{display:grid;gap:8px;padding:clamp(22px,3vw,32px);border-radius:16px;text-decoration:none;color:inherit;margin-bottom:28px;
+    background:var(--warm)}
   .prod strong{font-weight:400;font-size:24px;letter-spacing:-.02em}
   .prod span{color:var(--ink2);font-size:16px}
   .prod .go{color:var(--ink);font-size:15px;margin-top:4px}

@@ -15,8 +15,8 @@ const alt = lang === 'en' ? `${p.ai} answer to “${p.query}”` : `Risposta di 
 <figure class="ai reveal">
   <figcaption>
     <p class="top">
-      <span class:list={['badge', p.ai === 'ChatGPT' ? 'gpt' : 'gem']}>{p.ai}</span>
       {showProject && proj && <a class="proj" href={projectUrl(proj, lang)}>{proj.name}</a>}
+      <span class="badge">{p.ai}</span>
     </p>
     <p class="q">«{p.query}»</p>
     <p class="f">{p.finding[lang]}</p>
@@ -28,17 +28,15 @@ const alt = lang === 'en' ? `${p.ai} answer to “${p.query}”` : `Risposta di 
   )}
 </figure>
 <style>
-  .ai{display:grid;gap:14px;align-content:start;padding:18px;border-radius:24px;background:rgba(255,255,255,.75);
-    box-shadow:0 1px 0 rgba(0,0,0,.03),0 30px 60px -40px rgba(60,40,120,.25)}
-  figcaption{display:grid;gap:8px;padding:4px 4px 0}
-  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .badge{font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;color:#fff}
-  .gpt{background:#10a37f}
-  .gem{background:linear-gradient(135deg,#4285f4,#9b72cb)}
-  .proj{font-size:14px;color:var(--muted);text-decoration:none}
-  .proj:hover{color:var(--ink)}
+  .ai{display:grid;grid-template-rows:1fr auto;gap:14px;padding:12px;border-radius:16px;background:#fff;
+    box-shadow:0 0 0 1px rgba(22,21,26,.08)}
+  figcaption{display:grid;gap:8px;align-content:start;padding:8px 8px 4px}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .badge{flex:none;font-size:13px;color:var(--muted)}
+  .proj{font-size:14px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proj:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
   .q{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3}
   .f{font-size:15px;color:var(--ink2)}
-  .shot{display:block;border-radius:14px;overflow:hidden;background:#131314;line-height:0}
+  .shot{display:block;border-radius:6px;overflow:hidden;background:#131314;line-height:0}
   .shot :global(img){width:100%;height:auto;max-height:360px;object-fit:cover;object-position:top}
 </style>

@@ -13,7 +13,7 @@ const n = projects.length;
   <div class="ring" style={`--n:${n}`}>
     {projects.map((p, i) => (
       <a class="item" href={projectUrl(p, lang)} style={`--i:${i}`} draggable="false">
-        <div class="vis"><Shot slug={p.slug} hue={p.hue} seed={i + 3} host="" alt="" frame={false} sizes="400px" /></div>
+        <div class="vis"><Shot slug={p.slug} seed={i + 3} host="" alt="" frame={false} sizes="400px" /></div>
         <p class="label">{p.sector[lang]}</p>
         <h3>{p.name}</h3>
         {p.result ? <p class="result">{p.result[lang]}</p> : <p class="desc">{p.text[lang]}</p>}
@@ -76,23 +76,22 @@ const n = projects.length;
   .stage:active{cursor:grabbing}
   .ring{position:absolute;left:50%;top:40px;width:var(--w);margin-left:calc(var(--w) / -2);
     transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--a,0deg))}
-  .item{position:absolute;inset:0 auto auto 0;width:var(--w);display:grid;gap:8px;padding:14px 14px 20px;border-radius:24px;
-    background:rgba(255,255,255,.82);text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    box-shadow:0 30px 60px -40px rgba(60,40,120,.35);
-    transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));transition:background .4s}
-  .item:hover{background:#fff}
-  .vis{border-radius:14px;overflow:hidden;pointer-events:none}
+  .item{position:absolute;inset:0 auto auto 0;width:var(--w);display:grid;gap:8px;padding:10px 10px 20px;border-radius:16px;
+    background:#fff;text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 0 0 1px rgba(22,21,26,.08),0 8px 24px rgba(22,21,26,.06);
+    transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r))}
+  .item > :not(.vis){margin-inline:8px}
+  .vis{border-radius:6px;overflow:hidden;pointer-events:none}
   .vis :global(img){-webkit-user-drag:none}
-  .label{margin-top:6px;font-size:11px}
+  .label{margin-top:6px}
   h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.025em;line-height:1.1}
   .desc{font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .host{font-size:13px;color:var(--muted)}
   /* il margine sotto è un bordo trasparente: così il testo tagliato non si vede a metà nel margine */
-  .result{font-size:14px;line-height:1.45;color:var(--ink);padding:10px 12px 0 28px;border-bottom:10px solid transparent;border-radius:12px;position:relative;
-    background:linear-gradient(135deg,rgba(245,195,127,.25),rgba(143,128,235,.10));
+  .result{font-size:14px;line-height:1.45;color:var(--ink);padding:10px 12px 0;border-bottom:10px solid transparent;border-radius:8px;
+    background:var(--warm);
     display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-  .result::before{content:"";position:absolute;left:11px;top:16px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff4dc,#c9852e)}
-  .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:var(--muted)}
   /* su telefono schede più larghe, così i risultati si leggono interi; il raggio cresce con la larghezza */
   @media (max-width:760px){.stage{--w:min(76vw,290px);--r:calc(var(--w) * 1.95);height:580px;perspective:1100px}
     .result{-webkit-line-clamp:5}}
