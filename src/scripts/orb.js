@@ -93,16 +93,18 @@ function startScene() {
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * uPR * (0.45 + aRand*0.9) * mix(isMob > 0.5 ? 2.0 : 1.5, 1.0, t1) / -mv.z;
 
-        // palette iridescente tenue: lilla, cielo, rosa, con un tocco d'oro verso l'interno
+        // grigi caldi, con l'oro verso l'interno
         vec3 n = normalize(position);
         float k = dot(n, vec3(0.45, 0.7, 0.25))*0.5 + 0.5 + uTime*0.03 + aRand*0.15;
-        vec3 lilac = vec3(0.56, 0.50, 0.92);
-        vec3 sky   = vec3(0.47, 0.66, 0.95);
-        vec3 rose  = vec3(0.92, 0.56, 0.78);
-        vec3 c = mix(lilac, sky, 0.5+0.5*sin(k*6.283));
-        c = mix(c, rose, 0.5+0.5*sin(k*6.283*0.5 + 1.7));
+        vec3 stone = vec3(0.58, 0.56, 0.58);
+        vec3 mist  = vec3(0.70, 0.68, 0.67);
+        vec3 slate = vec3(0.48, 0.46, 0.50);
+        vec3 c = mix(stone, mist, 0.5+0.5*sin(k*6.283));
+        c = mix(c, slate, 0.5+0.5*sin(k*6.283*0.5 + 1.7));
         vec3 gold = vec3(0.95, 0.68, 0.36);
         c = mix(c, gold, t2*0.55*(1.0-top)*(0.4+aRand*0.6));
+        // poche particelle (circa 6 su 100) sono d’oro fin dall’inizio: ciò che sta dentro
+        c = mix(c, vec3(0.79, 0.52, 0.18), step(0.94, fract(aRand * 37.0)));
         vColor = c;
 
         float noiseAlpha = 0.55 + aRand*0.4;

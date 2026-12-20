@@ -17,8 +17,8 @@ const { s, lang, full = false, featured = false } = Astro.props;
   </div>
 </article>
 <style>
-  .card{display:flex;flex-direction:column;gap:16px;padding:clamp(26px,3vw,38px);border-radius:28px;background:rgba(255,255,255,.72);
-    box-shadow:0 1px 0 rgba(0,0,0,.03), 0 30px 60px -40px rgba(60,40,120,.25);backdrop-filter:blur(10px)}
+  .card{display:flex;flex-direction:column;gap:16px;padding:clamp(26px,3vw,38px);border-radius:16px;background:rgba(255,255,255,.72);
+    box-shadow:0 0 0 1px rgba(22,21,26,.08)}
   .featured{background:var(--ink);color:#f3f1f6}
   .featured .label,.featured .who{color:#a9a4b6}
   .featured li{color:#dcd8e4;border-color:rgba(255,255,255,.12)}
@@ -26,8 +26,8 @@ const { s, lang, full = false, featured = false } = Astro.props;
   ul{list-style:none;display:grid;margin-top:6px}
   li{padding:11px 0 11px 24px;border-top:1px solid var(--line);position:relative;font-size:15.5px;color:var(--ink2)}
   li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;
-    background:linear-gradient(135deg,var(--lilac),var(--sky))}
-  .featured li::before{background:linear-gradient(135deg,#f5c37f,var(--gold))}
+    background:var(--gold)}
+  .featured li::before{background:var(--gold)}
   .meta{margin-top:auto;padding-top:14px}
   .price{font-size:20px;letter-spacing:-.02em;line-height:1.25;text-wrap:balance;overflow-wrap:break-word}
   .who{font-size:14px;color:var(--muted);margin-top:6px}

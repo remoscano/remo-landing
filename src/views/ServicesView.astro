@@ -61,7 +61,7 @@ const ld = [
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="services" jsonLd={ld}>
   <main>
-    <PageHero label={c.label} title={c.h} lead={c.lead} hue={255} />
+    <PageHero label={c.label} title={c.h} lead={c.lead} seed={255} />
     <section class="band"><div class="wrap">
       <h2 class="h2 reveal" set:html={c.whatT} />
       <p class="lead reveal wl">{c.whatL}</p>
@@ -73,7 +73,7 @@ const ld = [
       <p class="lead reveal wl">{c.startL}</p>
       <div class="cards">{services.map((s) => <ServiceCard s={s} lang={lang} full featured={s.id === 'sprint'} />)}</div>
     </div></section>
-    <section class="band iris"><div class="wrap">
+    <section class="band"><div class="wrap">
       <h2 class="h2 reveal" set:html={c.steps} />
       <ol class="steps">
         {c.s.map(([h, p], i) => <li class="reveal"><span class="n">{i + 1}</span><h3 class="h3">{h}</h3><p>{p}</p></li>)}

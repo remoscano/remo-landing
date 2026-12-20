@@ -15,9 +15,9 @@ const c = {
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.desc} page="contact">
-  <main class="contact iris">
+  <main class="contact">
     <div class="wrap inner">
-      <DotSphere class="orb" hue={38} seed={9} size={320} count={800} />
+      <DotSphere class="orb" seed={9} size={320} count={800} />
       <p class="label">{c.label}</p>
       <h1 class="display" set:html={c.h} />
       <p class="lead">{c.lead}</p>
@@ -33,12 +33,13 @@ const c = {
 <style>
   .contact{min-height:100svh}
   .inner{display:grid;justify-items:center;text-align:center;gap:22px;padding-top:clamp(120px,16vh,170px);padding-bottom:clamp(72px,10vw,130px)}
-  .orb{width:min(240px,50vw);height:auto;animation:spin 50s linear infinite}
+  /* :global perché la sfera è in un altro componente: senza, la misura non si applicava */
+  .inner :global(.orb){width:min(240px,50vw);height:auto;animation:spin 50s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .lead{margin:0 auto}
   .big{padding:18px 32px;font-size:17px;margin-top:8px}
   .note{font-size:14px;color:var(--muted)}
-  .what{margin-top:40px;padding:28px;border-radius:28px;background:rgba(255,255,255,.7);text-align:left;max-width:560px;width:100%}
+  .what{margin-top:40px;padding:28px;border-radius:16px;background:rgba(255,255,255,.7);text-align:left;max-width:560px;width:100%}
   ul{list-style:none;display:grid;margin-top:12px}
   li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}
 </style>

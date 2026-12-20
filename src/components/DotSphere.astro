@@ -1,8 +1,8 @@
 ---
 // Una piccola sfera di punti in SVG: la "firma" visiva di ogni progetto.
 // Stessa idea della sfera in homepage, ma leggera (nessun WebGL).
-interface Props { hue?: number; seed?: number; size?: number; count?: number; class?: string }
-const { hue = 250, seed = 1, size = 220, count = 420, class: cls } = Astro.props;
+interface Props { seed?: number; size?: number; count?: number; class?: string }
+const { seed = 1, size = 220, count = 420, class: cls } = Astro.props;
 const golden = Math.PI * (3 - Math.sqrt(5));
 const tiltX = 0.35 + (seed % 7) * 0.05;
 const rotY = seed * 0.9;
@@ -18,18 +18,13 @@ for (let i = 0; i < count; i++) {
 }
 pts.sort((a, b) => a.z - b.z);
 const c = size / 2, R = size * 0.4;
-const col = (z: number) => {
-  const h = hue + z * 28;
-  return `hsl(${h.toFixed(0)} ${(58 + z * 10).toFixed(0)}% ${(66 - z * 8).toFixed(0)}%)`;
-};
+// grigi caldi, con un punto d'oro ogni tanto (stessi colori di scripts/orb.js)
+const col = (p: { x: number; z: number }) =>
+  Math.abs(Math.sin(p.x * 91.7 + p.z * 37.3)) > 0.995 ? '#c9852e' : `hsl(280 3% ${(62 - p.z * 8).toFixed(0)}%)`;
 ---
 <svg class={cls} viewBox={`0 0 ${size} ${size}`} role="img" aria-hidden="true">
-  <defs>
-    <radialGradient id={`g${seed}`}><stop offset="0" stop-color={`hsl(${hue} 90% 85%)`} stop-opacity=".55" /><stop offset="1" stop-color={`hsl(${hue} 90% 85%)`} stop-opacity="0" /></radialGradient>
-  </defs>
-  <circle cx={c} cy={c} r={R * 1.25} fill={`url(#g${seed})`} />
   {pts.map((p) => (
     <circle cx={(c + p.x * R).toFixed(1)} cy={(c - p.y * R).toFixed(1)} r={(0.7 + (p.z + 1) * 0.75).toFixed(2)}
-      fill={col(p.z)} opacity={(0.35 + (p.z + 1) * 0.32).toFixed(2)} />
+      fill={col(p)} opacity={(0.35 + (p.z + 1) * 0.32).toFixed(2)} />
   ))}
 </svg>
