@@ -11,6 +11,14 @@ export interface Model3d {
 }
 export const models: Model3d[] = [
   {
+    slug: 'bosco-tondo', name: 'Bosco Tondo', sectors: ['food-wine'], color: '#7a5419',
+    kind: { it: 'Produttore alimentare', en: 'Food producer' },
+    text: {
+      it: 'Un film vero comandato dallo scroll: il vasetto si apre, la crema sale tra nocciole e cacao, poi si entra nella foto. In fondo, ricetta e ordine.',
+      en: 'A real film driven by your scroll: the jar opens, the cream rises among hazelnuts and cocoa, then you move into the photo. Recipe and order at the end.',
+    },
+  },
+  {
     slug: 'lucciola', name: 'Lucciola', sectors: ['authors'], color: '#17393b',
     kind: { it: 'Casa editrice', en: 'Publishing house' },
     text: {
@@ -248,14 +256,6 @@ export const models: Model3d[] = [
     text: {
       it: 'Centoventicinque cubetti diventano calendario, grafico, messaggio e spunta.',
       en: 'A hundred and twenty-five cubes become a calendar, a chart, a message and a tick.',
-    },
-  },
-  {
-    slug: 'bosco-tondo', name: 'Bosco Tondo', sectors: ['food-wine'], color: '#f5b52e',
-    kind: { it: 'Produttore alimentare', en: 'Food producer' },
-    text: {
-      it: 'Una crema di nocciole e cacao. Il vasetto si svita, entri nella crema, la nocciola si apre e tutto finisce sul pane. In fondo, ricetta e ordine.',
-      en: 'A hazelnut and cocoa spread. The jar unscrews, you dive into the cream, the nut cracks open and it all lands on bread. Then the recipe and the order form.',
     },
   },
   {
