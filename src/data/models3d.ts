@@ -11,6 +11,14 @@ export interface Model3d {
 }
 export const models: Model3d[] = [
   {
+    slug: 'quota-zero', name: 'Quota Zero', sectors: ['architects', 'real-estate'], color: '#5f7466',
+    kind: { it: 'Studio di architettura', en: 'Architecture studio' },
+    text: {
+      it: 'Un foglio con una pianta diventa un plastico di carta: i muri si alzano, arrivano tetto e alberi, e la sera la casa si accende.',
+      en: 'A sheet with a floor plan becomes a paper model: walls fold up, roof and trees arrive, and at dusk the house lights up.',
+    },
+  },
+  {
     slug: 'bosco-tondo', name: 'Bosco Tondo', sectors: ['food-wine'], color: '#7a5419',
     kind: { it: 'Produttore alimentare', en: 'Food producer' },
     text: {
@@ -264,22 +272,6 @@ export const models: Model3d[] = [
     text: {
       it: 'Una lente a raggi X scorre sui denti e scopre quello che da fuori non si vede: una carie, una radice, un impianto.',
       en: 'An X-ray lens moves across the teeth and shows what you can’t see from outside: a cavity, a root, an implant.',
-    },
-  },
-  {
-    slug: 'quota-zero', name: 'Quota Zero', sectors: ['architects', 'real-estate'], color: '#1746d1',
-    kind: { it: 'Studio di architettura', en: 'Architecture studio' },
-    text: {
-      it: 'Una casa nasce dalla pianta, si alza muro dopo muro, si apre per mostrare le stanze e si accende la sera. In fondo, fasi e tempi.',
-      en: 'A house grows from its floor plan, wall by wall, opens to show the rooms and lights up at dusk. Then the phases and how long they take.',
-    },
-  },
-  {
-    slug: 'ottava', name: 'Ottava', sectors: ['artists'], color: '#2746e6',
-    kind: { it: 'Pianista', en: 'Pianist' },
-    text: {
-      it: 'Una scala a chiocciola fatta di tasti di pianoforte. Una pallina sale con lo scroll e, se accendi il suono, ogni gradino suona.',
-      en: 'A spiral staircase made of piano keys. A ball climbs as you scroll and, if you turn the sound on, every step plays.',
     },
   },
   {
