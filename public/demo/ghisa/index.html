@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Ghisa</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Palestra: ogni scroll è una ripetizione, e il bilanciere pesa sempre di più. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/anton-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/barlow-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/barlow-600.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Ogni sezione è una ripetizione: scorri e lo sollevi tu. */
+body{--bg:#e8331c;--fg:#fff;--ac:#111;--on:#fff;--r:0}
+section{min-height:200vh}section:last-child{min-height:100vh}
+#kg{position:fixed;z-index:0;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font:400 clamp(240px,52vw,860px)/.8 Tit;color:#c21f0d;letter-spacing:-.02em;white-space:nowrap}
+#c{z-index:1}main{z-index:2}section:last-child .w>div{background:#e8331c;padding:14px;margin:-14px}.w{position:fixed;z-index:1;left:max(20px,4vw);right:max(20px,4vw);bottom:max(24px,4vh);display:flex;justify-content:space-between;align-items:end;gap:24px}
+h2{font-size:clamp(48px,8vw,128px);text-transform:none;line-height:.92}.w>div{max-width:340px;font-size:18px}.w .b{margin-top:10px}
+@media(max-width:760px){.w{display:block}.w>div{margin-top:10px;max-width:none}h2{font-size:15vw}#kg{top:36%;font-size:66vw}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Ghisa</b><button class="b" data-go="-1">Prova gratis</button></header><div id="kg" aria-hidden="true">20</div>
+<main>
+<section><div class="w"><h2>Il primo è solo ferro</h2><div>Venti chili, il bilanciere vuoto. Ci sono passati tutti, anche quelli grossi. Scorri per tirarlo su.</div></div></section>
+<section><div class="w"><h2>Il secondo pesa</h2><div>Istruttori in sala dalle 6:30 alle 22. Ti correggono la schiena prima che ci pensi lei.</div></div></section>
+<section><div class="w"><h2>Il terzo lo vuoi tu</h2><div>Mensile 49 €, annuale 420 €. Niente quota di iscrizione, niente firma col sangue.</div></div></section>
+<section><div class="w"><h2>L’ultimo lo fai qui</h2><div>Via dell’Industria 9. La prima settimana non si paga.<form style="margin-top:10px"><label>Il tuo telefono<input type="tel" required></label><button class="b" style="margin:0">Ci vediamo lì</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const kg=document.getElementById('kg'),K=KIT({fov:26,fovM:40,exp:1.15,sw:.86});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp,rnd}=K,P=Math.PI,W=[20,60,100,140];K.R.setClearColor(0,0);const rr=K.R;rr.setClearAlpha(0);
+K.env([.24,.1,.08],[[-6,5,4,4,7,6,5,4.6],[6,4,3,2,7,3.5,1.6,1.2],[0,8,0,9,2,4,3.6,3.2]]);K.hemi(0xffd0c0,0x5a0a04,.6);const sun=K.sun(0xffffff,2.6,-4,9,6,7);
+const fl=mesh(new T.PlaneGeometry(60,30),new T.ShadowMaterial({opacity:.42}));fl.rotation.x=-P/2;const mats=mesh(K.rb(8.6,.1,3,.08),mat(0x1a1614,.95),S,0,-.02,0);mesh(K.rb(4.4,.11,2.9,.05),mat(0xb8804a,.75),S,0,-.02,0);
+const st=mat(0xd4d2d0,.24,1),dk=mat(0x141212,.45,.3),bar=grp();
+/* barra divisa in tratti: si flette con il peso */const N=60,bgs=[];const bx=6.6,bg=new T.CylinderGeometry(.062,.062,bx,18,N);bg.rotateZ(P/2);const b0=bg.attributes.position.array.slice();mesh(bg,st,bar);const kn=[];for(const s of[-1,1]){const k=grp(bar);k.s=s;mesh(K.cyl(.115,.115,1.32,24),st,k,s*.72,0,0).rotation.z=P/2;mesh(K.cyl(.17,.17,.09,24),st,k,s*.05,0,0).rotation.z=P/2;kn.push(k)}for(const s of[-1,1]){const g=mesh(K.cyl(.066,.066,.8,18,1),mat(0x6a6866,.7,.8),bar,s*.95,0,0);g.rotation.z=P/2}
+const lab=(tx,c)=>K.tex(512,512,(g,w)=>{g.fillStyle=c;g.fillRect(0,0,w,w);g.fillStyle='#fff';g.font='92px Tit';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<2;i++){g.save();g.translate(w/2,w/2);g.rotate(i*P);g.fillText(tx,0,-w*.33);g.restore()}g.font='54px Tit';for(let i=0;i<2;i++){g.save();g.translate(w/2,w/2);g.rotate(P/2+i*P);g.fillText('GHISA',0,-w*.34);g.restore()}},'Tit');
+const cols=[['20','#151313',0x151313],['20','#1d3fb8',0x1d3fb8],['20','#f0b41e',0xf0b41e]],pls=[];cols.forEach((c,i)=>{const R=1.02,g=K.latheS([[.12,-.1],[.3,-.12],[.34,-.06],[.7,-.05],[.76,-.13],[.97,-.13],[R,-.09],[R,.09],[.97,.13],[.76,.13],[.7,.05],[.34,.06],[.3,.12],[.12,.1]],72);const uv=g.attributes.uv,po=g.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,.5+po.getX(k)/R/2*(po.getY(k)>0?1:-1),.5+po.getZ(k)/R/2);const m=mat(0xffffff,.42,.05,{map:lab(c[0],c[1])});for(const s of[-1,1]){const q=grp(bar),d=mesh(g,m,q);d.rotation.set(0,0,-P/2*s);const r=mesh(K.cyl(.2,.2,.28,24),st,q);r.rotation.z=P/2;q.s=s;q.i=i;q.r=d;pls.push(q)}});const clip=[-1,1].map(s=>{const m=mesh(new T.TorusGeometry(.13,.04,8,20),mat(0xffffff,.4),bar);m.rotation.y=P/2;m.s=s;return m});
+/* mani di gesso, polvere */const nd=140,dg=new T.BufferGeometry,dp=new Float32Array(nd*3),dv=[];for(let i=0;i<nd;i++)dv.push([rnd(-1,1),rnd(.1,1),rnd(-1,1),i%2?1:-1,rnd()]);dg.setAttribute('position',new T.BufferAttribute(dp,3));const dm=new T.PointsMaterial({color:0xffffff,map:K.halo,size:.42,transparent:true,opacity:0,depthWrite:false});const du=new T.Points(dg,dm);du.frustumCulled=false;S.add(du);let bt=9,wasUp=0,sh=0;
+/* sostegni verticali: due molle di luce al posto delle braccia? no: catene */
+K.run((t,dt,w)=>{const s=Math.min(3,Math.floor(t+.0001)),f=t-s,last=s>=3;/* ogni ripetizione: carica dischi, alza, tieni, lascia cadere */const up=last?0:seg(.22,.55,f)*(1-Math.pow(K.lin(.74,.86,f),2)),ld=last?3:s+seg(.9,1,f)*1;const Y=1.02+up*3.05;
+ const plates=t<.88?0:Math.min(3,Math.floor(t-.88)+1),fl2=.03*plates*(up>0&&up<1?1.5:1)*(.6+up*.6)+.015*plates*Math.sin(w*9)*up*.3;const cf=x=>-fl2*Math.pow(Math.abs(x)/2,2.2)*.5;const a=bg.attributes.position.array;for(let i=0;i<a.length;i+=3)a[i+1]=b0[i+1]+cf(b0[i]);bg.attributes.position.needsUpdate=true;
+ kn.forEach(k=>{k.position.set(k.s*2,cf(2),0);k.rotation.z=-k.s*fl2*.55});pls.forEach(q=>{const k=seg(q.i+.88,q.i+1.04+.0,t),x=2.24+q.i*.29;const out=(1-k)*(3+q.i);q.visible=k>.001;q.position.set(q.s*(x+out),cf(x)-(1-k)*0,0);q.rotation.z=-q.s*fl2*.55;q.r.rotation.x=0;q.rotation.x=(1-k)*5+up*.5});clip.forEach(c=>{const x=2.13+plates*.29;c.position.set(c.s*x,cf(x),0)});
+ bar.position.set(0,Y,0);bar.rotation.z=Math.sin(w*7)*.006*up*plates*.6;kg.textContent=W[Math.min(3,plates)];
+ if(up>.9)wasUp=1;if(wasUp&&up<.02&&!last){wasUp=0;bt=0;sh=1}bt+=dt;sh*=Math.exp(-dt*7);for(let i=0;i<nd;i++){const d=dv[i],k=1-Math.exp(-bt*3.2);dp[i*3]=d[3]*2.5+d[0]*k*1.9;dp[i*3+1]=.1+d[1]*k*(.8+d[4]*.6);dp[i*3+2]=d[2]*k*1.6}dg.attributes.position.needsUpdate=true;dm.opacity=K.calm?0:Math.max(0,.55-bt*.42);
+ const po=K.po,an=kf([[0,.5],[.6,.12],[1,-.55],[1.6,-.12],[2,.6],[2.6,.15],[3,-.42]]),d=po?17:12.6;C.position.set(Math.sin(an)*d+K.mx*.5+sh*Math.sin(w*60)*.05,1.25+up*.35+K.my*.3+sh*Math.sin(w*71)*.07,Math.cos(an)*d);C.lookAt(0,(po?.6-seg(2.8,3)*1.9:1.65)+up*1.15,0)})}
+}
+</script></body></html>

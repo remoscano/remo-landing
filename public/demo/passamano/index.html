@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Passamano</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Logistica per aziende: i pacchi corrono su un nastro e si smistano mentre scorri. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/archivo-black-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/barlow-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/barlow-600.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Una linea che non si ferma mai: si va avanti con i pacchi. */
+body{--bg:#ff6b1a;--fg:#fff;--ac:#141414;--on:#fff;--r:4px}
+section{min-height:150vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:0;right:0;bottom:0;background:linear-gradient(#141414f8,#141414);color:#fff;--ac:#ff6b1a;--on:#141414;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;padding:26px max(20px,4vw)}h2{font-size:clamp(30px,4.2vw,64px);letter-spacing:-.045em;line-height:.95}.w>div{font-size:18px}
+form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:8px}form label{flex:1 1 200px}form input{margin:4px 0 0}
+@media(max-width:760px){.w{grid-template-columns:1fr;gap:8px;padding:20px 20px 24px}.w>div{font-size:16.5px}h2{font-size:32px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Passamano</b><button class="b" data-go="-1">Parla con noi</button></header>
+<main>
+<section><div class="w"><h2>Dal vostro scaffale</h2><div>Magazzino, imballo e spedizione per chi vende online o ai negozi. Scorri e segui il pacco arancione.</div></div></section>
+<section><div class="w"><h2>Imballato in quattro minuti</h2><div>Ordini ricevuti entro le 16, spediti lo stesso giorno. Il vostro nastro, il vostro biglietto dentro.</div></div></section>
+<section><div class="w"><h2>Ognuno per la sua strada</h2><div>Da 2,40 € a ordine, corriere escluso. Nessun minimo, nessun vincolo oltre i trenta giorni.</div></div></section>
+<section><div class="w"><h2>Consegnato</h2><div>Zona Interporto, capannone 14.<form><label>Email di lavoro<input type="email" required></label><button class="b">Fateci un preventivo</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xff6b1a,fov:16,fovM:24,exp:1.1});if(K){const{T,S,C,mat,mesh,grp,kf,lerp,rnd,seg,rb,box}=K,P=Math.PI;
+K.env([.5,.42,.36],[[-6,8,5,6,6,4,3.6,3.2],[7,4,-3,3,6,1.4,1.2,1.2]]);K.hemi(0xffffff,0xd05010,.7);const sun=K.sun(0xfff2e0,2.8,-7,14,9,13);const fl=mesh(new T.PlaneGeometry(200,80),new T.ShadowMaterial({opacity:.22}));fl.rotation.x=-P/2;
+const dk=mat(0x1b1b1d,.55,.2),me=mat(0xdfe2e6,.35,.5),bl=mat(0x232326,.8),wh=mat(0xfff8f0,.6),ye=mat(0xffc93a,.5);
+/* nastro principale lungo x, z=0; tre rami verso -z a x=17,21,25 */const X0=-8,X1=30,BY=1.3;const bt=K.tex(256,64,(g,w,h)=>{g.fillStyle='#2a2a2e';g.fillRect(0,0,w,h);for(let i=0;i<8;i++){g.fillStyle='#38383e';g.fillRect(i*32,0,4,h)}});bt.wrapS=bt.wrapT=T.RepeatWrapping;
+const belt=(len,x,z,ry)=>{const g=grp(S,x,0,z);g.rotation.y=ry;const t=bt.clone();t.needsUpdate=true;t.repeat.set(len/2.4,1);const m=mesh(new T.PlaneGeometry(len,1.5),mat(0xffffff,.75,0,{map:t}),g,len/2,BY,0);m.rotation.x=-P/2;for(const s of[-1,1])mesh(rb(len,.3,.12,.04),me,g,len/2,BY-.16,s*.81);mesh(box(len,.14,1.5),dk,g,len/2,BY-.1,0);for(let i=0;i<=len/2.6;i++){for(const s of[-1,1])mesh(box(.12,BY-.15,.12),dk,g,.3+i*2.6*(len-.6)/(Math.floor(len/2.6)*2.6),(BY-.15)/2,s*.72)}return t};
+const maps=[belt(X1-X0,X0,0,0)];const br=[16,20.5,25].map(x=>{maps.push(belt(6.2,x,-.75,P/2));return x});
+/* scaffali all'inizio */for(let s=0;s<3;s++){const g=grp(S,-7+s*3.5,0,-3.2);for(const x of[-1.5,1.5])for(const z of[-.5,.5])mesh(box(.1,4.4,.1),mat(0x2f5fd8,.5),g,x,2.2,z);for(let k=0;k<4;k++){mesh(box(3.1,.09,1.1),ye,g,0,.3+k*1.2,0);for(let i=0;i<4;i++)if(rnd()<.85){const h=rnd(.4,.85);mesh(rb(.62,h,.8,.03),mat([0xd9a066,0xc98a50,0xe8b880,0xfff8f0][rnd(4)|0],.85),g,-1.12+i*.75,.35+k*1.2,0)}}}
+/* braccio che preleva */const arm=grp(S,-3.2,0,1.9);mesh(K.cyl(.5,.6,.5,28),dk,arm,0,.25,0);const a1=grp(arm,0,.5,0),am=mat(0xffc93a,.4,.1);mesh(rb(.42,2.3,.42,.12),am,a1);const a2=grp(a1,0,2.3,0);mesh(K.cyl(.28,.28,.6,24),dk,a2,0,0,0).rotation.x=P/2;const a2b=mesh(rb(.34,2.1,.34,.1),am,a2);const a3=grp(a2,0,2.1,0);mesh(K.ball(.22,18),dk,a3);mesh(K.cyl(.05,.05,.5,10),me,a3,0,.25,0);mesh(K.cyl(.26,.2,.12,20),dk,a3,0,.52,0);
+/* macchina imballatrice */const mc=grp(S,7.6,0,0);mesh(rb(4.2,2.3,2.7,.25),wh,mc,0,BY+.0,0);mesh(box(4.24,1.2,1.5),dk,mc,0,BY+.6,0);mesh(rb(4.3,.5,2.8,.12),mat(0x2f5fd8,.5),mc,0,BY+1.7,0);const sg=K.text('PASSAMANO',2.6,.4,{size:150,color:'#fff',p:mc});sg.position.set(0,BY+1.95,1.42);for(let i=0;i<3;i++)mesh(K.ball(.09,14),K.glowM([0x3aff8a,0xffc93a,0xff4a3a][i],2),mc,1.2+i*.28,BY+1.45,1.37,0);const pf=grp(mc,-.9,BY+2.3,0);mesh(K.cyl(.22,.26,.7,20),dk,pf,0,.3,0);const gear=[0,1].map(i=>{const s=new T.Shape;const n=12;for(let k=0;k<=n*4;k++){const q=k/(n*4)*P*2,r=k%4<2?.55:.43;s[k?'lineTo':'moveTo'](Math.cos(q)*r,Math.sin(q)*r)}const h=new T.Path;h.absarc(0,0,.15,0,7);s.holes.push(h);return mesh(new T.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false}),i?ye:mat(0xff6b1a,.5),mc,-1.3+i*.98,BY+1.3,1.36)});gear[1].scale.setScalar(.8);
+/* portale scanner */const pt=grp(S,12.8,0,0);for(const s of[-1,1])mesh(rb(.35,3.4,.3,.08),dk,pt,0,0,s*1.15);mesh(rb(.4,.4,2.7,.1),dk,pt,0,3.1,0);const las=mesh(new T.PlaneGeometry(.06,1.5),K.flatM(0xff2020),pt,0,BY+.012,0,0);las.rotation.x=-P/2;const bm=mesh(new T.PlaneGeometry(1.5,1.8),K.flatM(0xff3030,{transparent:true,opacity:.25,side:2,depthWrite:false}),pt,0,BY+.9,0,0);bm.rotation.y=P/2;
+/* furgoni alla fine dei rami */const cT=[0x2f5fd8,0xfff8f0,0x1b1b1d];const tk=br.map((x,i)=>{const g=grp(S,x,0,-10.6),m=mat(cT[i],.4,.05);mesh(rb(2.4,2.5,3.6,.18),m,g,0,.55,0);mesh(rb(2.3,1.7,1.5,.3),m,g,0,.5,-2.6);mesh(rb(2.1,.8,.1,.08),mat(0x9ad4ff,.1,.3),g,0,1.35,-3.36);mesh(box(2.0,2.0,.06),dk,g,0,1.75,1.79);for(const s of[-1,1])for(const z of[1,-2.4]){const w=mesh(K.cyl(.45,.45,.3,24),dk,g,s*1.1,.45,z);w.rotation.z=P/2;mesh(K.cyl(.22,.22,.32,16),me,g,s*1.1,.45,z).rotation.z=P/2}return g});
+/* pacchi: flusso continuo; l'eroe è arancione e segue lo scroll */const kr=mat(0xd9a066,.85),tp=mat(0xfff2dc,.7),hot=mat(0xff6b1a,.45),mkb=(w,h,d,m,t)=>{const g=grp();const a=mesh(rb(w,h,d,.05),m,g);const b=mesh(box(w*.16,.012,d*1.004),t,g,0,h+.002,0);const c=mesh(box(w*.161,h*.4,.012),t,g,0,h*.8,d/2+.004);g.t=[b,c];g.w=w;return g};
+const M=26,fl2=Array.from({length:M},(_,i)=>{const g=mkb(rnd(.6,1),rnd(.4,.85),rnd(.6,1),i%5===0?wh:kr,i%3?tp:mat(0x2f5fd8,.6));g.o=i*1.62;g.b=i%4;return g}),hero=mkb(1,.8,1,mat(0xffffff,.5),dk);hero.children[0].material=mat(0xffffff,.5);const hl=K.glow(0xffffff,2.6,hero,0,.4,0,0);const L=(X1-X0);
+const place=(g,x,b)=>{/* b: ramo 0..2, 3 = dritto */let X=x,Z=0,r=0;if(b<3&&x>br[b]){const d=Math.min(x-br[b],9.6);X=br[b];Z=-d;r=K.cl(d*.8)*P/2}else if(X>X1-.3){const o=X-X1+.3;g.position.set(X,BY-o*o*2,0);g.rotation.set(0,0,-o*1.2);return}g.position.set(X,BY+(Z<-6.9?0:0),Z);g.rotation.set(0,r,0)};
+const push=br.map(x=>{const g=grp(S,x-.2,BY+.05,1.05);mesh(rb(1,.5,.16,.05),ye,g,0,0,0);mesh(box(.12,.12,1.2),me,g,0,.24,.5);return g});
+K.run((t,dt,w)=>{const u=K.calm?0:w*1.35,hx=kf([[0,-3.2],[.35,-1.4],[1,7.6],[1.35,10],[2,18],[2.5,22.5],[3,29]]);const bO=3;/* l'eroe va al terzo ramo */const h=hx;const x2=t>2?lerp(18,25+9.4,seg(2,2.95)):Math.min(h,18);place(hero,x2,2);const pick=1-seg(.02,.32);hero.position.y+=pick*2.0+Math.sin(seg(.02,.32)*P)*.2;hero.position.z+=pick*-2.2;hero.children[0].material.color.set(x2>7.6?0xff6b1a:0xd9a066);hero.children[0].material.color.lerp(new T.Color(0xffffff),0);hero.t.forEach(m=>m.visible=x2>7.6);hero.scale.setScalar(1.12);hl.material.opacity=.0;
+ const hp=hero.position;a1.rotation.set(0,0,0);const py=lerp(P*.98,P*.55,1-pick)*0;arm.rotation.y=lerp(-.15,.25,1-pick);a1.rotation.x=lerp(-.62,-.45,1-pick)-.0;a2.rotation.x=lerp(-1.0,-1.35,1-pick)-.25*Math.sin(w*1.2)*(t>.4?1:0);a3.rotation.x=lerp(-1.4,-1.3,1-pick);
+ fl2.forEach((g,i)=>{const x=X0+((g.o+u)%(M*1.62));place(g,x,g.b);g.visible=Math.abs(x-x2)>1.05||(g.b===2&&x2>25&&x<24.5);if(g.position.z<-8.8)g.visible=false;g.t.forEach(m=>m.visible=x>7.6)});push.forEach((p,i)=>{let k=0;for(const g of[...fl2,hero]){const b=g===hero?2:g.b,x=g===hero?x2:g.position.x;if(b===i){const d=g===hero?x2-br[i]:-g.position.z;if(d>=0&&d<1.6)k=Math.max(k,Math.sin(d/1.6*P))}}p.position.z=1.05-k*1.3});maps.forEach(m=>m.offset.x=-u/2.4);gear[0].rotation.z=w*1.6;gear[1].rotation.z=-w*1.6-.2;bm.material.opacity=.12+.16*Math.abs(Math.sin(w*5));
+ tk.forEach((g,i)=>g.position.z=-10.6-(i===2?Math.pow(seg(2.9,3)*0,2):0));const po=K.po,cx=kf([[0,-2.6],[1,7.6],[2,17],[3,22.4]]),cz=kf([[0,-.8],[1,0],[2,-2.2],[3,-6.2]]),a=kf([[0,-.55],[1,-.35],[2,.5],[3,.62]])+K.mx*.05,d=kf(po?[[0,44],[1,40],[2,50],[3,54]]:[[0,36],[1,33],[2,44],[3,46]]);C.position.set(cx+Math.sin(a)*d*.8,d*.55+K.my,cz+Math.cos(a)*d*.8);C.lookAt(cx,po?-1.4-seg(2.6,3)*3:-.9-seg(2.6,3)*1.6,cz);sun.position.set(cx-7,14,cz+9);sun.target.position.set(cx,0,cz)})}
+}
+</script></body></html>

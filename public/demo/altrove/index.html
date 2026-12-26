@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Altrove</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Agenzia viaggi: un pianeta grande come una mongolfiera che gira sotto un aereo di carta. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/fredoka-600.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/figtree-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/figtree-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Il mondo gira sotto l'aereo, non il contrario. */
+body{--bg:#ffd9a0;--fg:#2a1a3a;--ac:#2a1a3a;--on:#fff;--r:99px}
+section{min-height:160vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:50%;transform:translateX(-50%);top:max(80px,11vh);width:min(760px,calc(100vw - 36px));text-align:center}
+h2{font-size:clamp(44px,7.6vw,108px);letter-spacing:-.03em;line-height:.9}.w p{margin:14px auto 0;max-width:46ch;font-size:18px}form{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}form select{width:auto;margin:0;padding:0 18px}.ms{width:100%}
+.w .cr{font-size:13px}.nt,.nt header{color:#fff}.nt{--ac:#fff;--on:#2a1a3a}
+@media(max-width:760px){h2{font-size:15vw}.w{top:74px}.w p{font-size:16.5px;margin-top:10px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Altrove</b><button class="b" data-go="-1">Dove vai?</button></header>
+<main>
+<section><div class="w"><h2>Il mondo è piccolo</h2><p>Scorri e te lo facciamo girare sotto il naso. Tu scegli dove scendere, al resto pensiamo noi.</p></div></section>
+<section><div class="w"><h2>Deserto</h2><p>Otto giorni tra dune e notti in tenda, guida che parla italiano. Da 1.190 € con il volo.</p></div></section>
+<section><div class="w"><h2>Neve</h2><p>Sei giorni di aurora, cani da slitta e sauna. I vestiti pesanti te li prestiamo. Da 1.480 €.</p></div></section>
+<section><div class="w"><h2>Giungla</h2><p>Dieci giorni a piedi e in canoa, massimo otto persone. Zanzare incluse. Da 1.690 €.</p></div></section>
+<section><div class="w"><h2>Città</h2><p>Un lungo weekend con i posti dove mangiano loro, non dove mandano te. Da 390 €.</p></div></section>
+<section><div class="w"><h2>Dove scendi?</h2><form><select aria-label="Destinazione"><option>Deserto</option><option>Neve</option><option>Giungla</option><option>Città</option><option>Sorprendetemi</option></select><button class="b">Mandatemi un’idea</button><p class="ms" role="status"></p></form><p class="cr" style="margin-inline:auto">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xffd9a0,fov:30,fovM:40,exp:1.12});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp,rnd}=K,P=Math.PI,R=5;
+K.env([.6,.58,.6],[[-7,8,5,6,6,3.6,3.2,2.8]]);const hm=K.hemi(0xffffff,0x9a7ab0,.85),sun=K.sun(0xfff0d8,3.2,-6,12,8,9);sun.target.position.set(0,2,0);
+const pl=grp();/* gira attorno a x; zona i centrata a angolo i*72° */const Zc=[0x3fb6c9,0xf0b45c,0xf4f8ff,0x3f9a4e,0xb9aec9].map(c=>new T.Color(c)),n5=P*2/5;
+const g=new T.IcosahedronGeometry(R,24),a=g.attributes.position,co=new Float32Array(a.count*3),v=new T.Vector3,cc=new T.Color;const zone=v=>{let q=Math.atan2(v.z,v.y);const w=.12*Math.sin(v.x*2.1)+.07*Math.sin(v.x*5);let f=((q+w)/n5+5)%5;const i=Math.round(f)%5;return i};
+const hgt=(v,i)=>i===0?0:i===1?.12+.13*Math.sin(v.x*3+Math.sin(v.z*2)*1.4)*Math.sin(v.y*2+v.z*2.6):i===2?.12+.1*Math.sin(v.x*4)*Math.sin(v.z*4+v.y*3):.12;
+for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).normalize().multiplyScalar(R);const z=zone(v),h=hgt(v,z);cc.copy(Zc[z]);if(z===0)cc.offsetHSL(0,0,.03*Math.sin(v.x*6+v.z*5));v.multiplyScalar(1+h/R);a.setXYZ(i,v.x,v.y,v.z);co.set([cc.r,cc.g,cc.b],i*3)}g.setAttribute('color',new T.BufferAttribute(co,3));g.computeVertexNormals();mesh(g,mat(0xffffff,.75,0,{vertexColors:true,flatShading:true}),pl);
+const at=(zi,x,off,o,h=.1,ry=rnd(6.3))=>{/* x laterale, off lungo il giro */const an=zi*n5+off,r=Math.sqrt(Math.max(.1,1-(x/R)**2)),d=new T.Vector3(x/R,Math.cos(an)*r,Math.sin(an)*r);const q=grp(pl);q.position.copy(d).multiplyScalar(R+h);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);o.rotation.y=ry;q.add(o);return o};const G=()=>new T.Group;
+const wood=mat(0x7a4a2c,.8),wt=mat(0xffffff,.7);
+/* mare 0 */{const is=G();mesh(K.lathe([[.001,.0],[1.3,0],[.95,.22],[.001,.4]]),mat(0xf7dc9a,.9),is);mesh(K.cyl(.22,.62,.95,14),mat(0x7a5a4a,.9),is,-.3,.7,0);mesh(K.cyl(.2,.2,.06,14),K.glowM(0xff5a2a,2.5),is,-.3,1.17,0);for(const[x,z]of[[.5,.3],[.75,-.2],[.3,-.6]]){mesh(K.tube([[x,.2,z],[x+.08,.6,z],[x+.2,1,z]],.045,12),wood,is);for(let k=0;k<6;k++){const l=mesh(K.ball(.32,10),mat(0x3f9a4e,.8),is,x+.2+Math.cos(k*1.05)*.22,1,z+Math.sin(k*1.05)*.22);l.scale.set(1,.12,.32);l.rotation.y=-k*1.05}}at(0,.9,.12,is,-.12,.4);for(const[x,o]of[[-1.7,-.12],[-1,.34],[2.4,-.3]]){const b=G();const h=mesh(K.ball(.32,16),wt,b,0,.02,0);h.scale.set(1,.5,.42);mesh(K.cyl(.015,.015,.8,6),wood,b,0,.5,0);const s=new T.Shape;s.moveTo(0,0);s.lineTo(.42,0);s.lineTo(0,.68);mesh(new T.ShapeGeometry(s),mat(0xff6a4a,.8,0,{side:2}),b,.02,.2,0);at(0,x,o,b,.05)}for(let i=0;i<16;i++){const f=G();const m=mesh(new T.TorusGeometry(.14,.025,5,14,P),wt,f);at(0,rnd(-3.2,3.2),rnd(-.45,.45),f,0)}}
+/* deserto 1 */{const py=(s)=>{const q=G();const m=mesh(new T.ConeGeometry(.95*s,1.15*s,4),mat(0xe09a4a,.9,0,{flatShading:true}),q,0,.55*s,0);return q};at(1,.9,-.02,py(1.35),0,.5);at(1,-1.2,.16,py(.95),0,.6);at(1,2.6,.18,py(.7),0,.4);const cac=()=>{const q=G(),m=mat(0x4a9a5a,.8);mesh(new T.CapsuleGeometry(.1,.7,4,10),m,q,0,.4,0);mesh(K.tube([[0,.4,0],[.26,.42,0],[.3,.75,0]],.065,12),m,q);mesh(K.tube([[0,.3,0],[-.24,.32,0],[-.27,.58,0]],.06,12),m,q);return q};for(const[x,o]of[[-2.4,-.1],[-.4,-.28],[2,-.25],[-2.9,.3],[.5,.36],[-1.7,-.38]])at(1,x,o,cac(),.12);for(let i=0;i<4;i++){const c=G(),m=mat(0xb87a42,.9);mesh(K.ball(.2,14),m,c,0,.42,0).scale.set(1.3,.9,.7);mesh(K.ball(.11,10),m,c,-.05,.6,0);mesh(K.tube([[.2,.42,0],[.36,.5,0],[.38,.72,0]],.05,10),m,c);mesh(K.ball(.075,10),m,c,.44,.74,0).scale.x=1.5;for(const[x,z]of[[-.15,-.08],[-.15,.08],[.15,-.08],[.15,.08]])mesh(K.cyl(.025,.02,.4,6),m,c,x,.2,z);at(1,-.9+i*.62,-.2,c,.1,0)}}
+/* neve 2 */{for(const[x,o,s]of[[-1.4,.05,1.5],[.2,.2,1.9],[1.8,.08,1.3],[-2.6,.26,1.1],[2.9,.28,1.2]]){const q=G();mesh(new T.ConeGeometry(.8*s,1.3*s,6),mat(0x8ea3c4,.9,0,{flatShading:true}),q,0,.6*s,0);mesh(new T.ConeGeometry(.43*s,.7*s,6),mat(0xffffff,.8,0,{flatShading:true}),q,0,.92*s,0);at(2,x,o,q,0)}const pine=()=>{const q=G();mesh(K.cyl(.05,.06,.2,6),wood,q,0,.1,0);for(let i=0;i<3;i++){mesh(new T.ConeGeometry(.32-i*.08,.36,8),mat(0x2f6f62,.9),q,0,.32+i*.2,0);mesh(new T.ConeGeometry(.2-i*.05,.17,8),wt,q,0,.44+i*.2,0)}return q};for(let i=0;i<18;i++)at(2,rnd(-3.4,3.4),rnd(-.5,-.04),pine(),.1);const ig=G();mesh(new T.SphereGeometry(.5,14,8,0,P*2,0,P/2),mat(0xffffff,.6,0,{flatShading:true}),ig);const e=mesh(K.cyl(.2,.2,.4,12,1),wt,ig,0,.12,.5);e.rotation.x=P/2;mesh(new T.CircleGeometry(.13,14),K.glowM(0xffb84a,1.6),ig,0,.14,.705);at(2,.2,-.2,ig,.1,.2)}
+/* giungla 3 */{for(let i=0;i<54;i++){const q=G(),s=rnd(.6,1.15),c=[0x2f8a4a,0x57b04a,0x1f6f4a,0x8cc24a][i%4];mesh(K.cyl(.05,.08,.6*s,6),wood,q,0,.3*s,0);if(i%3)mesh(new T.IcosahedronGeometry(.42*s,1),mat(c,.9,0,{flatShading:true}),q,0,.8*s,0);else for(let k=0;k<6;k++){const l=mesh(K.ball(.36*s,8),mat(c,.9),q,Math.cos(k*1.05)*.26*s,.72*s,Math.sin(k*1.05)*.26*s);l.scale.set(1,.13,.34);l.rotation.y=-k*1.05}let x=rnd(-3.6,3.6),o=rnd(-.5,.5);if(Math.abs(x)<1&&Math.abs(o)<.16)x+=1.6;at(3,x,o,q,.08)}const t=G();for(let i=0;i<5;i++)mesh(K.box(1.5-i*.27,.24,1.5-i*.27),mat(0xb8a888,.95),t,0,.12+i*.24,0);mesh(K.box(.3,1.2,.12),mat(0xd8caa8,.9),t,0,.6,.68).rotation.x=-.55;at(3,0,0,t,.1,.5)}
+/* città 4 */{const cs=[0xff7a5a,0xffc24a,0x5a7ad8,0xf4eee0,0x8a5ab0,0x3fb6a0];for(let i=0;i<46;i++){const q=G(),h=rnd(.4,1)*(i%7===0?2.3:1.2),w=rnd(.28,.46);mesh(K.box(w,h,w),mat(cs[i%6],.7),q,0,h/2,0);for(let y=.18;y<h-.1;y+=.2)mesh(K.box(w*1.01,.06,w*.7),mat(0xfff0b0,.4,0,{emissive:0xffd070,emissiveIntensity:.7}),q,0,y,0,0);if(i%7===0)mesh(new T.ConeGeometry(w*.55,.5,4),mat(cs[(i+2)%6]),q,0,h+.24,0);at(4,-3.3+(i%8)*.94+rnd(-.12,.12),-.46+(i/8|0)*.185,q,.06,rnd(-.2,.2))}}
+K.bake(pl);/* aereo di carta */const ap=grp(),pm=mat(0xffffff,.8,0,{side:2,flatShading:true});{const q=new T.BufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute([0,0,-1.2, -.95,.22,.75, -.12,.04,.75, 0,0,-1.2, .12,.04,.75, .95,.22,.75, 0,0,-1.2, -.12,.04,.75, 0,-.38,.75, 0,0,-1.2, 0,-.38,.75, .12,.04,.75],3));q.computeVertexNormals();mesh(q,pm,ap)}const tr=Array.from({length:14},()=>mesh(K.ball(.035,8),K.flatM(0xffffff),S,0,0,0,0));
+const cl=Array.from({length:9},(_,i)=>{const q=grp();for(let k=0;k<5;k++){const m=mesh(new T.IcosahedronGeometry(rnd(.26,.5),2),mat(0xffffff,.95),q,(k-2)*.36,rnd(-.05,.15)*(k%4?1:-1),rnd(-.15,.15))}q.a=i/9*P*2;q.x=(i%2?1:-1)*rnd(1.7,3.6);q.r=R+rnd(1.8,2.5);return q});
+const N=130,sg=new T.BufferGeometry,sp=new Float32Array(N*3);for(let i=0;i<N*3;i+=3){sp[i]=rnd(-26,26);sp[i+1]=rnd(-4,22);sp[i+2]=-22}sg.setAttribute('position',new T.BufferAttribute(sp,3));const stars=new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:0,fog:false}));S.add(stars);
+const bg=[[0,0x9fe0ea],[1,0xffc078],[2,0xb9cdf2],[3,0xc6ea9a],[4,0x3a2a6a],[4.35,0x3a2a6a],[5,0xffb0a0]].map(([a,c])=>[a,new T.Color(c).toArray()]),hist=[];
+K.run((t,dt,w)=>{const po=K.po;S.background.setRGB(...kf(bg));const nt=seg(3.5,3.9)*(1-seg(4.35,4.7));document.body.classList.toggle('nt',nt>.5);stars.material.opacity=nt;sun.intensity=lerp(3.2,1.2,nt);hm.intensity=lerp(.85,.6,nt);
+ const st=Math.floor(t),f=t-st,roll=st+K.seg(.12,.88,f);pl.rotation.x=-roll*n5+(K.calm?0:.03*Math.sin(w*.3))+.42;pl.rotation.z=Math.sin(t*1.3)*.06;const e=seg(4.4,5);
+ const mv=Math.sin(P*K.seg(.12,.88,f)),ax=Math.sin(t*2.2)*1.1+K.mx*.7,ay=R+(po?1.75:1.65)+Math.sin(w*1.3)*.08+mv*.4;ap.position.set(ax,ay,1.6-e*.4);ap.rotation.set(-.12+mv*.12,Math.PI*-.12*0+.0,-Math.cos(t*2.2)*.42*mv-K.mx*.3);ap.rotation.y=-Math.cos(t*2.2)*.35*mv;ap.scale.setScalar(po?.62:.72);
+ hist.unshift([ax,ay-.05]);hist.length=Math.min(hist.length,90);tr.forEach((m,i)=>{const h=hist[Math.min(hist.length-1,(i+1)*5)]||[ax,ay];m.visible=mv>.08;m.position.set(h[0],h[1]-i*.02,2.3+i*.42);m.scale.setScalar(1-i/18)});
+ cl.forEach((c,i)=>{const q=c.a-roll*n5*.75+w*.02;c.position.set(c.x,Math.cos(q)*c.r,Math.sin(q)*c.r);c.rotation.x=q});
+ const z=po?kf([[0,21],[1,19],[4,19],[5,24]]):kf([[0,20],[.6,15.5],[4.3,15.5],[5,21]]);C.position.set(K.mx*.5,R+(po?4.2:3.4),z);C.lookAt(0,po?kf([[0,5.4],[1,5.9],[4,5.9],[5,5]]):kf([[0,5.6],[.6,5.7],[4.3,5.7],[5,6.2]]),0)})}
+}
+</script></body></html>

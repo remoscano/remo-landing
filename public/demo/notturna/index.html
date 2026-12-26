@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Notturna</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Un piccolo albergo raccontato in ventiquattro ore, sempre nella stessa stanza. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/bodoni-moda-500.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/jost-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/jost-500.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* La camera non si muove quasi mai: si muove il sole. */
+body{--bg:#e8cdb8;--fg:#1c1a2b;--ac:#1c1a2b;--on:#fff;transition:color .6s}body.n{--fg:#f6ead8;--ac:#f6ead8;--on:#1c1a2b;color:#f6ead8}
+section{min-height:135vh}section:last-child{min-height:100vh}
+#ck{position:fixed;z-index:1;left:max(20px,4vw);bottom:max(20px,3vh);font:400 clamp(92px,15vw,230px)/.78 Tit;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.w{position:fixed;z-index:1;right:max(20px,5vw);bottom:max(32px,6vh);width:min(330px,30vw);}
+.w h2{font-size:34px;margin-bottom:10px}.w .b{margin-top:14px}.w input{border-width:1.5px}
+@media(max-width:760px){#ck{bottom:auto;top:66px;font-size:27vw;left:16px}.w{left:20px;right:20px;width:auto;bottom:24px}.w h2{font-size:29px}.w p{font-size:16px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Notturna</b><button class="b" data-go="-1">Prenota</button></header><div id="ck" aria-hidden="true">07:00</div>
+<main>
+<section><div class="w"><h2>Il sole arriva per primo</h2><p>Nove camere affacciate a est. La sveglia non serve, le tende sì. Scorri: passiamo qui un giorno intero.</p></div></section>
+<section><div class="w"><h2>La colazione sale lei</h2><p>Pane caldo, burro, due marmellate della signora Ida. Compresa, fino alle undici e mezza.</p></div></section>
+<section><div class="w"><h2>Mentre sei fuori</h2><p>Rifacciamo il letto e apriamo la finestra. Il mare è a sei minuti a piedi, le bici sono in cortile.</p></div></section>
+<section><div class="w"><h2>L’ora buona</h2><p>Camera doppia da 95 €, con vasca da 120 €. Cani benvenuti, parcheggio incluso, cancellazione gratuita fino al giorno prima.</p></div></section>
+<section><div class="w"><h2>Resta una notte</h2><form><label>Arrivo<input type="date" required></label><button class="b">Chiedi la camera</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xe8cdb8,fov:15,exp:1.08});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp,rb,box}=K;const P=Math.PI;
+K.env([.35,.33,.36],[[-6,6,4,5,5,2,1.8,1.6]]);const hm=K.hemi(0xffffff,0x9a7a6a,1);const sun=K.sun(0xffd2a0,4,-9,6,3,7,-.0004);
+const room=grp(),wallM=mat(0xf0b9a0,.9),flo=K.tex(1024,1024,(g,w)=>{for(let i=0;i<10;i++)for(let j=0;j<4;j++){const c=K.rnd(-10,12);g.fillStyle=`rgb(${168+c},${112+c},${72+c})`;g.fillRect(i*w/10+1,((j+(i%2)*.5)%4)*w/4+1,w/10-2,w/4-2);g.fillStyle='rgba(70,35,15,.1)';for(let k=0;k<5;k++)g.fillRect(i*w/10+K.rnd(w/10),((j+(i%2)*.5)%4)*w/4,1.5,w/4)}});
+mesh(box(6.4,.3,6.4),[wallM,wallM,mat(0xffffff,.5,0,{map:flo}),wallM,wallM,wallM],room,0,-.15,0);
+/* parete di fondo (z-) e parete finestra (x-) */
+mesh(box(6.4,4,.2),wallM,room,0,2,-3.1);const wz=grp(room,-3.1,0,0);mesh(box(.2,1,6),wallM,wz,0,.5,.1);mesh(box(.2,.7,6),wallM,wz,0,3.65,.1);mesh(box(.2,2.3,1.5),wallM,wz,0,2.15,-2.35);mesh(box(.2,2.3,1.6),wallM,wz,0,2.15,2.4);
+const wd=mat(0xfff6ea,.5);for(const z of[-1.6,1.6,0])mesh(box(.14,2.3,.09),wd,wz,0,2.15,z);for(const y of[1.03,3.27,2.4])mesh(box(.14,.08,3.2),wd,wz,0,y,0);mesh(box(.5,.08,3.5),wd,wz,.12,.98,0);
+mesh(box(6.2,.22,.05),wd,room,0,.11,-2.98);
+/* tende */const cur=[-1,1].map(s=>{const g=grp(room,-2.86,0,0);for(let i=0;i<7;i++){const m=mesh(K.cyl(.12,.14,2.75,10),mat(0xfff2e0,.95,0,{transparent:true,opacity:.94}),g,0,2.05,0);m.i=i}g.s=s;return g});const rod=mesh(K.cyl(.03,.03,4.2,10),mat(0xb8863a,.3,1),room,-2.86,3.47,0);rod.rotation.x=P/2;
+/* letto */const bed=grp(room,.9,0,-1.35);mesh(rb(2.7,.5,3,.1),mat(0x7a4326,.5),bed,0,.05,0);mesh(rb(2.6,.42,2.9,.16),mat(0xfffaf2,.9),bed,0,.45,0);mesh(rb(2.9,1.75,.2,.09),mat(0x2c4a4f,.85),bed,0,0,-1.55);for(let i=-3;i<4;i++)mesh(rb(.36,1.6,.14,.07),mat(0x2f5257,.9),bed,i*.39,.1,-1.44);
+const pil=[-.62,.62].map(x=>{const m=mesh(rb(1.05,.3,.62,.14),mat(0xffffff,.95),bed,x,.84,-1.02);m.rotation.x=.3;return m});
+/* coperta: piano che si spiega */const bw=26,bl=34,bg=new T.PlaneGeometry(2.86,2.2,bw,bl);bg.rotateX(-P/2);const b0=bg.attributes.position.array.slice(),blk=mesh(bg,mat(0xd9573c,.92,0,{side:2}),bed,0,.93,.45);
+const quilt=k=>{const a=bg.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=b0[i],z=b0[i+2],e=Math.max(0,Math.abs(x)-1.28);const m=(1-k);a[i]=x*(1-.24*m)+m*.18*Math.sin(z*3)-Math.sign(x)*e*.9*k;a[i+1]=-e*3.2*k+m*(.13*Math.sin(x*5+z*2.3)+.11*Math.sin(z*6-x*3)+.17)+.012*Math.sin(x*9)*k-Math.max(0,z-.98)*3*k;a[i+2]=z*(1-.38*m)+m*.32}bg.attributes.position.needsUpdate=true;bg.computeVertexNormals()};
+/* vassoio */const tray=grp(bed,.1,.98,.35);mesh(rb(1.3,.05,.8,.1),mat(0xb8863a,.35,.6),tray);const cup=(x,z)=>{mesh(K.latheS([[0,0],[.09,0],[.13,.17],[.115,.17],[.08,.02],[0,.02]]),mat(0xffffff,.2,0,{side:2}),tray,x,.06,z);mesh(K.cyl(.112,.1,.01),mat(0x3a1d10,.2),tray,x,.19,z)};cup(-.38,.1);cup(-.1,.22);mesh(K.cyl(.22,.2,.03),mat(0xffffff,.2),tray,.3,.07,.05);for(let i=0;i<2;i++){const c=mesh(new T.TorusGeometry(.12,.055,12,20,4),mat(0xd08a3c,.5),tray,.25+i*.14,.13,.03);c.rotation.x=P/2;c.scale.z=.8}const pot=mesh(K.lathe([[.001,0],[.13,.01],[.16,.15],[.1,.3],[.05,.34],[.001,.36]]),mat(0x2c4a4f,.25),tray,-.3,.05,-.2);
+/* comodino e lampada */const nt=grp(room,-1.05,0,-2.45);mesh(rb(.85,.75,.75,.06),mat(0x7a4326,.5),nt);mesh(rb(.7,.02,.05,.01),mat(0xb8863a,.3,1),nt,0,.42,.38);mesh(K.lathe([[.001,0],[.15,.01],[.06,.1],[.1,.25],[.03,.42],[.001,.45]]),mat(0x2c4a4f,.25),nt,0,.75,0);const lsM=mat(0xfff0d0,.8,0,{emissive:0xffb060,emissiveIntensity:0,side:2});mesh(new T.CylinderGeometry(.17,.32,.36,36,1,true),lsM,nt,0,1.33,0);const ll=K.pt(0xffa858,0,-1.05,1.6,-2.3,9,1.6);ll.castShadow=!K.small;ll.shadow.bias=-.004;const lg=K.glow(0xffa050,2.6,nt,0,1.33,.2,0);mesh(rb(.3,.06,.42,.02),mat(0xe2a33a,.8),nt,.2,.75,.12).rotation.y=.4;
+/* poltrona */const ar=grp(room,-1.75,0,1.7);ar.rotation.y=2.25;const am=mat(0xe2a33a,.92);mesh(rb(1.15,.42,1.1,.16),am,ar,0,.22,0);mesh(rb(1.15,1.05,.3,.14),am,ar,0,.3,-.48);for(const x of[-.55,.55])mesh(rb(.26,.72,1.1,.12),am,ar,x,.16,0);for(const x of[-.45,.45])for(const z of[-.4,.4])mesh(K.cyl(.04,.03,.2,10),mat(0x4a2614),ar,x,.1,z);const thr=mesh(rb(.5,.05,1.0,.02),mat(0xfff6ea,.95),ar,.2,.64,.05);
+/* tappeto, quadro, valigia, specchio */const rug=mesh(new T.CircleGeometry(1.75,64),mat(0xffffff,.98,0,{map:K.tex(512,512,(g,w)=>{['#2c4a4f','#f3e2c7','#d9573c','#f3e2c7','#2c4a4f'].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(w/2,w/2,w/2*(1-i*.19),0,7);g.fill()})})}),room,-.2,.012,1.35);rug.rotation.x=-P/2;
+const pic=(x,y,w,h,f)=>{mesh(box(w+.12,h+.12,.06),mat(0x4a2614,.5),room,x,y,-2.97);mesh(new T.PlaneGeometry(w,h),mat(0xffffff,.8,0,{map:K.tex(256,256*h/w|0,f)}),room,x,y,-2.935)};pic(.9,2.75,1.9,1.0,(g,w,h)=>{g.fillStyle='#f3d9b8';g.fillRect(0,0,w,h);g.fillStyle='#d9573c';g.beginPath();g.arc(w*.68,h*.45,h*.22,0,7);g.fill();g.fillStyle='#2f6f7a';g.fillRect(0,h*.58,w,h);g.fillStyle='#24525b';for(let i=0;i<6;i++)g.fillRect(K.rnd(w*.7),h*(.65+i*.055),w*.3,3)});
+const sc=grp(room,2.35,0,1.5);mesh(rb(.42,.95,1.25,.1),mat(0x2f6f7a,.5),sc,0,.05,0);for(const z of[-.35,.35])mesh(rb(.44,.97,.08,.03),mat(0x7a4326,.6),sc,0,.04,z);mesh(new T.TorusGeometry(.14,.03,8,20,P),mat(0x7a4326,.6),sc,0,1.0,0).rotation.y=P/2;
+/* libro aperto, pianta */const pl=grp(room,2.55,0,-2.5);mesh(K.lathe([[.001,0],[.22,0],[.3,.3],[.26,.5],[.24,.5],[.001,.45]]),mat(0xfff6ea,.6),pl);for(let i=0;i<11;i++){const q=i*2.4,l=mesh(new T.SphereGeometry(.4,14,10),mat(0x3f6b45,.75),pl,Math.cos(q)*.28,.95+i*.09,Math.sin(q)*.28);l.scale.set(.34,1.15,.09);l.rotation.set(Math.sin(q)*.7,-q,-Math.cos(q)*.7)}
+/* luna e stelle fuori */const moon=K.glow(0xfff2d0,2.2,S,-9,7.5,-6,0);
+const sky=[[0,0xf0b79a],[.6,0xf2d9b4],[1.4,0xbfe0e4],[2.3,0xa9d6e2],[2.9,0xf0a469],[3.25,0xc9576a],[3.6,0x33305f],[4,0x1b1b3c]].map(([a,c])=>[a,new T.Color(c).toArray()]);const col=new T.Color,ck=document.getElementById('ck');
+K.run((t,dt,w)=>{const h=kf([[0,7],[1,9.5],[2,13],[3,19],[4,23.5]]);ck.textContent=String(h|0).padStart(2,'0')+':'+String(((h%1)*12|0)*5).padStart(2,'0');const c=kf(sky);col.setRGB(...c);S.background=col;document.body.classList.toggle('n',t>3.3);
+ const day=1-seg(3.05,3.6);sun.intensity=lerp(1.1,5,day)*(1-.0*t);sun.color.setHSL(kf([[0,.07],[1.5,.12],[2.4,.11],[3.1,.045],[3.7,.62]]),kf([[0,.9],[1.8,.35],[3,1],[3.7,.55]]),.68);const el=kf([[0,2.6],[1,5],[2,8.5],[3,2.4],[3.5,3.4],[4,6]]),az=kf([[0,3.4],[2,.5],[3,-2.6],[3.5,2],[4,1]]);sun.position.set(-9,el+1.2,az);sun.target.position.set(0,.8,-az*.12);
+ hm.intensity=lerp(.28,1.15,day);hm.color.setRGB(lerp(.42,1,day),lerp(.45,.96,day),lerp(.9,.92,day));S.environment&&(R0(day));
+ const op=kf([[0,.25],[.7,1],[2,1],[3.2,1],[3.8,.1]]);for(const g of cur)g.children.forEach(m=>{const u=m.i/6;m.position.z=g.s*(1.72-u*lerp(1.68,.42,op));m.position.x=(m.i%2?.05:-.05)+(K.calm?0:.03*Math.sin(w*1.2+m.i*.8+g.s)*op)});
+ quilt(kf([[0,.12],[1.35,.12],[1.95,1],[3.6,1],[4,.8]]));const tr=K.back(seg(.55,.95))*(1-seg(1.4,1.65));tray.position.y=.98+(1-tr)*2.6;tray.scale.setScalar(Math.max(.001,tr));
+ pil.forEach((p,i)=>{const m=seg(1.5,2);p.rotation.z=(1-m)*(i?.22:-.16);p.rotation.y=(1-m)*(i?-.35:.25);p.position.y=.84+.05*m});sc.position.x=lerp(5.5,2.35,seg(-.6,.3))+3*seg(1.3,1.7)*(1-seg(2.5,2.95));sc.visible=sc.position.x<3.3;
+ const on=seg(3.2,3.55)*(1-.0);ll.intensity=on*26;lsM.emissiveIntensity=on*2.4;lg.material.opacity=on*.55;moon.material.opacity=seg(3.5,3.9);
+ const po=K.po,a=.78+K.mx*.06+(t-2)*.025,d=po?50:36;C.position.set(Math.sin(a)*d*.86,(po?20:15)+K.my*.4,Math.cos(a)*d*.86);const s=po?0:.5;C.lookAt(s*Math.cos(a),po?.7:.55,-s*Math.sin(a))});
+function R0(d){for(const o of R0.m||(R0.m=(()=>{const a=new Set;S.traverse(q=>q.material&&!Array.isArray(q.material)&&'envMapIntensity'in q.material&&a.add(q.material));return[...a]})()))o.envMapIntensity=.25+.75*d}}
+}
+</script></body></html>

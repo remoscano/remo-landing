@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Conto Tondo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Commercialista: millesei colonne in disordine che scorrendo si mettono in fila. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/space-grotesk-700.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/manrope-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/manrope-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* I numeri sono un paesaggio. All'inizio è un disastro. */
+body{--bg:#f7d64a;--fg:#1b1710;--ac:#1b1710;--on:#fff;--r:6px}
+section{min-height:155vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:max(20px,4vw);right:max(20px,4vw);top:max(76px,10vh);display:flex;justify-content:space-between;gap:30px}h2{font-size:clamp(42px,6.8vw,106px);letter-spacing:-.06em;line-height:.88;max-width:9ch}.w>div{width:min(340px,30vw);font-size:18px}.w .b{margin-top:10px}.w li{display:flex;justify-content:space-between;gap:12px;border-top:2px solid;padding:8px 0}
+@media(max-width:760px){.w{display:block;top:72px}h2{font-size:14vw}.w>div{width:auto;margin-top:12px;font-size:17px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Conto Tondo</b><button class="b" data-go="-1">Portaci le carte</button></header>
+<main>
+<section><div class="w"><h2>La scatola delle ricevute</h2><div>Ce l’hanno tutti. La tua non ci spaventa, ne abbiamo viste di peggio.</div></div></section>
+<section><div class="w"><h2>Prima si mette in fila</h2><div>Entro dieci giorni sai quanto hai guadagnato, quanto devi e quando. In italiano, non in commercialese.</div></div></section>
+<section><div class="w"><h2>Poi non si dimentica</h2><div>Dodici mesi, ogni scadenza avvisata una settimana prima. Con l’importo già scritto.</div></div></section>
+<section><div class="w"><h2>E si cresce</h2><div><ul><li><span>Forfettario</span><b>45 € al mese</b></li><li><span>Ditta e società</span><b>da 120 €</b></li><li><span>Dichiarazione</span><b>da 60 €</b></li></ul></div></div></section>
+<section><div class="w"><h2>Tutto a posto</h2><div>Corso Vittoria 88, lunedì–venerdì 9–18.<form style="margin-top:10px"><label>La tua email<input type="email" required></label><button class="b" style="margin:0">Primo incontro</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xf7d64a,fov:20,fovM:30,exp:1.08,fog:[64,150]});if(K){const{T,S,C,mat,mesh,grp,kf,lerp,rnd,seg}=K,P=Math.PI,n=40,N=n*n,G=.34;
+K.env([.5,.46,.36],[[-6,8,5,5,5,4,3.6,2.8]]);K.hemi(0xffffff,0xd8a020,.75);K.sun(0xfff4dc,3,-8,14,7,11);const fl=mesh(new T.PlaneGeometry(200,200),mat(0xf7d64a,1));fl.rotation.x=-P/2;
+const ins=K.inst(K.rb(.3,1,.3,.035),mat(0xffffff,.55),N);const c=h=>new T.Color(h),ink=c(0x1b1710),wh=c(0xfffaf0),red=c(0xe2452b),gre=c(0x1f8a5a),blu=c(0x2f5fd8),yel=c(0xf2b01e);
+/* stati: [altezza, colore, giro, spost] */const st=Array.from({length:5},()=>[]);const mon=[31,28,31,30,31,30,31,31,30,31,30,31],due=[16,16,16,16,30,30,31,20,30,31,30,16];
+for(let i=0;i<N;i++){const x=i%n,z=i/n|0,u=x/(n-1),v=z/(n-1);st[0].push([Math.pow(rnd(),2.2)*4.6+.1,[ink,wh,red,wh,blu,gre][rnd(6)|0],rnd(-.7,.7),rnd(-.12,.12)]);
+ const s=(x+z*.0)/(n-1);st[1].push([.15+3.8*Math.pow(s,1.4)*(.75+.25*Math.sin(v*P)),z%8<1?ink:x>30?gre:x>18?blu:wh,0,0]);
+ /* calendario 4x3 mesi, 10x13 celle */const mx=x/10|0,mz=z/13.34|0,cx=x%10,cz=Math.floor(z-mz*13.34),m=mz*4+mx,dn=cz>=3&&cz<9&&cx>=1&&cx<8?(cz-3)*7+cx-1-((m*3)%5)+1:0;const ok=dn>=1&&dn<=mon[m],hd=cz===1&&cx>=1&&cx<8;st[2].push(ok?[dn===due[m]?1.9:.28,dn===due[m]?red:wh,0,0]:hd?[.28,ink,0,0]:[.03,yel,0,0]);
+ const b=x/5|0,ib=x%5<3&&z>12&&z<27;st[3].push(ib?[.7+b*b*.085+b*.18,b===7?red:ink,0,0]:Math.abs(z-(33-b*0-u*22))<.8&&0?[1,red,0,0]:[.03,yel,0,0]);
+ /* cerchio con spunta */const X=x-19.5,Z=z-19.5,r=Math.hypot(X,Z);const d=(ax,az,bx,bz)=>{const l=(bx-ax)**2+(bz-az)**2,k=Math.max(0,Math.min(1,((X-ax)*(bx-ax)+(Z-az)*(bz-az))/l));return Math.hypot(X-ax-k*(bx-ax),Z-az-k*(bz-az))};const ck=Math.min(d(-8,1,-2,7),d(-2,7,9,-7))<1.9;st[4].push(ck?[1.9,wh,0,0]:r<17.5?[.8+.25*Math.cos(r*.18),gre,0,0]:[.03,yel,0,0])}
+const cc=c(0);const pp=new Float32Array(N);for(let i=0;i<N;i++){pp[i]=rnd()}
+K.run((t,dt,w)=>{const i0=Math.min(3,Math.floor(t)),f=t-i0,A=st[i0],B=st[i0+1];const hx=K.mx*7,hz=-K.my*6;for(let i=0;i<N;i++){const x=i%n,z=i/n|0,dl=i0===0?pp[i]*.35:((x+z)/(2*n))*.35,k=K.seg(.2+dl,.6+dl,f),a=A[i],b=B[i];const px=(x-(n-1)/2)*G,pz=(z-(n-1)/2)*G;let h=lerp(a[0],b[0],k)+Math.sin(k*P)*.9*pp[i];if(i0===0||h>.05){const q=Math.exp(-((px-hx)**2+(pz-hz)**2)*.5);h+=q*.45*(K.ptr?1:0)*(h>.1?1:0)}if(t<.5)h*=1+.07*Math.sin(w*1.6+pp[i]*20);ins.put(i,px+lerp(a[3],b[3],k),0,pz+lerp(a[3],b[3],k)*.7,1,Math.max(.012,h),1,0,lerp(a[2],b[2],k)+Math.sin(k*P)*.6,0);ins.setColorAt(i,cc.copy(a[1]).lerp(b[1],k))}ins.instanceMatrix.needsUpdate=true;ins.instanceColor.needsUpdate=true;
+ const po=K.po,an=kf([[0,.75],[1,.35],[2,0],[2.4,0],[3,-.5],[4,0]])+K.mx*.05,el=kf([[0,.52],[1,.55],[2,1.02],[3,.42],[4,.98]]),d=kf(po?[[0,54],[2,56],[3,56],[4,60]]:[[0,46],[1,46],[2,47],[3,44],[4,52]]);C.position.set(Math.sin(an)*Math.cos(el)*d,Math.sin(el)*d,Math.cos(an)*Math.cos(el)*d);const up=po?kf([[0,5.4],[2,5],[3,6],[4,7]]):kf([[0,4.6],[2,3.2],[3,5],[4,3.6]]);C.lookAt(0,up*Math.cos(el),-up*Math.sin(el)*Math.cos(an))})}
+}
+</script></body></html>

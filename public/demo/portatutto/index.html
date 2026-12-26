@@ -2,51 +2,54 @@
 <html lang="it"><head><meta charset="utf-8">
 <title>Portatutto Noleggio</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Noleggio furgoni: si guida un furgone in città e ogni fermata è una pagina del sito. Modello dimostrativo di Remo Scano, marchio inventato.">
+<meta name="description" content="Noleggio furgoni: si scorre e il furgone attraversa la città: a ogni fermata carica un mobile e dà un'informazione. Modello dimostrativo di Remo Scano, marchio inventato.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-/* Il sito è la città: ci si muove guidando, ogni fermata carica un mobile e apre una pagina. */
+/* Il sito è la città: scorrendo il furgone fa il suo giro, ogni fermata carica un mobile e apre una pagina. */
 @font-face{font-family:Dela;src:url(../lib/dela-gothic-one-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;font-weight:400;src:url(../lib/figtree-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;font-weight:700;src:url(../lib/figtree-700.woff2) format("woff2");font-display:swap}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:#1a1650;color:#fff4e3;font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1a1650;color:#fff4e3;font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:hidden}
+#road{height:1150vh}body.txt{overflow:hidden}
+nav{display:flex;gap:2px;margin-right:auto;margin-left:18px;background:rgba(26,22,80,.72);border-radius:10px}nav button{background:none;color:#fff4e3;padding:0 13px}nav button.on{background:#fff4e3;color:#1a1650}
+canvas{position:fixed;inset:0;width:100%;height:100%;}
 button,.b{font:700 15px/1 Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:0 16px;cursor:pointer;background:#fff4e3;color:#1a1650;display:inline-flex;align-items:center;text-decoration:none}
 .g{background:rgba(26,22,80,.72);color:#fff4e3}:focus-visible{outline:3px solid #ffb52e;outline-offset:2px}
 h1,h2{font-family:Dela,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}p{margin:0}a{color:inherit}
-header{position:fixed;inset:0 0 auto;display:flex;gap:8px;align-items:center;padding:14px max(14px,2vw);z-index:3;pointer-events:none}header>*{pointer-events:auto}header h1{font-size:20px;margin-right:auto}
+header{position:fixed;inset:0 0 auto;display:flex;gap:8px;align-items:center;padding:14px max(14px,2vw);z-index:3;pointer-events:none}header>*{pointer-events:auto}header h1{font-size:20px}
 #go{position:fixed;left:max(20px,4vw);bottom:max(26px,5vh);z-index:2;max-width:520px;transition:opacity .5s,transform .5s;pointer-events:none}#go::before{content:'';position:absolute;z-index:-1;inset:-120px -160px -80px -80px;background:radial-gradient(closest-side,rgba(20,16,70,.85) 40%,rgba(20,16,70,0))}#go h2{font-size:clamp(34px,5.4vw,68px)}#go p{margin-top:14px;font-size:18px;max-width:38ch}.drive #go{opacity:0;transform:translateY(20px)}
 #card{position:fixed;z-index:3;right:max(14px,2.4vw);bottom:max(14px,2.4vw);width:min(400px,calc(100vw - 28px));background:#fff4e3;color:#1a1650;border-radius:18px;padding:22px;transform:translateY(calc(100% + 40px));transition:transform .5s cubic-bezier(.2,1.1,.3,1);max-height:62vh;overflow:auto}
-#card.on{transform:none}#card h2{font-size:28px;margin-bottom:12px}#card ul,#txt ul{margin:0;padding:0;list-style:none}#card li,#txt li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:2px solid rgba(26,22,80,.14)}#card li b,#txt li b{white-space:nowrap}
+#card.on{transform:none}#bar{position:fixed;left:0;bottom:0;height:5px;width:100%;background:#ffb52e;transform-origin:0 0;transform:scaleX(0);z-index:4}#card h2{font-size:28px;margin-bottom:12px}#card ul,#txt ul{margin:0;padding:0;list-style:none}#card li,#txt li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:2px solid rgba(26,22,80,.14)}#card li b,#txt li b{white-space:nowrap}
 #card input{font:16px Figtree,sans-serif;width:100%;min-height:44px;border:2px solid #1a1650;border-radius:10px;padding:0 12px;background:none;color:inherit;margin:4px 0 12px}#card .p{background:#ff4b2b;color:#fff;margin-top:6px}
-#prog{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2;display:flex;gap:6px;align-items:center;font-weight:700;background:rgba(26,22,80,.72);padding:0 14px;min-height:44px;border-radius:10px;white-space:nowrap}
+#prog{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;display:flex;gap:6px;align-items:center;font-weight:700;background:rgba(26,22,80,.72);padding:0 14px;min-height:44px;border-radius:10px;white-space:nowrap}
 #txt{position:fixed;inset:0;z-index:5;background:#fff4e3;color:#1a1650;overflow:auto;padding:84px max(20px,10vw) 60px;-webkit-user-select:text;user-select:text}#txt[hidden]{display:none}#txt section{max-width:640px;margin-bottom:40px}#txt h2{font-size:clamp(26px,4vw,40px);margin-bottom:14px}#x{position:fixed;top:14px;right:14px;background:#1a1650;color:#fff4e3}
-#stick{position:fixed;z-index:2;width:110px;height:110px;margin:-55px;border:2px solid rgba(255,244,227,.5);border-radius:50%;pointer-events:none;display:none}#stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff4e3}
-@media(max-width:760px){#prog{top:auto;bottom:16px}.info #prog{display:none}#go{bottom:84px}header h1{font-size:16px}header button{padding:0 12px}#card{padding:18px;max-height:50vh}#card h2{font-size:23px}}
+
+@media(max-width:760px){nav{display:none}header h1{margin-right:auto}#prog{top:auto;bottom:16px}.info #prog{display:none}#go{bottom:84px}header h1{font-size:16px}header button{padding:0 12px}#card{padding:18px;max-height:50vh}#card h2{font-size:23px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<canvas id="c" tabindex="0" aria-label="Città da esplorare guidando il furgone"></canvas>
-<header><h1>Portatutto</h1><button class="g" id="horn" type="button">Clacson</button><button id="rd" type="button">Leggi e basta</button></header>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="road"></div>
+<header><h1>Portatutto</h1><nav aria-label="Fermate"></nav><button class="g" id="horn" type="button">Clacson</button><button id="rd" type="button">Solo testo</button></header>
 <div id="prog" aria-live="polite">0 di 5 caricati</div>
-<div id="go"><h2>Prendi il volante</h2><p id="how"></p></div>
-<div id="stick"><i></i></div>
+<div id="go"><h2>Sali, guida lui</h2><p id="how"></p></div>
+<div id="bar"></div>
 <aside id="card" aria-live="polite"></aside>
-<section id="txt" hidden><button id="x" type="button">Torna a guidare</button></section>
+<section id="txt" hidden><button id="x" type="button">Torna al viaggio</button></section>
 <script src="../lib/three-0.160.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),T=THREE,touch=matchMedia('(pointer:coarse)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('#how').textContent=touch?'Tieni premuto e trascina dove vuoi andare. Alle fermate illuminate si carica.':'Frecce o WASD, oppure tieni premuto il mouse. Alle fermate illuminate si carica.';
+$('#how').textContent='Scorri: il furgone fa cinque fermate, carica casa tua e ti dice tutto quello che serve.';
 const li=a=>'<ul>'+a.map(([x,y])=>`<li><span>${x}</span><b>${y}</b></li>`).join('')+'</ul>';
-const ST=[{n:'Furgoni',o:'divano',p:[-13,9],h:'Quale ti serve?',b:li([['Piccolo, 6 m³: un monolocale','patente B'],['Medio, 11 m³: due stanze','patente B'],['Cassone aperto: piante, moto, ghiaia','patente B']])},
-{n:'Prezzi',o:'frigo',p:[13,13],h:'Quanto costa',b:li([['Mezza giornata','45 €'],['Giornata intera','70 €'],['Weekend','130 €'],['Chilometri inclusi al giorno','150']])},
-{n:'Cosa serve',o:'pianta',p:[16,-10],h:'Cosa portare',b:li([['Patente','da almeno 1 anno'],['Documento','valido'],['Cauzione','anche in contanti'],['Carta di credito','non serve']])},
-{n:'Dove siamo',o:'lampada',p:[-2,-16],h:'Dove e quando',b:li([['Via delle Officine 12','parcheggio davanti'],['Lunedì – sabato','7:30–19:30'],['Riconsegna di notte','cassetta delle chiavi']])},
-{n:'Prenota',o:'bici',p:[-17,-8],h:'Tienimelo da parte',b:'<label for="d">Giorno del ritiro<input id="d" type="date"></label><button class="p" type="button" id="bk">Prenota il furgone</button><p id="ms" style="margin-top:10px" role="status"></p>'}];
+const ST=[{n:'Furgoni',o:'divano',p:[-15.7,9.2],q:[-13,9],h:'Quale ti serve?',b:li([['Piccolo, 6 m³: un monolocale','patente B'],['Medio, 11 m³: due stanze','patente B'],['Cassone aperto: piante, moto, ghiaia','patente B']])},
+{n:'Prezzi',o:'frigo',p:[18.4,14.4],q:[15.7,14.2],h:'Quanto costa',b:li([['Mezza giornata','45 €'],['Giornata intera','70 €'],['Weekend','130 €'],['Chilometri inclusi al giorno','150']])},
+{n:'Cosa serve',o:'pianta',p:[18.7,-10],q:[16,-10],h:'Cosa portare',b:li([['Patente','da almeno 1 anno'],['Documento','valido'],['Cauzione','anche in contanti'],['Carta di credito','non serve']])},
+{n:'Dove siamo',o:'lampada',p:[-2.4,-16.2],q:[-2,-19],h:'Dove e quando',b:li([['Via delle Officine 12','parcheggio davanti'],['Lunedì – sabato','7:30–19:30'],['Riconsegna di notte','cassetta delle chiavi']])},
+{n:'Prenota',o:'bici',p:[-15.2,-7.6],q:[-17.9,-7.6],h:'Tienimelo da parte',b:'<label for="d">Giorno del ritiro<input id="d" type="date"></label><button class="p" type="button" id="bk">Prenota il furgone</button><p id="ms" style="margin-top:10px" role="status"></p>'}];
 $('#txt').insertAdjacentHTML('beforeend',ST.slice(0,4).map(s=>`<section><h2>${s.h}</h2>${s.b}</section>`).join('')+'<p>Concept dimostrativo: noleggio, indirizzo e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p>');
-const rd=v=>$('#txt').hidden=!v;$('#rd').onclick=()=>rd(true);$('#x').onclick=()=>{rd(false);$('#c').focus()};
+const rd=v=>{$('#txt').hidden=!v;document.body.classList.toggle('txt',v)};$('#rd').onclick=()=>rd(true);$('#x').onclick=()=>{rd(false)};
 let R;try{R=new T.WebGLRenderer({canvas:$('#c'),antialias:true})}catch(e){rd(true)}
 if(R){
 const small=innerWidth<760,S=new T.Scene(),C=new T.PerspectiveCamera(28,1,1,160),NIGHT=0x1d1860;S.background=new T.Color(NIGHT);S.fog=new T.Fog(NIGHT,42,92);
@@ -72,7 +75,7 @@ const duck=[];const house=(x,z,w,d,fl,c,rot=0)=>{const g=grp(S,x,0,z);g.rotation
 const tG=new T.IcosahedronGeometry(1,3),tM=[P({color:0x2f9c8a,roughness:.9}),P({color:0x56c39a,roughness:.9})],tr=P({color:0x2f2a86});const tree=(x,z,s)=>{const g=grp(S,x,0,z);mesh(new T.CylinderGeometry(.09,.13,1,8),tr,g,0,.5,0);const a=mesh(tG,tM[rnd()*2|0],g,0,1.7,0);a.scale.set(.85,1.05,.85);g.scale.setScalar(s);g.ts=s;g.wd=.9*s;g.hh=2.8*s;duck.push(g);solids.push([x,z,.5,.5]);};
 [[4.4,14.9],[-11,2.8],[-1.5,3.2],[12.6,2],[-7.5,-2.6],[3,-3],[13,-7.6],[-2.2,-8],[-8,-9],[8,-8.2],[2.5,-14.5],[-8,-15.5],[-22,8],[21,10],[20.5,-8],[-21.5,-3],[-14,21],[14,21.5],[3,-23],[-14,-22],[15,-22],[-10,13.7],[10,13.8]].forEach(([x,z])=>tree(x,z,.8+rnd()*.7));
 const gl=tex(256,256,c=>{const g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,190,110,.85)');g.addColorStop(.4,'rgba(255,160,90,.3)');g.addColorStop(1,'rgba(255,140,90,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}),pool=(x,z,s,o=.7,col=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({map:gl,color:col,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);S.add(m);return m};
-const lm=P({color:0xffe2b0,emissive:0xffc070,emissiveIntensity:5});[[-16,10],[-9.6,14.4],[13.6,15],[14,7],[13.4,-1.5],[13,-15],[4,-16],[-7,-17],[-14.4,-10],[-15,-2.6],[-5,2.9],[5,2.6],[-1.6,8],[2.8,-7]].forEach(([x,z])=>{mesh(new T.CylinderGeometry(.05,.08,2.9,8),tr,S,x,1.45,z);mesh(new T.SphereGeometry(.2,16,12),lm,S,x,3,z,0);pool(x,z,6.5,.55);solids.push([x,z,.3,.3])});
+const lm=P({color:0xffe2b0,emissive:0xffc070,emissiveIntensity:5});[[-16.6,12],[-9.6,14.4],[12.2,15],[14,7],[13.4,-1.5],[13,-15],[4,-16],[-7,-17],[-14.8,-11],[-15,-2.6],[-5,2.9],[5,2.6],[-1.6,8],[2.8,-7]].forEach(([x,z])=>{mesh(new T.CylinderGeometry(.05,.08,2.9,8),tr,S,x,1.45,z);mesh(new T.SphereGeometry(.2,16,12),lm,S,x,3,z,0);pool(x,z,6.5,.55);solids.push([x,z,.3,.3])});
 
 /* oggetti che si possono investire */
 const loose=[],lett='PORTATUTTO';const addL=(g,x,z,r)=>{g.position.set(x,0,z);g.v=new T.Vector3;g.w=new T.Vector3;g.r=r;g.y0=0;loose.push(g)};
@@ -99,38 +102,44 @@ const mk={divano(){const g=grp(),m=P({color:0xff5f7e,roughness:.9});mesh(rb(1.5,
 const slot=[[0,.6,-.42,0],[-.42,.6,-1.62,0],[.42,.6,-1.5,0],[.05,.6,-1.95,0],[.05,1.0,-1.0,1.45]];
 ST.forEach((s,i)=>{const[x,z]=s.p;s.obj=mk[s.o]();s.obj.position.set(x,0,z);s.on=0;s.g=pool(x,z,9,1);const r=new T.Mesh(new T.RingGeometry(1.75,1.95,64),new T.MeshBasicMaterial({color:0xffe08a}));r.rotation.x=-Math.PI/2;r.position.set(x,.05,z);S.add(r);s.r=r;s.lt=tex(512,160,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#fff4e3';c.beginPath();c.roundRect(6,6,w-12,h-40,26);c.fill();c.beginPath();c.moveTo(w/2-22,h-36);c.lineTo(w/2,h-4);c.lineTo(w/2+22,h-36);c.fill();c.fillStyle='#1a1650';c.font='62px Dela,Impact,sans-serif';c.textAlign='center';c.fillText(s.n,w/2,88)});const l=new T.Sprite(new T.SpriteMaterial({map:s.lt,transparent:true,depthTest:false}));l.scale.set(3.6,1.125,1);l.position.set(x,3.4,z);l.renderOrder=9;S.add(l);s.l=l});
 /* luna e ombre */
-S.add(new T.HemisphereLight(0x8f86ff,0x2a1a5a,.75));const moon=new T.DirectionalLight(0xb7b0ff,1.0);moon.castShadow=true;moon.shadow.mapSize.set(small?1024:2048,small?1024:2048);Object.assign(moon.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:60});moon.shadow.bias=-.0008;moon.shadow.normalBias=.04;S.add(moon,moon.target);
+S.add(new T.HemisphereLight(0x8f86ff,0x2a1a5a,.75));const moon=new T.DirectionalLight(0xb7b0ff,1.0);moon.castShadow=true;moon.shadow.mapSize.set(small?1024:2048,small?1024:2048);Object.assign(moon.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:60});moon.shadow.bias=-.0008;moon.shadow.normalBias=.04;S.add(moon,moon.target);
 
 /* guida */
-const car={x:1.1,z:12.8,a:Math.PI,v:0,st:0,vx:0,vz:0},K={};let last=0,ptr=null,started=0,cur=null,n=0,camx=0,camz=0,W0,H0,dst=null,idle=0;
-const size=()=>{W0=innerWidth;H0=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W0<761?1.5:1.75));R.setSize(W0,H0,false);C.aspect=W0/H0;C.fov=W0<761?38:28;C.updateProjectionMatrix()};size();addEventListener('resize',size);
-const go=()=>{if(!started){started=1;document.body.classList.add('drive')}};
-const mp={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'b'};addEventListener('keydown',e=>{if(!$('#txt').hidden){if(e.key==='Escape')rd(false);return}if(/INPUT/.test(e.target.tagName))return;const k=mp[e.code];if(k&&!(e.code==='Space'&&e.target.tagName==='BUTTON')){K[k]=1;go();e.preventDefault()}});addEventListener('keyup',e=>{K[mp[e.code]]=0});addEventListener('blur',()=>{for(const k in K)K[k]=0;ptr=null});
-const cv=$('#c'),sk=$('#stick');cv.addEventListener('pointerdown',e=>{ptr={x:e.clientX,y:e.clientY,dx:0,dy:0,t:e.pointerType!=='mouse'};if(!ptr.t){ptr.x=W0/2;ptr.y=H0/2;ptr.dx=e.clientX-ptr.x;ptr.dy=e.clientY-ptr.y}else{sk.style.display='block';sk.style.left=ptr.x+'px';sk.style.top=ptr.y+'px';sk.firstChild.style.transform=''}cv.focus();go()});cv.addEventListener('pointermove',e=>{if(!ptr)return;ptr.dx=e.clientX-ptr.x;ptr.dy=e.clientY-ptr.y;if(ptr.t){const l=Math.hypot(ptr.dx,ptr.dy)||1,m=Math.min(l,44);sk.firstChild.style.transform=`translate(${ptr.dx/l*m}px,${ptr.dy/l*m}px)`}});const pu=()=>{ptr=null;sk.style.display='none'};addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
+const car={x:1.1,z:12.8,a:Math.PI,v:0,st:0,vx:0,vz:0};let last=0,started=0,cur=null,n=0,camx=0,camz=0,W0,H0;
+/* il percorso: una curva sola, lo scroll dice a che punto siamo */
+const way=new T.CatmullRomCurve3([[1.05,14.2],[1,9],[1.8,3.4],[.2,.2],[-6,1],[-12.6,.6],[-14.2,3],[-13,9],[-12.4,14],[-6,17],[6,17],[12,17],[15.7,14.2],[17.2,10],[17,4],[16,-4],[16,-10],[15,-15.4],[9,-18],[-2,-19],[-10,-18],[-16,-14],[-17.9,-7.6],[-17,-3.4],[-14,-.3],[-7,1],[-1.5,.3]].map(([x,z])=>new T.Vector3(x,0,z)),false,'centripetal');way.arcLengthDivisions=900;
+const LEN=way.getLength(),near1=(x,z)=>{let b=0,m=1e9;for(let i=0;i<=1200;i++){const p=way.getPointAt(i/1200),d=Math.hypot(p.x-x,p.z-z);if(d<m){m=d;b=i/1200}}return b*LEN};ST.forEach(s=>s.at=near1(...s.q));
+/* scroll 0..1 -> metri: tratto di strada, sosta, tratto di strada */
+const keys=[[0,0],[.025,0]];{const tot=ST.reduce((a,s,i)=>a+(s.at-(i?ST[i-1].at:0)),0)+LEN-ST[4].at,go=.6,stay=.066;let f=.025,m=0;ST.forEach(s=>{f+=go*(s.at-m)/tot;m=s.at;s.f=f+stay*.5;keys.push([f,m]);f+=stay;keys.push([f,m])});keys.push([.985,LEN],[1,LEN])}
+const metres=f=>{for(let i=1;i<keys.length;i++)if(f<=keys[i][0]){const[a,x]=keys[i-1],[b,y]=keys[i],k=(f-a)/(b-a||1);return x+(y-x)*(x===y?0:k*k*(3-2*k)*.55+k*.45)}return LEN};
+let far=0,maxS=1;const size=()=>{W0=innerWidth;H0=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W0<761?1.5:1.75));R.setSize(W0,H0,false);C.aspect=W0/H0;C.fov=W0<761?38:28;C.updateProjectionMatrix();maxS=document.documentElement.scrollHeight-innerHeight};size();addEventListener('resize',size);
+$('nav').innerHTML=ST.map((s,i)=>`<button type="button" data-i="${i}">${s.n}</button>`).join('');const navB=[...document.querySelectorAll('nav button')];$('nav').onclick=e=>{const i=e.target.dataset.i;if(i)scrollTo({top:ST[i].f*maxS,behavior:calm?'auto':'smooth'})};addEventListener('keydown',e=>{if(e.key==='Escape')rd(false)});
+const cv=$('#c');
 let ac;const horn=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(const f of[392,494]){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.09,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.45);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.46)}}catch(e){}};$('#horn').onclick=horn;
 const card=$('#card'),show=s=>{card.innerHTML=`<h2>${s.h}</h2>${s.b}`;card.classList.add('on');document.body.classList.add('info');const b=$('#bk');if(b)b.onclick=()=>$('#ms').textContent='Questa è una demo: la prenotazione non è stata inviata.'},hide=()=>{card.classList.remove('on');document.body.classList.remove('info')};
 const puffM=tex(64,64,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(220,205,255,.55)');g.addColorStop(1,'rgba(220,205,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}),puffs=Array.from({length:26},()=>{const m=new T.Sprite(new T.SpriteMaterial({map:puffM,transparent:true,depthWrite:false}));m.life=0;S.add(m);return m});let pi=0,pt=0;
-const step=(dt,w)=>{let th=0,st=0;if(ptr&&Math.hypot(ptr.dx,ptr.dy)>12){/* direzione sullo schermo -> direzione nel mondo */const a=Math.atan2(ptr.dx,ptr.dy)+CA;let d=a-car.a;d=Math.atan2(Math.sin(d),Math.cos(d));const f=Math.min(1,Math.hypot(ptr.dx,ptr.dy)/(ptr.t?44:160));if(Math.abs(d)>2.5&&car.v<2){th=-.7*f;st=d>0?-1:1}else{th=f*(Math.abs(d)>1.2?.6:1);st=Math.max(-1,Math.min(1,d*1.9))}}else{th=(K.u?1:0)-(K.d?1:0);st=(K.l?1:0)-(K.r?1:0)}
- const br=K.b?1:0;car.v+=(th*(th*car.v<0?22:11)-car.v*(th?.95:1.7)-br*car.v*5)*dt;car.v=Math.max(-4.5,Math.min(10.5,car.v));car.st+=(st-car.st)*Math.min(1,dt*8);const tu=car.st*Math.min(1,Math.abs(car.v)/2.6)*Math.sign(car.v||1)*2.15;car.a+=tu*dt;
- const fx=Math.sin(car.a)*car.v,fz=Math.cos(car.a)*car.v,gr=Math.min(1,dt*(br?2.5:6.5));car.vx+=(fx-car.vx)*gr;car.vz+=(fz-car.vz)*gr;car.x+=car.vx*dt;car.z+=car.vz*dt;
- for(const[x,z,hx,hz]of solids){const dx=car.x-x,dz=car.z-z,ox=hx+.75-Math.abs(dx),oz=hz+.75-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz){car.x+=Math.sign(dx)*ox;car.vx*=-.2}else{car.z+=Math.sign(dz)*oz;car.vz*=-.2}car.v*=.55}}
- const L=27;car.x=Math.max(-L,Math.min(L,car.x));car.z=Math.max(-L,Math.min(L,car.z));
- const sl=Math.abs(Math.sin(car.a)*car.vz-Math.cos(car.a)*car.vx);pt+=dt;if((sl>1.3||th>0&&car.v<2.2&&car.v>.2)&&pt>.045){pt=0;const p=puffs[pi++%26];p.life=1;p.position.set(car.x-Math.sin(car.a)*1.6+(Math.random()-.5),.3,car.z-Math.cos(car.a)*1.6+(Math.random()-.5))}
- for(const p of puffs){p.life-=dt*1.4;p.visible=p.life>0;if(p.visible){p.scale.setScalar(1.7-p.life*1.1);p.position.y+=dt*.5;p.material.opacity=p.life*.7}}
- /* urti */
+const pA=new T.Vector3,pB=new T.Vector3,tg=new T.Vector3;
+const step=(dt,w)=>{const f=Math.min(1,Math.max(0,scrollY/(maxS||1)));$('#bar').style.transform=`scaleX(${f})`;const on=scrollY>30;if(on!==!!started){started=on;document.body.classList.toggle('drive',on)}
+ const to=metres(f),o=far;let d=(to-far)*Math.min(1,dt*5);const mxd=30*dt;far+=calm?to-far:Math.max(-mxd,Math.min(mxd,d));const vv=dt?(far-o)/dt:0;car.v+=(vv-car.v)*Math.min(1,dt*10);
+ way.getPointAt(Math.max(0,far-1.45)/LEN,pA);way.getPointAt(Math.min(LEN,far+1.25)/LEN,pB);const px=car.x,pz=car.z;car.x=(pA.x+pB.x)/2;car.z=(pA.z+pB.z)/2;if(far<.01){car.x=1.05;car.z=14.2}
+ let a=Math.atan2(pB.x-pA.x,pB.z-pA.z);way.getPointAt(Math.min(LEN,far+3.2)/LEN,tg);let q=Math.atan2(tg.x-pB.x,tg.z-pB.z)-a;q=Math.atan2(Math.sin(q),Math.cos(q));if(far>LEN-2)q=0;car.a=a;car.st+=(Math.max(-1,Math.min(1,q*1.6))-car.st)*Math.min(1,dt*8);
+ car.vx=dt?Math.max(-14,Math.min(14,(car.x-px)/dt)):0;car.vz=dt?Math.max(-14,Math.min(14,(car.z-pz)/dt)):0;if(!step.i){step.i=1;car.vx=car.vz=0}
+ pt+=dt;if(Math.abs(car.v)>4&&pt>.07){pt=0;const p=puffs[pi++%26];p.life=1;p.position.set(car.x-Math.sin(car.a)*2+(Math.random()-.5)*.6,.3,car.z-Math.cos(car.a)*2+(Math.random()-.5)*.6)}
+ for(const p of puffs){p.life-=dt*1.4;p.visible=p.life>0;if(p.visible){p.scale.setScalar(1.7-p.life*1.1);p.position.y+=dt*.5;p.material.opacity=p.life*.6}}
  for(const g of loose){const fr=[1.1,-.9];for(const o of fr){const cx=car.x+Math.sin(car.a)*o,cz=car.z+Math.cos(car.a)*o,dx=g.position.x-cx,dz=g.position.z-cz,d=Math.hypot(dx,dz),m=g.r+.95;if(d<m&&g.position.y<1.2){const s=Math.hypot(car.vx,car.vz),k=1/(d||1);g.position.x=cx+dx*k*m;g.position.z=cz+dz*k*m;if(s>.6){g.v.set(dx*k*s*.75+car.vx*.5,Math.min(5,s*.45),dz*k*s*.75+car.vz*.5);g.w.set(dz*k*s*.9,(Math.random()-.5)*s,-dx*k*s*.9);g.hit=1;car.v*=.97}}}
   if(g.hit){g.v.y-=16*dt;g.position.addScaledVector(g.v,dt);g.rotation.x+=g.w.x*dt;g.rotation.y+=g.w.y*dt;g.rotation.z+=g.w.z*dt;if(g.position.y<0){g.position.y=0;g.v.y*=-.35;g.v.x*=.72;g.v.z*=.72;g.w.multiplyScalar(.6);const f=v=>Math.round(v/(Math.PI/2))*Math.PI/2,q=Math.min(1,dt*9);g.rotation.x+=(f(g.rotation.x)-g.rotation.x)*q*2;g.rotation.z+=(f(g.rotation.z)-g.rotation.z)*q*2;const lay=Math.abs(Math.cos(g.rotation.x)*Math.cos(g.rotation.z))<.5;g.position.y=lay?g.r*.32:0;if(g.v.length()<.3&&g.w.length()<.3)g.v.set(0,0,0)}}}
  /* fermate */
- let near=null;ST.forEach((s,i)=>{const d=Math.hypot(car.x-s.p[0],car.z-s.p[1]);if(d<2.6)near=s;if(near===s&&!s.got){s.got=1;s.from=s.obj.position.clone();s.sl=slot[i];n++;$('#prog').textContent=n<5?`${n} di 5 caricati`:'Tutto caricato, si parte!';if(n===5)horn()}
-  if(s.got){s.on=Math.min(1,s.on+dt*1.3);const k=s.on*s.on*(3-2*s.on);if(s.on<1){const t=body.localToWorld(new T.Vector3(...s.sl.slice(0,3)));s.obj.position.lerpVectors(s.from,t,k);s.obj.position.y+=Math.sin(k*Math.PI)*2.6;s.obj.rotation.y=k*Math.PI*2+car.a*k;}else if(s.obj.parent!==body){body.add(s.obj);s.obj.position.set(...s.sl.slice(0,3));s.obj.rotation.set(s.sl[3]?0:0,s.o==='bici'?.5:0,0)}}
-  else{s.obj.rotation.y=w*.8;s.obj.position.y=.12+Math.abs(Math.sin(w*2+i))*.12}
-  s.r.scale.setScalar(1+.04*Math.sin(w*3+i));s.r.material.color.set(s.got?0x8f7fe6:0xffe08a);s.g.material.opacity=s.got?.25:.8+.2*Math.sin(w*3+i);s.l.position.y=3.5+Math.sin(w*1.6+i)*.12;s.l.visible=!(near===s)});
- if(near!==cur){cur=near;near?show(near):hide()}};
+ let near=null,m=0;ST.forEach((s,i)=>{const d=Math.abs(far-s.at);if(d<2.4&&started||i===4&&far>LEN-.6)near=s;const got=far>s.at-.7;if(got)m++;s.on=Math.max(0,Math.min(1,s.on+(got?1:-1)*dt*(calm?99:1.15)));
+  if(s.on>=1){if(s.obj.parent!==body){body.add(s.obj);s.obj.position.set(...slot[i].slice(0,3));s.obj.rotation.set(0,s.o==='bici'?.5:0,0)}}
+  else{if(s.obj.parent===body)S.add(s.obj);const k=s.on*s.on*(3-2*s.on);pA.set(s.p[0],.12+Math.abs(Math.sin(w*2+i))*.12,s.p[1]);pB.set(...slot[i].slice(0,3));body.localToWorld(pB);s.obj.position.lerpVectors(pA,pB,k);s.obj.position.y+=Math.sin(k*Math.PI)*2.6;s.obj.rotation.y=w*.8*(1-k)+k*(Math.PI*2+car.a)}
+  s.r.scale.setScalar(1+.04*Math.sin(w*3+i));s.r.material.color.set(got?0x8f7fe6:0xffe08a);s.g.material.opacity=got?.25:.8+.2*Math.sin(w*3+i);s.l.position.y=3.5+Math.sin(w*1.6+i)*.12;s.l.visible=near!==s&&!got});
+ if(m!==n){if(m===5&&n<5&&ac)horn();n=m;$('#prog').textContent=n<5?`${n} di 5 caricati`:'Tutto caricato, si parte!'}
+ if(near!==cur){cur=near;near?show(near):hide();navB.forEach((b,i)=>b.classList.toggle('on',ST[i]===near))}};
 const CA=-.62;/* angolo della camera */const aim=new T.Vector3;
 const frame=ms=>{requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000||0),w=ms/1000;last=ms;if(!$('#txt').hidden)return;step(dt,calm?0:w);
  van.position.set(car.x,0,car.z);van.rotation.y=car.a;const lat=car.st*car.v*.012;body.rotation.z+=(lat-body.rotation.z)*Math.min(1,dt*7);const pc=(Math.sin(car.a)*car.vx+Math.cos(car.a)*car.vz-car.v)*.05;body.rotation.x+=(pc-body.rotation.x)*Math.min(1,dt*7);body.position.y=Math.abs(car.v)*.0035*Math.sin(w*24);
- for(const g of wheels){g.r.rotation.x+=car.v*dt/.36;if(g.f)g.rotation.y=car.st*.5}
- const po=W0<761,lead=started?1:0;const tx=car.x+car.vx*.45,tz=car.z+car.vz*.45;if(!frame.i){frame.i=1;camx=tx;camz=tz}camx+=(tx-camx)*Math.min(1,dt*3.2);camz+=(tz-camz)*Math.min(1,dt*3.2);frame.z=(frame.z??.0)+((started?1:0)-(frame.z??0))*Math.min(1,dt*1.6);const D=(po?25:24)+frame.z*(po?5:5.5),el=.74;C.position.set(camx+Math.sin(CA)*D*Math.cos(el),D*Math.sin(el)+1,camz+Math.cos(CA)*D*Math.cos(el));const off=(1-frame.z)*(po?0:2.6);aim.set(camx-Math.cos(CA)*off,.8-(1-frame.z)*(po?1.6:.6),camz+Math.sin(CA)*off);C.lookAt(aim);
- /* chi copre il furgone si abbassa */for(const g of duck){const dx=g.position.x-car.x,dz=g.position.z-car.z,al=dx*Math.sin(CA)+dz*Math.cos(CA),la=Math.abs(dx*Math.cos(CA)-dz*Math.sin(CA)),hide=al>-.5&&al<g.hh*1.35+g.wd+1.6&&la<g.wd+2.3,s0=g.ts||1,to=hide?.12:1;g.dk=(g.dk??1)+(to-(g.dk??1))*Math.min(1,dt*7);g.scale.y=s0*g.dk}moon.position.set(camx-12,24,camz+6);moon.target.position.set(camx,0,camz);R.render(S,C)};requestAnimationFrame(frame);window.__car=car;window.__K=K}
+ body.rotation.x=-Math.max(-1,Math.min(1,car.v/20))*.03;for(const g of wheels){g.r.rotation.x+=car.v*dt/.36;if(g.f)g.rotation.y=car.st*.5}
+ const po=W0<761,lead=started?1:0;const E=Math.max(0,(far-LEN+9)/9),fin=E*E*(3-2*E),tx=(car.x+Math.sin(car.a)*car.v*.22)*(1-fin),tz=(car.z+Math.cos(car.a)*car.v*.22)*(1-fin)+fin*2;if(!frame.i){frame.i=1;camx=tx;camz=tz}camx+=(tx-camx)*Math.min(1,dt*3.2);camz+=(tz-camz)*Math.min(1,dt*3.2);frame.z=(frame.z??.0)+((started?1:0)-(frame.z??0))*Math.min(1,dt*1.6);const D=(po?25:24)+frame.z*(po?5:5.5)+fin*(po?34:26),el=.74;C.position.set(camx+Math.sin(CA)*D*Math.cos(el),D*Math.sin(el)+1,camz+Math.cos(CA)*D*Math.cos(el));const off=(1-frame.z)*(po?0:2.6);aim.set(camx-Math.cos(CA)*off,.8-(1-frame.z)*(po?1.6:.6)-(po&&cur?3.4:0),camz+Math.sin(CA)*off);C.lookAt(aim);
+ /* chi copre il furgone si abbassa */for(const g of duck){const dx=g.position.x-car.x,dz=g.position.z-car.z,al=dx*Math.sin(CA)+dz*Math.cos(CA),la=Math.abs(dx*Math.cos(CA)-dz*Math.sin(CA)),hide=al>-.5&&al<g.hh*1.35+g.wd+1.6&&la<g.wd+2.3,s0=g.ts||1,to=hide&&fin<.5?.12:1;g.dk=(g.dk??1)+(to-(g.dk??1))*Math.min(1,dt*7);g.scale.y=s0*g.dk}moon.position.set(camx-12,24,camz+6);moon.target.position.set(camx,0,camz);R.render(S,C)};requestAnimationFrame(frame);window.__car=car}
 }
 </script></body></html>
