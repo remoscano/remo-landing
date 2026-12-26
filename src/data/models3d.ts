@@ -259,11 +259,11 @@ export const models: Model3d[] = [
     },
   },
   {
-    slug: 'smalto', name: 'Smalto', sectors: ['dentists'], color: '#ffb9c8',
+    slug: 'smalto', name: 'Smalto', sectors: ['dentists'], color: '#cfd6f6',
     kind: { it: 'Studio dentistico', en: 'Dental clinic' },
     text: {
-      it: 'Il dente si apre strato per strato, un impianto prende posto e una fila di denti si raddrizza. In fondo, i trattamenti e la scelta dell’orario.',
-      en: 'A tooth opens layer by layer, an implant takes its place and a row of teeth straightens. Then the treatments and a choice of appointment times.',
+      it: 'Una lente a raggi X scorre sui denti e scopre quello che da fuori non si vede: una carie, una radice, un impianto.',
+      en: 'An X-ray lens moves across the teeth and shows what you can’t see from outside: a cavity, a root, an implant.',
     },
   },
   {

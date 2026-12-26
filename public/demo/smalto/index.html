@@ -2,111 +2,65 @@
 <html lang="it"><head><meta charset="utf-8">
 <title>Smalto</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Studio dentistico: il dente strato per strato, l’impianto, l’allineatore e la richiesta di visita. Modello dimostrativo di Remo Scano, marchio inventato.">
+<meta name="description" content="Studio dentistico: una lente a raggi X passa sui denti e scopre quello che da fuori non si vede. Modello dimostrativo di Remo Scano, marchio inventato.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../lib/film.css">
+<link rel="stylesheet" href="../lib/kit.css">
 <style>
-@font-face{font-family:"Outfit";font-weight:600;src:url(../lib/outfit-600.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Outfit";font-weight:400;src:url(../lib/outfit-400.woff2) format("woff2");font-display:swap}
-:root{--d:Outfit;--dw:600;--ls:-.045em;--b:Outfit;--bw:600;--bg:#ffb9c8;--dark:#16246b;--light:#fff;--mint:#b9ecdc;--big:min(27vw,70vh);--bigm:32vw}
-#cure{background:#fff;color:var(--dark)}
-#list{border-top:2px solid}
-#list details{border-bottom:2px solid}
-#list summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;cursor:pointer;padding:20px 0;list-style:none;min-height:44px}
-#list summary::-webkit-details-marker{display:none}
-#list summary b{font-size:clamp(22px,3vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
-#list summary span{background:var(--mint);border-radius:99px;padding:8px 14px;white-space:nowrap}
-#list p{max-width:60ch;padding-bottom:22px}
-#visita{background:var(--mint)}
-#slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
-#slots div{display:grid;gap:8px;align-content:start}#slots strong{font-weight:600}
-#slots button{background:#fff;color:var(--dark);padding:0 6px}#slots button[aria-pressed=true]{background:var(--dark);color:#fff}
-#go{margin-top:24px}
-@media(max-width:760px){#slots{grid-template-columns:minmax(0,1fr)}#slots div{grid-template-columns:88px repeat(3,minmax(0,1fr));align-items:center}}
+@font-face{font-family:Tit;src:url(../lib/gabarito-700.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/figtree-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/figtree-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Da fuori sembra tutto a posto. La lente vede sotto. */
+body{--bg:#cfe6ee;--fg:#1c1a3a;--ac:#1c1a3a;--on:#fff;--r:99px}
+#bg{position:fixed;inset:0;height:100lvh;z-index:0}
+section{min-height:170vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:max(20px,5vw);top:50%;transform:translateY(-50%);width:min(410px,33vw)}h1,h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.045em;line-height:.93;margin-bottom:14px}.w p{font-size:18.5px}.w:not(.c)::before{content:'';position:absolute;z-index:-1;inset:-70px -90px -70px -120px;background:radial-gradient(closest-side,#e4e6fbf2 45%,#e4e6fb00)}.w b.p{display:block;font-size:24px;margin-top:12px}.w .b{margin-top:12px}
+.w.c{left:50%;top:auto;bottom:max(26px,5vh);transform:translateX(-50%);width:min(760px,calc(100vw - 40px));text-align:center}.c form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.c input{width:240px;margin:0;background:#ffffff90}
+@media(max-width:760px){.w,.w.c{left:20px;right:20px;width:auto;top:auto;bottom:24px;transform:none;text-align:left}h1,h2{font-size:41px;margin-bottom:8px}.w p{font-size:17px}.w b.p{font-size:21px;margin-top:6px}.c form{justify-content:flex-start}.c input{width:100%}.w.c .cr{margin-left:0!important}}
 </style></head><body>
-<header><a class="logo" href="#film">Smalto</a><button id="play" type="button" aria-pressed="false">Guarda il film</button><a class="btn" href="#visita">Prenota</a></header>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Smalto</b><button class="b" data-go="-1">Prenota</button></header>
 <main>
-<section id="film" aria-label="Il film di Smalto">
- <div id="stage">
-  <div class="big" aria-hidden="true"></div>
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="cap" data-a="-1" data-b="0.62"><h1>Il tuo dente non è un sasso</h1><p>È vivo, a strati, e si può spiegare. Scorri e guardaci dentro.</p></div>
-  <div class="cap r" data-a="1.05" data-b="2.02"><h2>Smalto, dentina, polpa</h2><p>Lo smalto protegge, la dentina ammortizza, la polpa sente. Prima di toccare qualcosa ti mostriamo quale strato è coinvolto.</p></div>
-  <div class="cap" data-a="2.62" data-b="3.66"><h2>Quando il dente manca</h2><p>Una vite in titanio prende il posto della radice. Sopra si monta la corona. Valutiamo insieme se è la strada giusta per te.</p></div>
-  <div class="cap r" data-a="4.32" data-b="5.02"><h2>Quando sono storti</h2><p>Mascherine trasparenti da cambiare a tappe. Vedi il percorso in 3D prima di decidere.</p></div>
-  <div class="cap" data-a="5.72" data-b="9"><h2>Cominciamo da una visita</h2><p>Mezz’ora, le tue domande, un piano scritto.</p><a class="btn" href="#visita">Scegli un orario</a></div>
-  <nav id="dots" aria-label="Scene"></nav>
-  <p id="note">Marchio inventato. <a href="/siti-3d/">Un modello di Remo Scano</a></p>
- </div>
-</section>
-<section id="cure" class="band" data-ui="d"><h2>Cosa succede in poltrona</h2><p class="sub">Tempi indicativi: li confermiamo dopo la visita, perché ogni bocca è diversa.</p><div id="list"></div></section>
-<section id="visita" class="band" data-ui="d"><h2>Trova il tuo orario</h2><div id="slots"></div><button id="go" type="button">Chiedi questo orario</button><p class="msg" id="msg" role="status"></p></section>
+<section><div class="w c"><h1>Sembra tutto a posto</h1><p>Da fuori, sì. Scorri: la lente guarda sotto.</p></div></section>
+<section><div class="w"><h2>Qui c’è una carie</h2><p>Piccola, per ora. Si toglie in mezz’ora e il giorno dopo te ne sei già dimenticato.</p><b class="p">Otturazione, 90 €</b></div></section>
+<section><div class="w"><h2>Qui manca lui</h2><p>Prima la vite nell’osso, poi tre mesi di pazienza, poi il dente nuovo. Mastichi come prima.</p><b class="p">Impianto completo, da 1.350 €</b></div></section>
+<section><div class="w"><h2>Questo è storto</h2><p>Mascherine trasparenti, una nuova ogni due settimane. Le vedi solo tu.</p><b class="p">Allineamento, da 2.400 € a rate</b></div></section>
+<section><div class="w c"><h2>Adesso sorridi</h2><p>Via dei Portici 12, lunedì–venerdì 9–19. La prima visita con radiografia costa 50 €.</p><form><input type="tel" aria-label="Il tuo telefono" placeholder="Il tuo telefono" required><button class="b" style="margin:0">Prenota la visita</button><p class="ms" role="status"></p></form><p class="cr" style="margin-inline:auto">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
 </main>
-<footer class="band" data-ui="l"><span class="logo">Smalto</span><p>Concept dimostrativo: studio e orari sono inventati. La pagina non dà consigli medici. <a href="/siti-3d/">Torna ai modelli di Remo Scano</a></p></footer>
 <script src="../lib/three-0.160.min.js"></script>
-<script src="../lib/film.js"></script>
+<script src="../lib/paper-shaders-0.0.84.min.js"></script>
+<script src="../lib/kit.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
-$('#list').innerHTML=[['Prima visita','30 minuti','Guardiamo, facciamo le radiografie solo se servono e ti diamo un piano scritto con i costi. Decidi a casa, con calma.'],['Igiene','45 minuti','Pulizia, controllo delle gengive e due consigli pratici su come usi lo spazzolino.'],['Impianto','più appuntamenti','Pianificazione, inserimento e corona in momenti separati. Tra una fase e l’altra l’osso ha bisogno di tempo.'],['Allineatori','percorso a tappe','Scansione della bocca, anteprima in 3D e controlli regolari. Se non sono adatti al tuo caso, te lo diciamo subito.']].map(([a,b,c],i)=>`<details${i?'':' open'}><summary><b>${a}</b><span>${b}</span></summary><p>${c}</p></details>`).join('');
-let pick=null;const now=new Date(),days=[];while(days.length<5){now.setDate(now.getDate()+1);if(now.getDay()%6)days.push(new Date(now))}
-$('#slots').innerHTML=days.map((d,i)=>`<div><strong>${d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</strong>${[['9:00','11:30','16:00'],['10:15','14:30','17:45'],['8:30','12:00','15:15']][i%3].map(h=>`<button type="button" aria-pressed="false">${h}</button>`).join('')}</div>`).join('');
-$('#slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick=b.parentNode.firstChild.textContent+' alle '+b.textContent;$('#msg').textContent='Hai scelto '+pick+'.'});
-$('#go').addEventListener('click',()=>$('#msg').textContent=pick?`Questa è una demo: la richiesta per ${pick} non è stata inviata.`:'Scegli prima un orario.');
-
-const PK=[255,185,200],MT=[185,236,220],BL=[22,36,107];
-Film({end:6.05,scenes:[['Il dente',0],['Gli strati',1.6],['L’impianto',3.2],['L’allineatore',4.7],['La visita',6]],
- bg:[[0,PK],[2.33,PK],[2.34,MT],[4,MT],[4.01,BL],[5.42,BL],[5.43,PK]],light:[[3.92,5.5]],
- words:[[-1,.95,'smalto','#ffd3dc'],[2.4,3.98,'radice','#d3f5ea'],[4.05,5.4,'in fila','#24358a'],[5.45,9,'ciao','#ffd3dc']],
- side:[[0,1],[.65,1],[1.02,-1],[2.05,-1],[2.6,1],[3.7,1],[4.25,-1],[5.05,-1],[5.65,1]],
- cam:[[0,[0,.3,7.6],[0,0,0]],[.8,[.6,.9,7],[0,.1,0]],[1.4,[-.9,1.2,8.6],[0,.35,0]],[2.33,[.7,.7,7.8],[0,.3,0]],[2.34,[0,2.3,8.4],[0,.3,0]],[3.3,[.6,1.5,7.4],[0,.35,0]],[4,[-.3,1.2,7.6],[0,.4,0]],[4.01,[0,6.2,7],[0,.1,.2]],[5,[1.2,4.4,7],[0,.1,.3]],[5.42,[0,4,7],[0,.1,.3]],[5.43,[0,.2,8.4],[0,0,0]],[6,[.4,.3,7.8],[0,0,0]]],
- far:1.4,exposure:1.2,ambient:[.62,.56,.62],shadow:4,
- panels:[[-6,3,4,2.4,8,8],[6,2,2,1.4,7,6,0xffd9e2],[0,8,0,7,4,7],[2,1,-7,8,2,3],[0,-6,0,12,12,.5,0xff9db2]],
- build(K){const{T,S,M,mesh,grp,inst,put,ss,mix,key,pop,rnd,sdf,smin,small}=K,H=Math.hypot;
- const cap=(x,y,z,a,b,r0,r1)=>{const A=[x-a[0],y-a[1],z-a[2]],B=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=B[0]**2+B[1]**2+B[2]**2,k=Math.min(1,Math.max(0,(A[0]*B[0]+A[1]*B[1]+A[2]*B[2])/l));return H(A[0]-B[0]*k,A[1]-B[1]*k,A[2]-B[2]*k)-mix(r0,r1,k)};
- const rb=(x,y,z,a,b,c,r)=>{const X=Math.max(Math.abs(x)-a+r,0),Y=Math.max(Math.abs(y)-b+r,0),Z=Math.max(Math.abs(z)-c+r,0);return H(X,Y,Z)-r};
- const crown=(x,y,z)=>{const n=1-.12*ss(.3,-.2,y);let d=rb(x/n,y-.42,z/n,.82,.62,.74,.42);for(const[a,b]of[[.4,.36],[-.4,.36],[.42,-.34],[-.4,-.36]])d=smin(d,H(x-a,(y-.93)*1.05,z-b)-.33,.24);const g=H(x*.8,y-1.42,z*.8)-.42;return -smin(-d,g,.2)};
- const tooth=(x,y,z)=>{let d=crown(x,y,z);d=smin(d,cap(x,y,z,[.34,-.05,.05],[.52,-1.55,.02],.4,.1),.22);return smin(d,cap(x,y,z,[-.34,-.05,-.05],[-.5,-1.6,-.05],.4,.1),.22)};
- const pulp=(x,y,z)=>{let d=smin(rb(x,y-.32,z,.42,.24,.34,.2),H(x-.28,y-.62,z-.1)-.13,.12);d=smin(d,H(x+.28,y-.62,z+.1)-.13,.12);d=smin(d,cap(x,y,z,[.3,.15,.03],[.49,-1.38,.02],.14,.035),.1);return smin(d,cap(x,y,z,[-.3,.15,-.03],[-.47,-1.42,-.05],.14,.035),.1)};
- const dent=(x,y,z)=>tooth(x,y,z)+.15*ss(-.5,.0,y),q=small?46:64,a0=[-1.1,-1.85,-1.05],a1=[1.1,1.45,1.05];
- const enM=M({color:0xffffff,roughness:.12,clearcoat:1,clearcoatRoughness:.04}),deM=M({color:0xffd98a,roughness:.5,side:2}),puM=M({color:0xff4668,roughness:.25,clearcoat:.8,emissive:0xff2a50,emissiveIntensity:.25});
- const whole=mesh(sdf(tooth,a0,a1,q),enM,grp()),W=whole.parent;
- const enG=sdf((x,y,z)=>Math.max(tooth(x,y,z),-(tooth(x,y,z)+.14),-.04-y),a0,a1,q),en=mesh(enG,M({color:0xffffff,roughness:.1,clearcoat:1,side:2}),W),
-  db=mesh(sdf((x,y,z)=>Math.max(dent(x,y,z),-(pulp(x,y,z)-.015),z),a0,a1,q),deM,W),df=mesh(sdf((x,y,z)=>Math.max(dent(x,y,z),-(pulp(x,y,z)-.015),-z),a0,a1,q),deM,W),pu=mesh(sdf(pulp,a0,a1,q),puM,W);
- const glow=inst(new T.SphereGeometry(1,14,10),M({color:0xffffff,roughness:.1,clearcoat:1,transparent:true,opacity:.8}),small?14:24);
-
- /* impianto */
- const im=grp(),gumM=M({color:0xff8fa3,roughness:.32,clearcoat:.6}),crownG=sdf(crown,[-1.1,-.4,-1.05],[1.1,1.45,1.05],small?34:46);
- const gum=mesh(sdf((x,y,z)=>{let d=rb(x,y+.75,z,3.1,.62,.95,.4);d=smin(d,H((x-1.95)*.8,y+.1,z)-.62,.35);d=smin(d,H((x+1.95)*.8,y+.1,z)-.62,.35);return -smin(-d,Math.max(H(x,z)-.3,-y-1.25),.12)},[-3.4,-1.6,-1.2],[3.4,.8,1.2],small?64:92),gumM,im);
- const bone=mesh(K.rbox(6.3,1.5,1.6,.35),M({color:0xfff0d2,roughness:.8}),im,0,-1.9,0);
- for(const x of[-1.95,1.95]){const m=mesh(crownG,enM,im,x,.1,0);m.scale.set(.98,.95,.95);m.rotation.y=x}
- const ti=M({color:0xc9d2dc,metalness:1,roughness:.22}),scG=new T.CylinderGeometry(.24,.15,1.9,64,220,true);{const p=scG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=H(x,z),a=Math.atan2(z,x)/6.283,f=((y*6.5-a)%1+1)%1,k=y>.72?0:.075*Math.pow(1-Math.abs(f*2-1),1.4);p.setXYZ(i,x*(1+k/r),y,z*(1+k/r))}scG.computeVertexNormals()}
- const scr=grp(im);mesh(scG,ti,scr);mesh(K.lathe([[0,-1.02],[.08,-1.01],[.15,-.95]],40),ti,scr);mesh(K.lathe([[.24,.95],[.27,.97],[.27,1.04],[.14,1.06],[.14,.92],[0,.92]],48),ti,scr);
- const abu=mesh(K.lathe([[0,0],[.14,0],[.27,.12],[.3,.24],[.22,.32],[.17,.75],[.12,.8],[0,.8]],48),M({color:0xe8c98a,metalness:1,roughness:.25}),im),cr=mesh(crownG,enM,im);cr.scale.set(.98,.95,.95);
-
- /* arcata */
- const inc=sdf((x,y,z)=>{const h=Math.min(1,Math.max(0,(y+.5)/1));return rb(x/(.82+.2*h),y,z/(1.05-.72*h)+.1*h,.44,.55,.4,.2)},[-.6,-.7,-.6],[.6,.7,.6],small?18:26),can=sdf((x,y,z)=>smin(rb(x/(1-.18*ss(-.1,.5,y)),y,z/(1-.4*ss(-.1,.5,y)),.42,.5,.42,.26),H(x,y-.48,z)-.16,.25),[-.6,-.7,-.6],[.6,.85,.6],small?18:26);
- const arch=u=>{const a=u*1.38;return[Math.sin(a)*2.05,Math.cos(a)*2.5-1.0,Math.atan2(Math.cos(a)*2.05,Math.sin(a)*2.5)]};
- const curve=new T.CatmullRomCurve3(Array.from({length:41},(_,i)=>{const[x,z]=arch(i/20-1);return new T.Vector3(x,0,z)})),gg=new T.TubeGeometry(curve,120,.42,20);{const p=gg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)*.8)}
- const mk=al=>{const g=grp(),ts=grp(g),as=grp(g);mesh(gg,gumM,g,0,-.62,0);for(const u of[-1,1]){const[x,z]=arch(u);const s=mesh(new T.SphereGeometry(.42,24,16),gumM,g,x,-.62,z);s.scale.y=.8}
-  const L=[-.97,-.8,-.62,-.465,-.325,-.2,-.07,.07,.2,.325,.465,.62,.8,.97];L.forEach((u,i)=>{const k=Math.min(i,13-i),[x,z,a]=arch(u),geo=k<2?crownG:k<4?crownG:k===4?can:inc,s=k<2?[.37,.4,.37]:k<4?[.27,.36,.32]:k===4?[.56,.7,.58]:k===5?[.5,.64,.52]:[.62,.7,.55];
-   for(const[p,m,f]of al?[[ts,enM,1],[as,null,1.1]]:[[ts,enM,1]]){const q=mesh(geo,m||alM,p,x,0,z,m?1:0);q.scale.set(s[0]*f,s[1]*f,s[2]*f);q.u=[x,z,Math.PI/2-a,(rnd()-.5)*(k>2?1.1:.4),(rnd()-.5)*(k>2?.42:.1),(rnd()-.5)*(k>2?.5:.1),k<4?-.16:0];q.position.y=q.u[6]}});return[g,ts,as]};
- const alM=M({color:0xbfe9ff,transparent:true,opacity:.3,roughness:.03,clearcoat:1,envMapIntensity:2,depthWrite:false});const[ar,at,as]=mk(1),smile=grp(),[lo]=mk(0),[hi]=mk(0);smile.add(lo,hi);hi.rotation.z=Math.PI;
- const pose=(g,k)=>g.children.forEach(q=>{const[x,z,a,r,dx,dz]=q.u;q.position.x=x+dx*k*.6;q.position.z=z+dz*k*.6;q.rotation.y=a+r*k;q.rotation.z=dx*k*.6});
- const sh=K.blob(5,3.2,'150,40,70',.35);
- return(t,w)=>{const s1=t<2.34,s2=t>=2.34&&t<4.01,s3=t>=4.01&&t<5.43,s4=t>=5.43;
-  W.visible=s1;glow.visible=s1;if(s1){const op=ss(.85,1.35,t),o2=ss(1.35,1.8,t);whole.visible=t<.86;en.visible=db.visible=df.visible=pu.visible=t>=.86;W.rotation.set(.08,mix(-.5,.35,ss(0,1.2,t))+Math.sin(w*.5)*.08+ss(1.4,2.2,t)*.15,-.1*(1-op));W.position.y=Math.sin(w)*.05-op*.25;
-   en.position.y=op*1.25+Math.sin(w*1.2)*.03*op;en.rotation.y=op*.5;df.position.set(-o2*1.35,-o2*.1,o2*.75);df.rotation.y=-o2*1.0;pu.position.z=o2*.22;pu.scale.setScalar(1+o2*.02*Math.sin(w*4));puM.emissiveIntensity=.2+.25*o2*(1+Math.sin(w*4)*.5);
-   for(let i=0;i<glow.d.length;i++){const[a,b,c,d,e]=glow.d[i],y=((b*7+w*.25+t*1.6)%7)-3.5;put(glow,i,(a-.5)*8+Math.sin(w+i)*.1,y,-2+c*2.5,0,0,0,.04+d*d*.2)}}
-  im.visible=s2;if(s2){const d=ss(2.5,3.02,t);im.position.set(K.port?0:.75,-.3,0);im.scale.setScalar(.8);im.rotation.y=mix(-.28,.16,ss(2.34,4,t));scr.position.y=mix(4.2,-1.05,d);scr.rotation.y=-d*26;const a=ss(3.02,3.25,t),c=pop(3.3,3.62,t);abu.position.y=mix(4,-.1,a);abu.visible=a>0;cr.visible=t>3.28;cr.position.y=mix(3.6,.1,Math.min(1,c));cr.scale.y=.95*(c>1?1-(c-1)*.8:1);
-   gumM.transparent=true;gumM.opacity=mix(1,.42,ss(2.6,2.8,t)*(1-ss(3.3,3.6,t)))}else{gumM.opacity=1;gumM.transparent=false}
-  ar.visible=s3;if(s3){pose(at,1-ss(4.45,4.95,t));pose(as,1-ss(4.45,4.95,t));as.position.y=mix(3.2,.03,ss(4.15,4.45,t))+ss(5.05,5.35,t)*2.6;as.visible=true;ar.rotation.y=mix(-.5,.3,ss(4,5.4,t))+Math.sin(w*.4)*.03;ar.position.y=0}
-  smile.visible=s4;if(s4){const o=ss(5.6,5.95,t),g=.42+o*.3+Math.sin(w*1.3)*.03;pose(lo.children[0],0);pose(hi.children[0],0);lo.position.y=-g;hi.position.y=g;lo.rotation.x=.1*o;hi.rotation.x=-.1*o;smile.rotation.y=mix(-.5,-.12,ss(5.43,6,t))+Math.sin(w*.5)*.06;smile.scale.setScalar(.98)}
-  sh.visible=s1||s4;sh.position.set(0,-2.4,0);
-  const c=[255,255,255];if(t>2.1&&t<2.7)t<2.34?K.wipe(1,1.75,mix(1.75,-.2,ss(2.12,2.33,t)),[205,240,230]):K.wipe(1,mix(1.25,-.4,ss(2.36,2.62,t)),-1.2,[205,240,230]);
-  if(t>3.78&&t<4.35)t<4.01?K.wipe(1,1.75,mix(1.75,-.2,ss(3.8,4,t)),[60,84,190]):K.wipe(1,mix(1.25,-.4,ss(4.03,4.28,t)),-1.2,[60,84,190]);
-  if(t>5.2&&t<5.75)t<5.43?K.wipe(1,1.75,mix(1.75,-.2,ss(5.22,5.42,t)),[255,205,215]):K.wipe(1,mix(1.25,-.4,ss(5.45,5.68,t)),-1.2,[255,205,215])}}});
+const bgE=document.createElement('div');bgE.id='bg';bgE.setAttribute('aria-hidden','true');document.body.prepend(bgE);let PS;try{const c=PAPER.getShaderColorFromString;PS=new PAPER.ShaderMount(bgE,PAPER.meshGradientFragmentShader,{u_colors:['#e3f4ee','#a5d8e6','#c4bcfb','#fbe0cf','#d8ecf6'].map(c),u_colorsCount:5,u_distortion:.75,u_swirl:.35,u_grainMixer:0,u_grainOverlay:0,u_fit:2,u_scale:1.15,u_rotation:0,u_originX:.5,u_originY:.5,u_offsetX:0,u_offsetY:0,u_worldWidth:0,u_worldHeight:0},{},matchMedia('(prefers-reduced-motion:reduce)').matches||window.__still?0:.5,4000,1,900000)}catch(e){}
+const K=KIT({fov:24,fovM:37,exp:1.06,sw:.7});if(K){const{T,S,C,R,mat,mesh,grp,seg,kf,lerp,rnd}=K,P=Math.PI;R.setClearColor(0,0);
+K.env([.5,.52,.58],[[-6,6,5,4,8,4.8,4.8,4.8],[6,3,5,2,7,3.4,3.5,3.9],[0,8,3,9,2,3.6,3.6,3.6],[0,-6,4,8,2,1.2,1.1,1.5]]);K.hemi(0xffffff,0xd0a8b8,.55);K.sun(0xfff6ec,2.1,-5,6,10,8);
+/* arcata: ellisse, percorsa per lunghezza */const AX=4.5,AZ=3.9,ar=[0];const at=a=>[AX*Math.sin(a),AZ*Math.cos(a)-AZ];for(let i=1;i<=600;i++){const p=at((i-1)/600*1.5),q=at(i/600*1.5);ar.push(ar[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}const arc=s=>{const v=Math.abs(s);let i=1;while(i<600&&ar[i]<v)i++;const a=((i-1)+(v-ar[i-1])/(ar[i]-ar[i-1]))/600*1.5*Math.sign(s||1);const p=at(a),n=Math.atan2(Math.sin(a)/AX,Math.cos(a)/AZ);return{x:p[0],z:p[1],n}};
+/* un dente: corona verso il basso (y<0), radice verso l'alto */const types={i:[1.0,1.32,.62,.3,0],l:[.8,1.18,.56,.3,.05],c:[.88,1.36,.72,.42,.5],p:[.86,1.1,.86,.72,.22],m:[1.16,1.0,1.06,.95,.12]};/* larg, alt, prof collo, prof punta, punta */
+const tooth=(k,seed)=>{const[w,h,d0,d1,pt]=types[k],N=44,M=40,p=[],c=[],ix=[],rl=h*1.45;for(let i=0;i<=N;i++){const v=i/N;/* 0 apice radice, .5 collo, 1 punta corona */let y,W,D,e,cr=v>.5;if(!cr){const u=v*2;y=rl*(1-u);W=w*(.12+.62*Math.pow(u,.6));D=d0*(.14+.76*Math.pow(u,.6));e=2.1}else{const u=(v-.5)*2,cap=Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,(u-.86)/.14),2.2)));y=-h*u;W=w*(.74+.26*Math.sin(Math.min(1,u*1.35)*P/2)-pt*Math.pow(u,3)*.9)*cap;D=lerp(d0*(.9+.16*Math.sin(Math.min(1,u*2.2)*P)),d1,Math.pow(u,1.4))*(cap*.75+.25*Math.sqrt(cap));e=k==='m'||k==='p'?3.1:2.7}
+ for(let j=0;j<=M;j++){const q=j/M*P*2,a=Math.cos(q),b=Math.sin(q),X=Math.sign(a)*Math.pow(Math.abs(a),2/e)*W/2,Z=Math.sign(b)*Math.pow(Math.abs(b),2/e)*D/2;let yy=y;if(cr&&(k==='i'||k==='l'))yy+=.018*Math.cos(X/w*15)*Math.max(0,(-y/h-.86)/.14);if(k==='m'&&cr)yy+=.05*Math.cos(X/w*P*3)*Math.max(0,(-y/h-.8)/.2);p.push(X+.02*Math.sin(y*2+seed),yy,Z+(cr?.05*Math.sin(-y/h*P)*(b>0?1:.4):0));const u=cr?-y/h:0,tp=Math.max(0,(u-.68)/.32);const col=[lerp(.93,.98,Math.min(1,u*2)),lerp(.86,.955,Math.min(1,u*2)),lerp(.74,.9,Math.min(1,u*2))];c.push(lerp(col[0],.86,tp*.5),lerp(col[1],.9,tp*.5),lerp(col[2],.95,tp*.5));if(i<N&&j<M){const A=i*(M+1)+j,B2=A+M+1;ix.push(A,A+1,B2,B2,A+1,B2+1)}}}
+ /* fondo della punta */const base=N*(M+1),ce=p.length/3;p.push(0,-h*.985,0);c.push(.9,.92,.94);for(let j=0;j<M;j++)ix.push(base+j,base+j+1,ce);const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();return g};
+const geo={};for(const k in types)geo[k]=tooth(k,k.charCodeAt(0));const pulp={};for(const k in types){const[w,h,d]=types[k];pulp[k]=K.lathe([[.001,h*1.3],[w*.035,h*1.2],[w*.06,h*.5],[w*.13,0],[w*.15,-h*.28],[w*.05,-h*.42],[.001,-h*.44]],20);pulp[k].scale(1,1,.6)}
+const en=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.16,clearcoat:.9,clearcoatRoughness:.08,sheen:.4,sheenColor:new T.Color(0xcfe4ff),side:2});const gumM=new T.MeshPhysicalMaterial({color:0xf08a98,roughness:.34,clearcoat:.55,clearcoatRoughness:.25,side:2});
+/* scena a raggi X: stessa geometria, densità al posto del colore */const X=new T.Scene;X.background=new T.Color(0x04101f);const xm=(c,a,r,o={})=>new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:2,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Color(c)},a:{value:a},r:{value:r}},vertexShader:'varying vec3 n;varying float y;void main(){n=normalize(normalMatrix*normal);y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;uniform float a,r;varying vec3 n;varying float y;void main(){float f=abs(normalize(n).z);float cr=smoothstep(.12,-.12,y);gl_FragColor=vec4(c*(a*(.55+.75*cr)+r*pow(1.-f,2.2)),1.);}',...o});
+const xT=xm(0xbfe2ff,.17,.42),xG=xm(0x3a6a9a,.035,.05),xP=new T.MeshBasicMaterial({color:0x04101f,transparent:true,opacity:.6,depthTest:false,depthWrite:false}),xD=new T.MeshBasicMaterial({color:0x010509,transparent:true,opacity:.85,depthTest:false,depthWrite:false}),xS=xm(0xffffff,.55,.6);
+{/* trama dell'osso */const b=K.tex(1024,512,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.strokeStyle=`rgba(110,165,215,${rnd(.03,.15)})`;g.lineWidth=rnd(.6,2.4);const x=rnd(w),y=rnd(h),a=rnd(6.3),l=rnd(5,22);g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}});for(const s of[1,-1]){const m=new T.Mesh(new T.PlaneGeometry(15,3.6),new T.MeshBasicMaterial({map:b,blending:T.AdditiveBlending,transparent:true,depthTest:false,depthWrite:false}));m.position.set(0,s>0?1.75:-4.35,-1.6);X.add(m);m.s=s}}
+const xMesh=(g,m,o,p)=>{const q=new T.Mesh(g,m);q.renderOrder=o;p.add(q);return q};
+/* file: centro, laterale, canino, premolari, molari */const seq=['i','l','c','p','p','m','m'],rows=[1,-1].map(s=>{const G=grp(S),XG=new T.Group;X.add(XG);const tt=[];let c0=0;const sc=s<0?.88:1;for(const sd of[-1,1]){let a=.015;seq.forEach((k,i)=>{const w=types[k][0]*sc*(s<0&&i===0?.78:s<0&&i===1?.95:1),c=a+w/2;a+=w*.985;tt.push({k,i,sd,c:c*sd,w,sx:w/types[k][0]})})}tt.forEach(t=>{const A=arc(t.c),g=grp(G),xg=new T.Group;XG.add(xg);t.g=g;t.xg=xg;t.A=A;t.m=mesh(geo[t.k],en,g);t.xm=xMesh(geo[t.k],xT,2,xg);t.xp=xMesh(pulp[t.k],xP,3,xg);t.px=A.x;t.pz=A.z;t.ry=A.n;t.rz=rnd(-.02,.02);t.s=s});
+ /* gengiva: griglia lungo l'arcata, bordo a festoni */const L=Math.max(...tt.map(t=>Math.abs(t.c)+t.w/2))+.25,NU=520,pr=[[.12,0],[.36,.0],[.47,.05],[.52,.16],[.5,.42],[.5,.8],[.56,1.3],[.62,2.0],[.5,2.7]],p=[],ix=[];for(let i=0;i<=NU;i++){const u=lerp(-L,L,i/NU);let b=null,bd=9;for(const t of tt){const d=Math.abs(u-t.c)/(t.w/2);if(d<bd){bd=d;b=t}}const q=Math.min(1,bd),ed=lerp(.2,-.34,Math.pow(q,2.6))*(b.i>4?.7:1),A=arc(u);pr.forEach(([o,y])=>{const bump=.07*Math.cos(q*P/2)*Math.max(0,1-Math.abs(y-.5)/.9),o2=o+bump-(y<.1?.05*q:0);p.push(A.x+Math.sin(A.n)*o2,(ed*(1-Math.min(1,y/1.2))+y),A.z+Math.cos(A.n)*o2)})}const n=pr.length;for(let i=0;i<NU;i++)for(let j=0;j<n-1;j++){const a=i*n+j,b=a+n;ix.push(a,b,a+1,b,b+1,a+1)}const gg=new T.BufferGeometry;gg.setAttribute('position',new T.Float32BufferAttribute(p,3));gg.setIndex(ix);gg.computeVertexNormals();const gm=mesh(gg,gumM,G);const xgm=xMesh(gg,xG,1,XG);if(s<0){G.scale.y=-1;XG.scale.y=-1}return{G,XG,tt}});
+const U=rows[0],Lw=rows[1],find=(sd,i)=>U.tt.find(t=>t.sd===sd&&t.i===i);const bad=find(-1,3),gone=find(1,3),crook=find(-1,2);/* carie */const spot=mesh(K.ball(.12,18),mat(0x3a2210,.7),bad.g,.1,-.5,.38,0);spot.scale.z=.45;const xsp=xMesh(K.ball(.2,18),xD,4,bad.xg);xsp.position.set(.1,-.42,.2);const fil=xMesh(K.ball(.19,18),xm(0xffffff,.5,.5),4,bad.xg);fil.position.set(.1,-.42,.2);const cure=K.glow(0x6ab8ff,1.5,bad.g,.1,-.5,.75,0),cl=K.pt(0x5aa8ff,0,0,-.5,1.1,4,1.6,bad.g);
+/* impianto: vite */const scr=grp(U.G,0,0,0),me=mat(0xcfd6de,.2,1);const sp=[];for(let i=0;i<=40;i++){const u=i/40;sp.push([(.2-.09*u)+.035*(i%4<2?1:0),.05+u*1.45])}sp.push([.001,1.55]);sp.unshift([.001,.0],[.2,.0]);const sg=K.latheS(sp,28);mesh(sg,me,scr);mesh(K.cyl(.14,.17,.5,20),me,scr,0,-.2,0);const xsc=new T.Group;U.XG.add(xsc);xMesh(sg,xS,4,xsc);const xb=xMesh(K.cyl(.14,.17,.5,20),xS,4,xsc);xb.position.y=-.2;
+/* lente */const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:2}),lU={t:{value:rt.texture},r:{value:new T.Vector2},c:{value:new T.Vector2},q:{value:1}};const lens=grp();const gl=mesh(new T.CircleGeometry(1,72),new T.ShaderMaterial({uniforms:lU,transparent:true,vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform sampler2D t;uniform vec2 r,c;uniform float q;varying vec2 p;void main(){vec2 s=gl_FragCoord.xy/r;float l=length(p);float b=pow(l,5.);vec2 d=(s-c)*(-.1-.1*b);vec3 k;k.r=texture2D(t,s+d*1.035).r;k.g=texture2D(t,s+d).g;k.b=texture2D(t,s+d*.965).b;k=k*1.15+vec3(.004,.012,.03);k*=1.-.35*b;float hl=smoothstep(.09,.0,abs(length(p-vec2(.18,-.2))-1.02))*smoothstep(-.1,.8,p.y-p.x*.8)*.55;k+=hl*vec3(.8,.92,1.);gl_FragColor=vec4(k,q);
+#include <colorspace_fragment>
+}`}),lens,0,0,0,0);gl.renderOrder=20;const rim=mesh(new T.TorusGeometry(1.02,.065,20,90),mat(0xf4f6fa,.12,1),lens);const hs=mesh(K.cyl(.09,.12,.5,24),mat(0xe6eaf0,.15,1),lens,.92,-.92,-.02);hs.rotation.z=P/4;const hh=mesh(K.cyl(.15,.17,1.9,28),mat(0x1c1a3a,.3,.2),lens,1.72,-1.72,-.02);hh.rotation.z=P/4;[rim,hs,hh].forEach(m=>m.renderOrder=21);
+/* mascherina trasparente */const al=new T.MeshPhysicalMaterial({color:0xdff2ff,roughness:.05,transparent:true,opacity:0,clearcoat:1,side:2,depthWrite:false});const alg=U.tt.filter(t=>t.i<5).map(t=>{const m=mesh(geo[t.k],al,t.g,0,-.02,.0,0);m.scale.set(1.045,1.03,1.1);m.renderOrder=5;return m});
+K.onsize=()=>{const p=R.getPixelRatio();rt.setSize(Math.round(K.w*p),Math.round(K.h*p));lU.r.value.set(K.w*p,K.h*p)};const v=new T.Vector3,look=new T.Vector3,pos=new T.Vector3;const spotOf=t=>[t.A.x+Math.sin(t.A.n)*.4,-.45,t.A.z+Math.cos(t.A.n)*.4,t.A.n];const sB=spotOf(bad),sG=spotOf(gone),sC=spotOf(crook);
+K.run((t,dt,w)=>{const po=K.po,fix=seg(1.12,1.42),imp=K.lin(1.72,2.02),cr=K.back(K.lin(2.14,2.4)),str=seg(2.95,3.35),open=kf([[0,.12],[.7,.75],[3.4,.75],[4,.16]]);
+ for(const r of rows)for(const o of r.tt){let x=o.px,z=o.pz,y=0,ry=o.ry,rz=o.rz,s=1;if(o===crook){const k=1-str;ry+=k*.7;rz-=k*.2;x+=Math.sin(o.ry)*k*.3;z+=Math.cos(o.ry)*k*.3;y+=k*.12}if(o===gone){s=Math.max(.001,cr);y-=(1-cr)*1.3}o.g.position.set(x,y,z);o.g.rotation.set(0,ry,rz);o.g.scale.set(o.sx*(o===gone?s:1),(o.s<0?.88:1)*(o===gone?s:1),(o===gone?s:1));o.g.visible=o!==gone||cr>.01;o.xg.position.copy(o.g.position);o.xg.rotation.copy(o.g.rotation);o.xg.scale.copy(o.g.scale);o.xg.visible=o.g.visible;if(o===gone)o.xm.scale.y=1}
+ const cg=gone.A,sy=lerp(-2.4,0,imp*imp*(3-2*imp));scr.position.set(cg.x,sy,cg.z);scr.rotation.set(0,cg.n+imp*P*8,0);scr.visible=t>1.7;xsc.position.copy(scr.position);xsc.rotation.copy(scr.rotation);xsc.visible=scr.visible;
+ spot.scale.setScalar(Math.max(.001,1-fix));spot.scale.z*=.45;xsp.scale.setScalar(Math.max(.001,1-fix*.98));fil.scale.setScalar(Math.max(.001,fix));const cu=Math.sin(K.lin(1.1,1.5)*P);cure.material.opacity=cu*.9;cl.intensity=cu*14;al.opacity=.34*seg(2.72,2.9)*(1-seg(3.4,3.6));
+ Lw.G.position.y=Lw.XG.position.y=-2.42-open;X.children.forEach(m=>{if(m.s===-1)m.position.y=-4.6-open});
+ /* camera: di fronte, poi lungo la normale del dente giusto */const D=po?9.2:8.6,wide=po?19.5:15.6,mk=(q,d)=>[q[0]+Math.sin(q[3]*.8)*d,q[1]+.25,q[2]+Math.cos(q[3]*.8)*d];const c0=[po?0:0,-1.0,wide],k=[[0,c0],[.28,c0],[.92,mk(sB,D)],[1.5,mk(sB,D)],[1.9,mk(sG,D)],[2.45,mk(sG,D)],[2.85,mk(sC,D)],[3.42,mk(sC,D)],[4,c0]],l=[[0,[0,-1.2,0]],[.28,[0,-1.2,0]],[.92,sB.slice(0,3)],[1.5,sB.slice(0,3)],[1.9,sG.slice(0,3)],[2.45,sG.slice(0,3)],[2.85,sC.slice(0,3)],[3.42,sC.slice(0,3)],[4,[0,-1.2,0]]];pos.set(...kf(k));look.set(...kf(l));const cl2=seg(.5,.92)*(1-seg(3.5,3.95));v.set(pos.x-look.x,0,pos.z-look.z).normalize();const rx=v.z,rz=-v.x,off=po?0:-1.75*cl2,dn=po?lerp(1.9,1.25,cl2):lerp(kf([[0,.85],[3.4,.85],[4,1.75]]),.15,cl2);C.position.set(pos.x+rx*(off+K.mx*.35),pos.y-dn*.6+K.my*.2,pos.z+rz*(off+K.mx*.35));C.lookAt(look.x+rx*off,look.y-dn,look.z+rz*off);C.updateMatrixWorld();
+ /* lente tra camera e dente */const hx=K.calm?1.4:kf([[0,2.3],[.3,-1.2],[.45,-2.2]])+(t<.3?Math.sin(w*.7)*.5*(1-t/.3):0),out=seg(2.5,2.9);const ps=(q,d=1.35)=>[q[0]+Math.sin(q[3]*.8)*d,q[1]+.12,q[2]+Math.cos(q[3]*.8)*d];const lp=kf([[0,[hx,-1.35,1.7]],[.45,[hx,-1.2,1.7]],[.92,ps(sB)],[1.5,ps(sB)],[1.9,ps(sG)],[2.45,ps(sG)],[2.85,[sG[0]+2.5,-7,sG[2]+3]],[4,[4,-9,3]]]);lens.position.set(lp[0]+K.mx*.12,lp[1]+K.my*.1+.05*Math.sin(w*.9),lp[2]);if(t>2.92&&t<3.42)lens.position.y-=seg(2.92,3.02)*.0;lens.quaternion.copy(C.quaternion);lens.rotateZ(.06*Math.sin(w*.8));const ls=lerp(1.32,1.12,cl2)*(po?.86+.0*cl2:1);lens.scale.setScalar(ls);v.copy(lens.position).project(C);lU.c.value.set(v.x*.5+.5,v.y*.5+.5);lens.visible=out<.99;
+ if(lens.visible){const tm=R.toneMapping;R.toneMapping=T.NoToneMapping;R.setRenderTarget(rt);R.setClearColor(0x04101f,1);R.render(X,C);R.setRenderTarget(null);R.setClearColor(0,0);R.toneMapping=tm}})}
 }
-</script>
-</body></html>
+</script></body></html>
