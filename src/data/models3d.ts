@@ -11,6 +11,14 @@ export interface Model3d {
 }
 export const models: Model3d[] = [
   {
+    slug: 'notturna', name: 'Notturna', sectors: ['hotels'], color: '#b9d6ea',
+    kind: { it: 'Piccolo albergo', en: 'Small hotel' },
+    text: {
+      it: 'Un giorno intero in albergo: scorrendo la camera va avanti, giù, a destra, su, a sinistra e indietro, dall’alba alla luce accesa in stanza.',
+      en: 'A whole day at the hotel: as you scroll the camera goes forward, down, right, up, left and back, from dawn to the light left on in your room.',
+    },
+  },
+  {
     slug: 'quota-zero', name: 'Quota Zero', sectors: ['architects', 'real-estate'], color: '#5f7466',
     kind: { it: 'Studio di architettura', en: 'Architecture studio' },
     text: {
@@ -48,14 +56,6 @@ export const models: Model3d[] = [
     text: {
       it: 'Scorri e il furgone attraversa la città da solo. A ogni fermata carica un mobile e ti dà un’informazione: mezzi, prezzi, documenti, prenotazione.',
       en: 'Scroll and the van drives itself across town. At every stop it loads a piece of furniture and tells you something: vans, prices, documents, booking.',
-    },
-  },
-  {
-    slug: 'notturna', name: 'Notturna', sectors: ['hotels'], color: '#e8cdb8',
-    kind: { it: 'Piccolo albergo', en: 'Small hotel' },
-    text: {
-      it: 'Una camera sola, ventiquattro ore. Scorrendo il sole gira, arriva la colazione, si accende la lampada.',
-      en: 'One room, twenty-four hours. As you scroll the sun moves, breakfast arrives, the lamp comes on.',
     },
   },
   {
