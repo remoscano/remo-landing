@@ -275,11 +275,11 @@ export const models: Model3d[] = [
     },
   },
   {
-    slug: 'sesta-corda', name: 'Sesta Corda', sectors: ['artists', 'schools', 'teachers'], color: '#0c4a4f',
-    kind: { it: 'Liuteria e scuola di musica', en: 'Guitar workshop and music school' },
+    slug: 'ottava', name: 'Ottava', sectors: ['artists'], color: '#2746e6',
+    kind: { it: 'Pianista', en: 'Pianist' },
     text: {
-      it: 'Una chitarra si smonta pezzo per pezzo, si richiude e si suona davvero, toccando le corde. In fondo, i corsi della settimana.',
-      en: 'A guitar comes apart piece by piece, closes again and really plays when you tap the strings. Then the weekly classes.',
+      it: 'Una scala a chiocciola fatta di tasti di pianoforte. Una pallina sale con lo scroll e, se accendi il suono, ogni gradino suona.',
+      en: 'A spiral staircase made of piano keys. A ball climbs as you scroll and, if you turn the sound on, every step plays.',
     },
   },
   {
