@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Quota Zero</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Studio di architettura: la casa nasce dal disegno, si apre e si accende. Fasi, tempi e primo incontro. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/film.css">
+<style>
+@font-face{font-family:"Jost";font-weight:500;src:url(../lib/jost-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";font-weight:400;src:url(../lib/jost-400.woff2) format("woff2");font-display:swap}
+:root{--d:Jost;--dw:500;--ls:-.035em;--b:Jost;--bw:500;--r:0;--rf:0;--bg:#1746d1;--dark:#1b1a3a;--light:#fff8ec;--clay:#e2673f;--big:min(20vw,60vh);--bigm:24vw}
+#fasi{background:#f1e6d3;color:var(--dark)}
+#bars{display:grid;gap:3px}
+#bars div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,3fr);gap:18px;align-items:stretch}
+#bars p{padding:14px 0;line-height:1.35}#bars b{font-weight:500;font-size:20px;display:block}
+#bars i{font-style:normal;display:flex;align-items:center;padding:0 14px;min-height:76px;background:var(--c);color:var(--k);margin-left:var(--s);width:var(--w);white-space:nowrap}
+#incontro{background:var(--clay);color:var(--dark)}
+#f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;max-width:860px}
+#f label{display:grid;gap:6px;font-weight:500}#f .w{grid-column:1/-1}#mq{padding:0;border:0;accent-color:var(--dark)}
+@media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}#bars div{grid-template-columns:minmax(0,1fr);gap:0}#bars i{min-height:44px;margin-bottom:12px}}
+</style></head><body>
+<header><a class="logo" href="#film">Quota Zero</a><button id="play" type="button" aria-pressed="false">Guarda il film</button><a class="btn" href="#incontro">Incontriamoci</a></header>
+<main>
+<section id="film" aria-label="Il film di Quota Zero">
+ <div id="stage">
+  <div class="big" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="cap" data-a="-1" data-b="0.6"><h1>Ogni casa comincia da una linea</h1><p>Questa la stiamo ancora disegnando. Scorri per costruirla.</p></div>
+  <div class="cap r" data-a="1.5" data-b="2.36"><h2>Prima i muri che servono</h2><p>La cucina guarda a est, il soggiorno a sud. La forma arriva dopo l’orientamento.</p></div>
+  <div class="cap" data-a="2.62" data-b="3.36"><h2>Poi la luce, il legno, gli alberi</h2><p>I materiali si scelgono toccandoli. Gli alberi si piantano per primi, così crescono mentre costruiamo.</p></div>
+  <div class="cap r" data-a="3.75" data-b="4.55"><h2>Si prova ad abitarla</h2><p>Apriamo il modello e spostiamo il divano finché la stanza funziona. Costa meno che spostare un muro.</p></div>
+  <div class="cap" data-a="5.35" data-b="9"><h2>La sera capisci se è casa tua</h2><p>Portaci una pianta, una foto o solo un’idea.</p><a class="btn" href="#incontro">Raccontaci il progetto</a></div>
+  <nav id="dots" aria-label="Scene"></nav>
+  <p id="note">Marchio inventato. <a href="/siti-3d/">Un modello di Remo Scano</a></p>
+ </div>
+</section>
+<section id="fasi" class="band" data-ui="d"><h2>Da un foglio alle chiavi</h2><p class="sub">Un esempio per una casa di 160 metri quadri: venti mesi, con le fasi che si sovrappongono dove si può.</p><div id="bars"></div></section>
+<section id="incontro" class="band" data-ui="d"><h2>Che casa hai in mente?</h2><form id="f"><label for="cosa">Cosa vuoi fare<select id="cosa"><option>Costruire da zero</option><option>Ristrutturare</option><option>Ampliare</option><option>Capire se un terreno va bene</option></select></label><label for="dove">Dove<input id="dove" placeholder="Comune o zona"></label><label for="mq" class="w"><span>Superficie: <output id="mo">160</output> m²</span><input id="mq" type="range" min="40" max="400" step="10" value="160"></label><div class="w"><button>Chiedi un incontro</button></div></form><p class="msg" id="msg" role="status"></p></section>
+</main>
+<footer class="band" data-ui="l"><span class="logo">Quota Zero</span><p>Concept dimostrativo: studio, casa e tempi sono inventati. <a href="/siti-3d/">Torna ai modelli di Remo Scano</a></p></footer>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/film.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+$('#bars').innerHTML=[['Rilievo e idea','Misure, sole, vento, abitudini',0,2,'#1746d1','#fff8ec'],['Progetto','Disegni, materiali, costi',1,5,'#e2673f','#1b1a3a'],['Permessi','Comune e uffici',4,5,'#1b1a3a','#fff8ec'],['Cantiere','Una visita a settimana',8,11,'#1746d1','#fff8ec'],['Consegna','Chiavi, manuale, giardino',18,2,'#e2673f','#1b1a3a']].map(([a,b,s,l,c,k])=>`<div><p><b>${a}</b>${b}</p><i style="--s:min(${s*5}%,calc(100% - 92px));--w:max(${l*5}%,92px);--c:${c};--k:${k}">${l} mesi</i></div>`).join('');
+$('#mq').addEventListener('input',e=>$('#mo').textContent=e.target.value);
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='Questa è una demo: la richiesta non è stata inviata.'});
+
+const BP=[23,70,209,23,70,209],PA=[241,230,211,241,230,211],SK=[150,205,232,241,230,211],NI=[43,34,92,244,132,98];
+Film({end:6.05,scenes:[['Il disegno',0],['I muri',1.95],['La luce',3],['Dentro',4.2],['La sera',6]],
+ bg:[[0,BP],[1.05,BP],[1.4,PA],[2.4,PA],[2.75,SK],[3.4,SK],[3.7,PA],[4.6,PA],[5.3,NI]],light:[[-1,1.2],[4.98,9]],
+ words:[[-1,1.02,'Quota<br>Zero','#2c5be6'],[1.42,2.45,'muri','#e6d6bb'],[3.68,4.62,'dentro','#e6d6bb']],
+ side:[[0,1],[.65,1],[1,0],[1.2,0],[1.5,-1],[2.35,-1],[2.65,1],[3.35,1],[3.75,-1],[4.55,-1],[5.2,1]],
+ cam:[[0,[9,5.4,12.5],[0,1.05,.4]],[.6,[7,7,12.5],[0,.8,.4]],[1.05,[.01,17,1.2],[0,0,.6]],[1.25,[.01,17,1.2],[0,0,.6]],[1.9,[9,8,12],[0,.6,.6]],[2.5,[-6.5,5,13.5],[0,.9,.6]],[3.3,[-10.5,3.2,11],[0,1.1,.6]],[3.75,[-7,7,13],[0,2,.4]],[4.5,[5.5,8,13],[0,2.1,.4]],[5.2,[9.5,3.6,12],[0,1.1,.6]],[6,[6.2,2.4,13],[0,1.15,.6]]],
+ far:1.55,desk:1.24,shift:.2,shadow:7,sun:[-6,10,8],sunPower:2.6,exposure:1.05,ambient:[.55,.54,.56],
+ build(K){const{T,S,M,mesh,grp,inst,put,ss,mix,pop,rnd,box,sdf,smin,tex,small}=K;
+ const pl=M({color:0xfdf5e6,roughness:.85}),conc=M({color:0xd9cfc0,roughness:.9}),clay=M({color:0xd9643e,roughness:.85}),wdT=tex(256,256,(c,w,h)=>{c.fillStyle='#b9773f';c.fillRect(0,0,w,h);for(let i=0;i<160;i++){c.fillStyle=`rgba(${rnd()<.5?'90,45,15':'235,175,110'},${rnd()*.25})`;c.fillRect(rnd()*w,rnd()*h,1+rnd()*2,30+rnd()*120)}}),wd=M({map:wdT,roughness:.65}),fl=M({color:0xd8a870,roughness:.6});
+ const gls=M({color:0xbfe4f2,transparent:true,opacity:.28,roughness:.03,clearcoat:1,envMapIntensity:1.8,depthWrite:false,emissive:0xffb45a,emissiveIntensity:0}),frm=M({color:0x2a2c3d,roughness:.5});
+ const all=grp(),low=grp(all),up=grp(all),rf=grp(up),lm=new T.LineBasicMaterial({color:0xffffff,transparent:true}),P=[];
+ /* elemento: larghezza, altezza, profondità, centro x, base y, centro z */
+ const E=(g,w,h,d,x,y,z,m,a,o={})=>{const geo=box(w,h,d);geo.translate(0,h/2,0);const q=mesh(geo,m,g,x,y,z,o.sh??1);const l=new T.LineSegments(new T.EdgesGeometry(geo),lm);l.position.copy(q.position);g.add(l);P.push({q,l,y,a,o});return q};
+ const th=.13,H=1.4,W0=1.32,Y1=1.55;
+ E(low,7.4,.14,4.4,0,-.14,0,conc,1.3);
+ E(low,7,H,th,0,0,-2,pl,1.42);E(low,th,H,4,-3.5,0,0,pl,1.5);E(low,th,H,2.3,3.5,0,-.85,pl,1.56);E(low,1.2,H,th,-2.9,0,2,pl,1.6);E(low,2.2,H,th,2.4,0,2,pl,1.66);E(low,th,H,2.5,1.25,0,-.75,pl,1.72);E(low,th,H,.4,3.5,0,1.8,pl,1.7);
+ for(let i=0;i<7;i++)E(low,.62,.19*(i+1),.24,2.9,0,-1.75+i*.25+.0,fl,1.78+i*.02,{nl:i%2});
+ E(low,3.5,H,.03,-.55,0,2,gls,2.5,{sh:0});for(let i=0;i<5;i++)E(low,.05,H,.08,-2.28+i*.865,0,2,frm,2.45);E(low,.03,H,1.35,3.5,0,.95,gls,2.52,{sh:0});
+ E(up,7.7,.15,5,0,H,.3,conc,1.95);
+ const u0=-3.5,u1=1.25,uc=(u0+u1)/2,uw=u1-u0;
+ E(up,uw,W0,th,uc,Y1,-2,pl,2.02);E(up,th,W0,3.7,u0,Y1,-.15,pl,2.06);E(up,th,W0,3.7,u1,Y1,-.15,pl,2.1);E(up,1,W0,th,u0+.5,Y1,1.7,pl,2.14);E(up,.9,W0,th,u1-.45,Y1,1.7,pl,2.16);
+ E(up,2.85,W0,.03,-1.08,Y1,1.7,gls,2.55,{sh:0});for(let i=0;i<4;i++)E(up,.05,W0,.08,-2.48+i*.935,Y1,1.7,frm,2.5);
+ E(up,2.5,.62,.03,2.55,Y1,2.7,gls,2.6,{sh:0});E(up,.03,.62,4.7,3.78,Y1,.4,gls,2.6,{sh:0});E(up,2.5,.04,.06,2.55,Y1+.62,2.7,frm,2.62);
+ E(rf,uw+.5,.15,4.3,uc,Y1+W0,-.1,conc,2.24);E(rf,.45,.6,.45,-2.6,Y1+W0+.15,-1.1,clay,2.3);E(rf,1.5,.07,.95,-.1,Y1+W0+.2,-.7,frm,2.65,{nl:1});
+ const slat=inst(box(.055,1,.05),wd,small?46:70,up);const pin=grp();pin.visible=false;
+ /* plastico e giardino */
+ const base=mesh(K.rbox(12.4,9.4,.5,.25),clay,all,0,-.42,.8);base.rotation.x=-Math.PI/2;const lawn=mesh(K.rbox(11.8,8.8,.1,.2),M({color:0x6c9440,roughness:1}),all,0,-.13,.8);lawn.rotation.x=-Math.PI/2;
+ E(low,4.4,.05,2.0,1.6,-.06,3.6,conc,1.35);const pool=mesh(box(3.7,.05,1.35),M({color:0x37b6d6,roughness:.04,clearcoat:1,emissive:0x1fc4ff,emissiveIntensity:0}),low,1.6,-.02,3.6);E(low,2.6,.05,1.3,-2.1,-.06,3.2,wd,1.35);
+ const crownG=[0,1].map(q=>{const e=Array.from({length:9},()=>[(rnd()-.5)*1.1,(rnd()-.4)*.9,(rnd()-.5)*1.1,.32+rnd()*.24]);return sdf((x,y,z)=>{let d=9;for(const[a,b,c,r]of e)d=smin(d,Math.hypot(x-a,y-b,z-c)-r,.18);return d+.04*Math.sin(x*13)*Math.sin(y*12)*Math.sin(z*13)},[-1.3,-1.2,-1.3],[1.3,1.4,1.3],small?26:40)});
+ const trees=[[-5,-1.6,1.3,0],[-5.2,.6,.8,1],[4.9,-1.9,1.5,1],[5,1.4,.9,0],[-1.6,-3,1.15,0],[2.2,-3.1,1.35,1]].map(([x,z,s,k],i)=>{const g=grp(all);g.position.set(x,-.1,z);mesh(new T.CylinderGeometry(.05,.1,1.3,8),wd,g,0,.6,0);const c=mesh(crownG[k],M({color:[0x5f8d43,0x7ba04c][k],roughness:.95}),g,0,1.65,0);c.rotation.y=i;g.s=s;return g});
+ /* arredi */
+ const F=[],fu=(g,x,y,z,...b)=>{const q=grp(g);for(const[w,h,d,a,c,e,m]of b)mesh(K.rbox(w,h,d,Math.min(.06,w/3,h/3)),m,q,a,c+h/2,e);q.p=[x,y,z];q.i=F.length;F.push(q);return q};
+ const bl=M({color:0x1746d1,roughness:.8}),wh=M({color:0xffffff,roughness:.6}),ye=M({color:0xf6b93b,roughness:.7}),ck=M({color:0xe2673f,roughness:.8});
+ fu(low,-1.9,.01,-.4,[1.7,.26,.7,0,0,0,bl],[1.7,.36,.2,0,.2,-.28,bl],[.2,.4,.7,-.76,.06,0,bl]);fu(low,-1.8,.01,.7,[.9,.06,.5,0,.2,0,wd],[.06,.2,.06,-.35,0,-.15,frm],[.06,.2,.06,.35,0,.15,frm]);fu(low,-1.9,0,.2,[2.3,.02,1.8,0,0,0,ck]);
+ fu(low,.2,.01,.6,[1.3,.05,.7,0,.42,0,wd],[.07,.42,.07,-.55,0,0,frm],[.07,.42,.07,.55,0,0,frm]);for(const[x,z]of[[-.15,1.15],[.5,1.15],[-.15,.05],[.5,.05]])fu(low,x,.01,z,[.3,.05,.3,0,.26,0,ye],[.3,.34,.04,0,.28,z>.6?.14:-.14,ye],[.05,.26,.05,0,0,0,frm]);
+ fu(low,-.1,.01,-1.65,[2.3,.5,.45,0,0,0,wh],[2.3,.04,.5,0,.5,0,wd]);fu(low,2.1,.01,.9,[.8,.7,.1,0,0,-.4,wh],[.8,.2,1.2,0,0,.2,wh],[.8,.08,.7,0,.2,.4,ck]);
+ fu(up,-2.3,Y1,-.6,[1.3,.22,1.6,0,0,0,wd],[1.25,.16,1.5,0,.2,.03,wh],[1.27,.05,.9,0,.33,.35,bl],[1.3,.6,.08,0,0,-.8,wd]);fu(up,-.1,Y1,-1.5,[1.4,.05,.55,0,.42,0,wd],[.06,.42,.4,-.6,0,0,frm],[.06,.42,.4,.6,0,0,frm]);fu(up,-.1,Y1,-.9,[.34,.05,.34,0,.26,0,ye],[.34,.36,.04,0,.28,.15,ye],[.05,.26,.05,0,0,0,frm]);
+ fu(up,2.4,Y1,.8,[.6,.12,1.4,0,.12,0,wh]);fu(up,3.1,Y1,.8,[.6,.12,1.4,0,.12,0,wh]);
+ const bulb=M({color:0xfff1c9,emissive:0xffc46b,emissiveIntensity:0});const La=[[-1.8,.95,.3,low],[.2,.95,.6,low],[2.4,.95,-.2,low],[-2,Y1+.95,.3,up],[0,Y1+.95,.2,up]].map(([x,y,z,g])=>{const b=mesh(new T.SphereGeometry(.11,16,12),bulb,g,x,y,z,0);const l=new T.PointLight(0xffa850,0,6,1.6);l.position.set(x,y,z);l.b=b;if(!small||g===low&&x<1)g.add(l);return l});
+ const shd=K.blob(19,14,'30,20,50',.35);shd.position.y=-.72;
+ return(t,w)=>{const flat=ss(.62,1.02,t),ev=ss(4.75,5.3,t);all.rotation.y=(1-ss(0,1,t))*(-.35)+(1-ss(.5,1,t))*(w*.07%6.283>3.14?0:0)+Math.sin(w*.25)*.05*(1-ss(.5,1,t))+Math.sin(w*.2)*.03*ss(5,5.5,t);
+  /* linee: prima volume, poi pianta, poi crescono con i muri */
+  slat.visible=t>2.4;const lo=1-ss(2.2,2.6,t);lm.opacity=lo;lm.color.setRGB(mix(1,.1,ss(1.1,1.4,t)),mix(1,.1,ss(1.1,1.4,t)),mix(1,.3,ss(1.1,1.4,t)));
+  for(const p of P){const k=ss(p.a,p.a+.3,t),vis=k>0,h=Math.max(.002,t<1.25?1-flat:k);p.q.visible=vis;p.q.scale.y=Math.max(.002,k);p.l.visible=lo>.01&&!p.o.nl;p.l.scale.y=h;const y=t<1.25?p.y*(1-flat):mix(0,p.y,ss(p.a-.12,p.a+.12,t));p.l.position.y=y;p.q.position.y=p.y}
+  base.visible=lawn.visible=pool.visible=t>1.12;{const k=pop(1.12,1.5,t);base.scale.set(Math.max(.01,k),Math.max(.01,k),1);lawn.scale.copy(base.scale)}pool.scale.setScalar(Math.max(.01,ss(1.5,1.7,t)));shd.visible=t>1.12;shd.material.opacity=ss(1.2,1.6,t);
+  for(let i=0;i<slat.d.length;i++){const n=slat.d.length,k=pop(2.45+i/n*.3,2.7+i/n*.3,t),f=i/n;let x,z;if(f<.27){x=u0+.04+f/.27*.92;z=1.79}else if(f<.52){x=u1-.88+(f-.27)/.25*.9;z=1.79}else{x=u1+.09;z=1.72-(f-.52)/.48*3.65}put(slat,i,x,Y1+W0/2,z,0,f<.52?0:1.571,0,[1,W0*Math.max(0,k),1],1)}
+  trees.forEach((g,i)=>{const k=pop(2.62+i*.05,3.0+i*.05,t)*(1-ss(3.4,3.7,t)*(1-ss(4.6,4.9,t)));g.visible=k>0;g.scale.setScalar(Math.max(.001,g.s*k));g.rotation.z=Math.sin(w*.8+i)*.015});
+  const op=ss(3.4,3.8,t)*(1-ss(4.6,4.95,t));up.position.y=op*2.3;rf.position.y=op*1.5;
+  F.forEach(q=>{const[x,y,z]=q.p,k=ss(3.62+q.i*.03,3.86+q.i*.03,t);q.visible=k>0;q.position.set(x,y+(1-k)*3.2,z);q.rotation.y=(1-k)*1.2});
+  const on=ss(5,5.3,t)*(calmF(w));La.forEach(l=>l.b.visible=t>3.6);bulb.emissiveIntensity=on*4;La.forEach((l,i)=>l.intensity=on*7);gls.emissiveIntensity=on*.55;gls.opacity=mix(.28,.38,on);pool.material.emissiveIntensity=on*.8;
+  K.sun.intensity=mix(2.6,.55,ev);K.sun.color.setRGB(1,mix(.95,.62,ev),mix(.88,.6,ev));S.environment&&(K.R.toneMappingExposure=mix(1.05,.62,ev))}}});
+function calmF(){return 1}
+}
+</script>
+</body></html>

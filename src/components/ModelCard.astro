@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { demoUrl, type Model3d } from '../data/models3d';
 import type { Lang } from '../i18n/ui';
-interface Props { m: Model3d; lang: Lang; eager?: boolean }
-const { m, lang, eager = false } = Astro.props;
+interface Props { m: Model3d; lang: Lang; eager?: boolean; stack?: boolean }
+const { m, lang, eager = false, stack = false } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/models/*.jpg', { eager: true });
 const imgs = [1, 2, 3, 4].map((n) => files[`../assets/models/${m.slug}-${n}.jpg`]?.default).filter(Boolean);
 const c = {
@@ -12,9 +12,9 @@ const c = {
   it: { open: 'Apri la demo', note: 'Marchio inventato.', alt: `Prima scena della demo ${m.name}` },
 }[lang];
 ---
-<a class="model reveal" href={demoUrl(m)} style={`--c:${m.color}`}>
+<a class:list={['model', 'reveal', { stack }]} href={demoUrl(m)} style={`--c:${m.color}`}>
   <div class="pics">
-    {imgs.map((im, i) => <Image src={im} alt={i ? '' : c.alt} widths={i ? [240, 480] : [480, 900, 1280]} sizes={i ? '(max-width:760px) 30vw, 280px' : '(max-width:760px) 92vw, 860px'} loading={eager ? 'eager' : 'lazy'} />)}
+    {imgs.map((im, i) => <Image src={im} alt={i ? '' : c.alt} widths={i ? [240, 480] : [480, 900, 1280]} sizes={i ? '(max-width:760px) 30vw, 280px' : '(max-width:760px) 92vw, 800px'} loading={eager ? 'eager' : 'lazy'} />)}
   </div>
   <div class="txt">
     <p class="kind">{m.kind[lang]}</p>
@@ -29,6 +29,8 @@ const c = {
   .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff}
   .pics :global(img){width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
   .pics :global(img:first-child){grid-column:1/-1}
+  .model.stack{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .stack .txt{align-content:start}
   .txt{padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:center;justify-items:start}
   .kind,.note{font-size:14px;color:var(--muted)}
   .d{color:var(--ink2)}
