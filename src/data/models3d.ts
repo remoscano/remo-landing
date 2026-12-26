@@ -11,11 +11,11 @@ export interface Model3d {
 }
 export const models: Model3d[] = [
   {
-    slug: 'notturna', name: 'Notturna', sectors: ['hotels'], color: '#b9d6ea',
+    slug: 'notturna', name: 'Notturna', sectors: ['hotels'], color: '#f0c564',
     kind: { it: 'Piccolo albergo', en: 'Small hotel' },
     text: {
-      it: 'Un giorno intero in albergo: scorrendo la camera va avanti, giù, a destra, su, a sinistra e indietro, dall’alba alla luce accesa in stanza.',
-      en: 'A whole day at the hotel: as you scroll the camera goes forward, down, right, up, left and back, from dawn to the light left on in your room.',
+      it: 'Un giorno intero in albergo: scorrendo la camera va avanti, giù, a destra, su, a sinistra e indietro, dall’alba alla notte. Poi le foto volano sulla pianta dell’albergo, si arriva dall’aeroporto alla porta e si prenota.',
+      en: 'A whole day at the hotel: as you scroll the camera goes forward, down, right, up, left and back, from dawn to night. Then the photos fly onto the hotel plan, you travel from the airport to the door, and you book.',
     },
   },
   {
