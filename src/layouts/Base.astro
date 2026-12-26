@@ -75,6 +75,7 @@ const baseLd = {
       <summary aria-label="Menu"><span></span><span></span></summary>
       <div class="sheet">
         {nav.map((k) => <a href={routes[k][lang]}>{L[k]}</a>)}
+        <a href={routes.models[lang]}>{L.models}</a>
         <a href={routes.contact[lang]}>{L.contact}</a>
         <a class="sheet-cta" href={routes.checkup[lang]}>{L.checkup} →</a>
         <a href={otherHref} hreflang={other}>{L.switchTo}</a>
@@ -94,6 +95,7 @@ const baseLd = {
       </div>
       <nav aria-label="Footer">
         {nav.map((k) => <a href={routes[k][lang]}>{L[k]}</a>)}
+        <a href={routes.models[lang]}>{L.models}</a>
         <a href={routes.contact[lang]}>{L.contact}</a>
         <a href={otherHref} hreflang={other}>{L.switchTo}</a>
       </nav>
