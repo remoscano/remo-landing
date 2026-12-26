@@ -29,7 +29,7 @@ Get chosen:
 - [Content Engine](https://www.remoscano.com/servizi/contenuti-articoli/): Articles, newsletters and short videos in your voice, at a pace you can keep. English: https://www.remoscano.com/en/services/content-engine/
 - [Short Video & Founder-led Content](https://www.remoscano.com/servizi/video-brevi-social/): Reels, TikTok and Shorts with your face and voice: ideas, hooks, scripts, editing. English: https://www.remoscano.com/en/services/short-form-video/
 - [AI Creative Assets](https://www.remoscano.com/servizi/grafiche-immagini-ai/): Product shots, graphics, banners and custom materials, made with AI in your style. English: https://www.remoscano.com/en/services/ai-creative-assets/
-- [3D websites](https://www.remoscano.com/siti-3d/): demo websites with scroll-driven 3D, using invented brands, adaptable to a real business. English: https://www.remoscano.com/en/3d-websites/
+- [3D websites](https://www.remoscano.com/siti-3d/): interactive 3D demo websites, using invented brands, adaptable to a real business. English: https://www.remoscano.com/en/3d-websites/
 
 Work less:
 - [Workflow & Tools Audit](https://www.remoscano.com/servizi/audit-processi-strumenti/): Where you lose time and clients: enquiries, tools, handoffs, and what to automate first. English: https://www.remoscano.com/en/services/workflow-tools-audit/
