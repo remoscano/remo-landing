@@ -19,6 +19,14 @@ export const models: Model3d[] = [
     },
   },
   {
+    slug: 'ferrovalle', name: 'Ferrovalle', sectors: ['manufacturing'], color: '#ff6426',
+    kind: { it: 'Azienda di produzione', en: 'Manufacturer' },
+    text: {
+      it: 'Una lamiera viene tagliata dal laser, piegata e verniciata finché diventa una sedia. Poi sono mille, con il prezzo che cambia in base alla quantità.',
+      en: 'One steel sheet is laser cut, bent and painted until it becomes a chair. Then there are a thousand, with a price that follows the quantity.',
+    },
+  },
+  {
     slug: 'bosco-tondo', name: 'Bosco Tondo', sectors: ['food-wine'], color: '#7a5419',
     kind: { it: 'Produttore alimentare', en: 'Food producer' },
     text: {
@@ -272,14 +280,6 @@ export const models: Model3d[] = [
     text: {
       it: 'Una lente a raggi X scorre sui denti e scopre quello che da fuori non si vede: una carie, una radice, un impianto.',
       en: 'An X-ray lens moves across the teeth and shows what you can’t see from outside: a cavity, a root, an implant.',
-    },
-  },
-  {
-    slug: 'ferrovalle', name: 'Ferrovalle', sectors: ['manufacturing'], color: '#ff6426',
-    kind: { it: 'Azienda di produzione', en: 'Manufacturer' },
-    text: {
-      it: 'Un riduttore si svita, gli ingranaggi girano e ogni pezzo si separa. In fondo, un calcolo vero di giri e coppia.',
-      en: 'A gearbox unscrews, the gears turn and every part comes away. Then a working speed and torque calculator.',
     },
   },
 ];
