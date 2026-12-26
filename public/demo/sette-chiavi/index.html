@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Sette Chiavi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Piccolo hotel: la chiave, la porta, il letto, la colazione e la prenotazione diretta. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/film.css">
+<style>
+@font-face{font-family:"Marcellus";font-weight:400;src:url(../lib/marcellus-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;src:url(../lib/hanken-grotesk-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;src:url(../lib/hanken-grotesk-700.woff2) format("woff2");font-display:swap}
+:root{--d:Marcellus;--ls:-.02em;--b:"Hanken Grotesk";--bg:#6e1230;--dark:#3a0719;--light:#fff1ec;--pink:#f6b7b9;--big:min(24vw,60vh);--bigm:27vw;--h:clamp(38px,4.8vw,66px);--hm:clamp(33px,9.6vw,48px)}
+#camere{background:var(--pink);color:var(--dark)}
+#rooms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:36px}
+#rooms button{display:grid;align-content:space-between;justify-items:start;height:210px;padding:16px;border-radius:200px 200px 10px 10px;padding-top:70px;background:var(--dark);color:var(--light);white-space:normal;text-align:left;line-height:1.25;font-weight:400}
+#rooms b{font:400 44px/1 var(--d)}#rooms button[aria-pressed=true]{background:#e2a63c;color:var(--dark)}
+#det{margin-top:22px;font-size:20px;max-width:56ch;min-height:3em}
+#prenota{background:var(--bg);color:var(--light)}
+#f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;align-items:end}#f label{display:grid;gap:6px;font-weight:700}
+#f input,#f select{color-scheme:dark}#f option{color:#000}
+#r{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}#tot{font-size:clamp(30px,4vw,50px)}
+#f button{background:#e2a63c;color:var(--dark)}
+@media(max-width:860px){#rooms{grid-template-columns:repeat(4,minmax(0,1fr))}#rooms button{height:150px;padding:52px 8px 12px;justify-items:center;text-align:center;font-size:13px}#rooms b{font-size:32px}#f{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><a class="logo" href="#film">Sette Chiavi</a><button id="play" type="button" aria-pressed="false">Guarda il film</button><a class="btn" href="#prenota">Prenota</a></header>
+<main>
+<section id="film" aria-label="Il film di Sette Chiavi">
+ <div id="stage">
+  <div class="big" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="cap" data-a="-1" data-b="0.6"><h1>Sette stanze, sette chiavi vere</h1><p>Niente tessere magnetiche. Scorri e prendi la tua.</p></div>
+  <div class="cap r" data-a="1.0" data-b="1.5"><h2>Gira due volte</h2><p>La porta è di noce, del 1931. Fa un rumore che gli ospiti ricordano.</p></div>
+  <div class="cap" data-a="2.5" data-b="3.32"><h2>Il letto si rifà ogni mattina</h2><p>Lino lavato, due cuscini a testa, una coperta di lana per chi dorme con la finestra aperta.</p></div>
+  <div class="cap r" data-a="3.75" data-b="4.5"><h2>La colazione aspetta te</h2><p>Dalle sette e mezza a mezzogiorno. I cornetti escono dal forno alle otto.</p></div>
+  <div class="cap" data-a="5.3" data-b="9"><h2>Suona, siamo qui</h2><p>Se prenoti dal sito parli con noi, non con un portale.</p><a class="btn" href="#prenota">Controlla le date</a></div>
+  <nav id="dots" aria-label="Scene"></nav>
+  <p id="note">Marchio inventato. <a href="/siti-3d/">Un modello di Remo Scano</a></p>
+ </div>
+</section>
+<section id="camere" class="band" data-ui="d"><h2>Scegli la chiave</h2><div id="rooms"></div><p id="det" aria-live="polite"></p></section>
+<section id="prenota" class="band" data-ui="l"><h2>Quando arrivi?</h2><form id="f"><label for="da">Arrivo<input id="da" type="date" required></label><label for="nt">Notti<select id="nt"></select></label><label for="st">Stanza<select id="st"></select></label><div id="r"><span id="tot" class="d" aria-live="polite"></span><button>Chiedi disponibilità</button></div></form><p class="msg" id="msg" role="status"></p></section>
+</main>
+<footer class="band" data-ui="l"><span class="logo">Sette Chiavi</span><p>Concept dimostrativo: hotel, stanze e prezzi sono inventati. Nessuna prenotazione è possibile. <a href="/siti-3d/">Torna ai modelli di Remo Scano</a></p></footer>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/film.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),RR=[['Singola','Una finestra sul cortile e una scrivania. La più silenziosa.',85],['Cortile','Letto matrimoniale, pavimento di graniglia, doccia grande.',115],['Angolo','Due finestre e la luce del mattino.',125],['Libreria','Una parete di romanzi lasciati dagli ospiti.',130],['Famiglia','Un matrimoniale e due letti piccoli, con una porta in mezzo.',165],['Vasca','La vasca è in camera, sotto la finestra.',170],['Terrazza','Ultimo piano, due sedie fuori e nessuno di fronte.',195]];let s0=5;
+$('#rooms').innerHTML=RR.map((r,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b>${r[0]}</button>`).join('');$('#st').innerHTML=RR.map((r,i)=>`<option value="${i}">${i+1}, ${r[0]}</option>`).join('');$('#nt').innerHTML=Array.from({length:14},(_,i)=>`<option>${i+1}</option>`).join('');$('#nt').value=2;
+const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,d=new Date();$('#da').min=iso(d);d.setDate(d.getDate()+14);$('#da').value=iso(d);
+const up=()=>{document.querySelectorAll('#rooms button').forEach((b,i)=>b.setAttribute('aria-pressed',i===s0));$('#det').textContent=`${RR[s0][1]} ${RR[s0][2]} € a notte, colazione compresa.`;$('#st').value=s0;$('#tot').textContent=`Totale ${RR[s0][2]*$('#nt').value} €`;$('#msg').textContent=''};
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s0=+b.dataset.i;up()}});$('#f').addEventListener('input',()=>{s0=+$('#st').value;up()});$('#f').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='Questa è una demo: la richiesta non è stata inviata.'});up();
+
+const BU=[110,18,48],PK=[246,183,185],BL=[28,58,92],GO=[226,166,60];
+Film({end:6.05,scenes:[['La chiave',0],['La porta',1.3],['Il letto',3],['La colazione',4.2],['La reception',6]],
+ bg:[[0,BU],[1.93,BU],[1.94,PK],[3.32,PK],[3.6,BL],[4.55,BL],[4.9,GO]],light:[[-1,1.68],[3.46,4.74]],
+ words:[[-1,.95,'Sette<br>Chiavi','#82203f'],[2.1,3.4,'dormi','#fbd0d0'],[3.6,4.65,'alle otto','#27507c'],[4.9,9,'din','#efbd5f']],
+ side:[[0,1],[.6,1],[.95,-1],[1.5,-1],[1.75,0],[2,0],[2.4,1],[3.25,1],[3.7,-1],[4.5,-1],[5.1,1]],shift:.19,
+ cam:[[0,[0,.2,9.2],[0,0,0]],[.7,[1.2,.4,8.4],[0,0,0]],[1.1,[2.6,.6,8.2],[.1,0,0]],[1.45,[1.6,.3,7.6],[0,0,0]],[1.93,[0,.35,-.7],[0,.35,-4],0],[1.94,[-5,4.4,9.5],[0,.2,0]],[3.3,[3.6,3.4,9.2],[0,.3,0]],[3.4,[3.6,4.6,8.6],[0,.2,0]],[3.6,[-2,5.2,7.6],[0,.1,0]],[4.6,[2.4,3.8,7.4],[0,.2,0]],[4.85,[0,1.6,8.4],[0,.3,0]],[6,[1,2.1,8],[0,.3,0]]],
+ far:1.38,desk:1.06,shadow:5,sun:[-4,7,6],exposure:1.05,ambient:[.34,.3,.32],panels:[[-6,3,4,2,9,11],[6,2,3,1.2,8,8,0xffe0c0],[0,8,0,8,3,8],[2,1,-7,8,2,3],[0,-6,0,12,12,.3,0x8a5050],[0,.5,9,8,.8,3]],
+ build(K){const{T,S,M,mesh,grp,inst,put,ss,mix,pop,rnd,lathe,box,rbox,sdf,smin,tex,small}=K,PI=Math.PI,H=Math.hypot;
+ const brass=M({color:0xe0a640,metalness:1,roughness:.22}),old=M({color:0xb87d2c,metalness:1,roughness:.36});
+ const tube=(pts,r,m,p,n=60,c)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)),!!c),n,r,14,!!c),m,p);
+ /* chiave: asse x, testa a sinistra */
+ const kP=grp(),k0=grp(kP);mesh(lathe([[0,-1.7],[.1,-1.7],[.13,-1.66],[.13,1.0],[.2,1.03],[.23,1.1],[.2,1.17],[.15,1.2],[.15,1.32],[.24,1.36],[.27,1.45],[.24,1.54],[.12,1.58],[0,1.58]],40),brass,k0).rotation.z=PI/2;
+ for(const a of[0,1,2]){const q=PI+(a-1)*1.15,m=mesh(new T.TorusGeometry(.42,.095,18,56),brass,k0,-2.12+Math.cos(q)*.42+(a===1?-.02:.12),Math.sin(q)*.62,0);m.scale.y=1.02}mesh(new T.SphereGeometry(.13,20,14),brass,k0,-1.72,0,0);
+ for(const[x,h,w]of[[1.12,.62,.16],[1.33,.42,.14],[1.52,.66,.17]])mesh(rbox(w,h,.13,.02),brass,k0,x,-h/2-.05,0);mesh(rbox(.56,.16,.13,.02),brass,k0,1.33,-.18,0);
+ const tag=grp(k0),leaT=tex(512,1024,(c,w,h)=>{c.fillStyle='#f6b7b9';c.fillRect(0,0,w,h);c.strokeStyle='#6e1230';c.lineWidth=7;c.setLineDash([22,16]);c.strokeRect(38,38,w-76,h-76);c.setLineDash([]);c.fillStyle='#6e1230';c.textAlign='center';c.font='400 430px Marcellus,serif';c.fillText('7',w/2,h*.66);c.font='400 60px Marcellus,serif';c.fillText('Sette Chiavi',w/2,h*.82)});
+ const tg=rbox(.95,1.75,.09,.16);{const p=tg.attributes.position,u=tg.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/.95+.5,p.getY(i)/1.75+.5)}
+ const tm=mesh(tg,M({map:leaT,roughness:.55,clearcoat:.15}),tag,0,-1.9,0);mesh(new T.TorusGeometry(.1,.028,12,30),brass,tag,0,-1.18,.03);tube([[0,-1.16,.06],[-.1,-.7,.1],[-.04,-.1,.1],[.08,.1,0],[.1,-.4,-.08],[.04,-1.16,0]],.022,M({color:0xf6b7b9,roughness:.8}),tag,60);tag.position.set(-2.5,-.45,0);
+
+ /* porta */
+ const dr=grp(),wT=tex(1024,1024,(c,w,h)=>{c.fillStyle='#4a2114';c.fillRect(0,0,w,h);for(let i=0;i<360;i++){const x=rnd()*w,a=rnd()*26;c.strokeStyle=rnd()<.6?'#2b0f08':'#82442a';c.globalAlpha=.1+rnd()*.3;c.lineWidth=1+rnd()*3;c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+a,h*.3,x-a,h*.6,x+a*.3,h);c.stroke()}c.globalAlpha=1}),wal=M({map:wT,roughness:.32,clearcoat:.7,clearcoatRoughness:.15});
+ const inn=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:new T.Color(246/255,183/255,185/255).convertSRGBToLinear(),toneMapped:false}));
+ const hole=new T.Shape([[-1.5,-3.2],[1.5,-3.2],[1.5,3],[-1.5,3]].map(q=>new T.Vector2(...q)));const light=new T.Mesh(new T.ShapeGeometry(hole),inn.material);light.position.z=-.36;dr.add(light);
+ for(const s of[1,-1]){mesh(rbox(.42,6.7,.5,.06),wal,dr,s*1.7,-.05,-.15)}mesh(rbox(4.1,.5,.56,.06),wal,dr,0,3.2,-.15);mesh(rbox(4.5,.16,.7,.04),wal,dr,0,3.5,-.12);
+ const leaf=grp(dr);leaf.position.set(-1.48,0,0);const L=grp(leaf);L.position.x=1.48;mesh(box(2.94,6.1,.2),wal,L,0,-.1,-.12);for(const[y,h]of[[1.55,2.4],[-1.75,2.1]])for(const x of[-.7,.7]){mesh(rbox(1.06,h,.1,.05),wal,L,x,y,.0);mesh(rbox(.82,h-.24,.12,.05),wal,L,x,y,.04)}
+ const pl=mesh(rbox(.44,1.25,.06,.12),brass,L,1.18,-.05,.02);mesh(new T.CylinderGeometry(.075,.075,.08,24),M({color:0x1a0508,roughness:.6}),L,1.18,-.25,.05).rotation.x=PI/2;const kn=grp(L);kn.position.set(1.18,.28,.1);mesh(lathe([[0,.42],[.13,.4],[.19,.32],[.17,.22],[.07,.16],[.06,0]],36),brass,kn).rotation.x=PI/2;{const n=tex(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#e2a63c';c.font='400 230px Marcellus,serif';c.textAlign='center';c.fillText('7',w/2,h*.82)});mesh(new T.PlaneGeometry(.7,.7),M({map:n,transparent:true,metalness:.8,roughness:.3}),L,0,2.05,.115,0).visible=false;const pt=mesh(new T.CylinderGeometry(.3,.3,.05,40),brass,L,0,2.86-.1,.0);pt.rotation.x=PI/2;pt.visible=false}
+
+ /* letto */
+ const bed=grp(),soft=(a,b,c,r,w,n=small?34:52)=>sdf((x,y,z)=>{const X=Math.max(Math.abs(x)-a+r,0),Y=Math.max(Math.abs(y)-b+r,0),Z=Math.max(Math.abs(z)-c+r,0);return H(X,Y,Z)-r+w*(Math.sin(x*3.1+z*1.7)*Math.sin(z*2.6-x*.8)+.5*Math.sin(x*6.3-z*4.1))},[-a-.15,-b-.15,-c-.15],[a+.15,b+.15,c+.15],n);
+ const cushion=(a,b,h)=>{const n=30,P=[],I=[];for(const s of[1,-1]){const o=P.length/3;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const u=i/n*2-1,v=j/n*2-1,e=Math.pow(Math.max(0,(1-u**4)*(1-v**4)),.42),k=1-.09*(1-Math.abs(u*v))*(u*u+v*v)*.8;P.push(u*a*k,s*h*e+.02*Math.sin(u*7+v*3)*e,v*b*k)}for(let i=0;i<n;i++)for(let j=0;j<n;j++){const q=o+i*(n+1)+j;s>0?I.push(q,q+1,q+n+1,q+1,q+n+2,q+n+1):I.push(q,q+n+1,q+1,q+1,q+n+1,q+n+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g};
+ const lin=M({color:0xfff6f0,roughness:.85,sheen:1,sheenColor:0xffffff,sheenRoughness:.5}),vel=M({color:0x7d1537,roughness:.7,sheen:1,sheenColor:0x8a2a48,sheenRoughness:.4}),wool=M({color:0x1f4a73,roughness:.95,sheen:.4,sheenColor:0x3f6f9c}),gold=M({color:0xe2a63c,roughness:.75,sheen:1,sheenColor:0xffe2a0});
+ const lay=[];const pc=(o,y,a,r=0)=>{o.y0=y;o.a=a;o.r=r;lay.push(o);return o};
+ {const f=grp(bed);mesh(rbox(3.5,.34,4.6,.1),wal,f,0,-.95,0);for(const x of[-1.6,1.6])for(const z of[-2.1,2.1])mesh(new T.CylinderGeometry(.09,.06,.36,16),brass,f,x,-1.28,z);pc(f,0,2.02);
+  const hb=grp(bed);const hs=new T.Shape();hs.moveTo(-1.85,0);hs.lineTo(1.85,0);hs.lineTo(1.85,1.5);hs.absarc(0,1.5,1.85,0,PI,false);const hg=new T.ExtrudeGeometry(hs,{depth:.2,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:5,curveSegments:40});hg.scale(1,.72,1);mesh(hg,vel,hb,0,-1.1,-2.55);for(let i=0;i<7;i++){const x=(i-3)*.52;const g=mesh(rbox(.022,2.1-Math.abs(i-3)*.17,.03,.01),old,hb,x,-.05-Math.abs(i-3)*.08,-2.27)}pc(hb,0,2.12);
+  pc(mesh(soft(1.7,.26,2.2,.2,.006),lin,bed),-.56,2.24);pc(mesh(soft(1.84,.33,1.66,.2,.022),lin,bed,0,0,.66),-.42,2.42);pc(mesh(soft(1.88,.36,.3,.16,.012),vel,bed,0,0,-.72),-.42,2.58);pc(mesh(soft(1.92,.38,.62,.19,.016),vel,bed,0,0,1.55),-.42,2.7);pc(mesh(soft(1.95,.39,.26,.15,.012),wool,bed,0,0,1.5),-.41,2.8);
+  const c1=cushion(.78,.52,.24),c2=cushion(.44,.44,.2);[[-.86,-1.55,.02,lin,c1,.5],[.86,-1.55,.02,lin,c1,.5],[-.8,-1.2,.14,lin,c1,.62],[.8,-1.2,.14,lin,c1,.62],[0,-.86,.2,gold,c2,.72]].forEach(([x,z,y,m,g,rx],i)=>{const q=mesh(g,m,bed,x,0,z);pc(q,y,2.86+i*.06,rx)})}
+ const sb=K.blob(8,8,'120,30,50',.4);sb.position.y=-1.46;
+
+ /* colazione */
+ const tr=grp(),por=M({color:0xfffaf4,roughness:.18,clearcoat:1,clearcoatRoughness:.05,side:2}),cru=M({color:0xc9762b,roughness:.5,clearcoat:.25});
+ const bk=[],bi=(o,x,y,z,a)=>{o.p=[x,y,z];o.a=a;bk.push(o);return o};
+ {const t=grp(tr);mesh(lathe([[0,-.06],[2.35,-.06],[2.5,.02],[2.55,.14],[2.49,.15],[2.42,.05],[2.3,.0],[0,0]],96),brass,t);bi(t,0,-.5,0,3.42);
+  const cup=grp(tr);mesh(lathe([[0,.02],[.45,.02],[.8,.09],[.82,.13],[.45,.07],[0,.07]],64),por,cup).castShadow=false;mesh(lathe([[0,.08],[.25,.08],[.28,.13],[.42,.3],[.5,.55],[.52,.72],[.49,.72],[.46,.55],[.38,.32],[.22,.17],[0,.16]],64),por,cup);mesh(new T.TorusGeometry(.17,.045,14,34,4.2),por,cup,.56,.46,0).rotation.z=-2.1;const cof=mesh(new T.CircleGeometry(.475,48),M({color:0x3a1708,roughness:.12,clearcoat:1}),cup,0,.6,0);cof.rotation.x=-PI/2;const cr=mesh(new T.RingGeometry(.36,.475,48),M({color:0xc08748,roughness:.5}),cup,0,.603,0);cr.rotation.x=-PI/2;bi(cup,-.95,-.5,.75,3.56);
+  const pt=grp(tr);mesh(lathe([[0,.02],[.7,.02],[1.12,.12],[1.14,.16],[.7,.07],[0,.07]],72),por,pt).castShadow=false;const cg=sdf((x,y,z)=>{let d=9;for(let i=0;i<=10;i++){const u=i/5-1,a=u*1.18,r=.1+.27*Math.pow(Math.cos(u*1.25),1.2);d=smin(d,H(x-Math.sin(a)*.72,(y-r*.85)*1.05,z+Math.cos(a)*.62-.38)-r,.05)}return d+.006*Math.sin(x*60+z*30)},[-1.1,-.15,-.65],[1.1,.85,.75],small?46:72);const c1=mesh(cg,cru,pt,-.12,.08,.1);c1.scale.setScalar(.85);const c2=mesh(cg,cru,pt,.1,.38,-.06);c2.scale.setScalar(.78);c2.rotation.set(-.35,2.4,.12);bi(pt,.85,-.5,.35,3.68);
+  const ju=grp(tr);mesh(lathe([[0,.02],[.27,.02],[.3,.06],[.36,1.0],[.345,1.0],[.285,.08],[0,.07]],48),M({color:0xffffff,transparent:true,opacity:.13,roughness:.03,clearcoat:1,envMapIntensity:2,depthWrite:false}),ju,0,0,0,0);mesh(lathe([[0,.08],[.275,.08],[.325,.78],[0,.78]],48),M({color:0xf26a05,roughness:.2,clearcoat:.6}),ju);bi(ju,-.35,-.5,-1.15,3.78);
+  const eg=grp(tr);mesh(lathe([[0,.02],[.26,.02],[.27,.05],[.1,.14],[.1,.22],[.3,.4],[.32,.52],[.29,.52],[.0,.3]],48),por,eg);const e=mesh(new T.SphereGeometry(.27,32,24),M({color:0xe9b58c,roughness:.55}),eg,0,.64,0);e.scale.y=1.28;bi(eg,.95,-.5,-1.1,3.88)}
+ const stm=Array.from({length:3},(_,i)=>{const m=new T.Mesh(new T.PlaneGeometry(.5,1.6,1,1),new T.MeshBasicMaterial({map:tex(128,256,(c,w,h)=>{c.clearRect(0,0,w,h);for(let y=0;y<h;y+=2){const v=y/h,a=Math.sin(v*PI)*.32,x=w/2+Math.sin(v*7+i*2)*22;const g=c.createRadialGradient(x,y,0,x,y,26);g.addColorStop(0,`rgba(255,255,255,${a*.2})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,y-26,w,52)}}),transparent:true,depthWrite:false,toneMapped:false,side:2}));tr.add(m);return m});
+
+ /* campanello */
+ const be=grp(),dome=grp(be);mesh(lathe([...Array.from({length:41},(_,i)=>{const a=(1-i/40)*PI/2;return[1.36*Math.cos(a)+(i>34?(i-34)**2*.0022:0),.1+1.2*Math.sin(a)]}),[1.43,.05],[1.36,.04]].reverse(),110),brass,dome);mesh(lathe([[0,-.42],[1.62,-.42],[1.7,-.36],[1.7,-.24],[1.6,-.16],[1.5,-.1],[1.3,-.06],[0,-.06]],96),M({color:0x3a0719,roughness:.25,clearcoat:1}),be);mesh(new T.CylinderGeometry(.1,.1,.5,20),old,be,0,.1,0);const but=mesh(lathe([[0,0],[.1,0],[.1,.16],[.2,.2],[.24,.28],[.2,.36],[0,.4]],36),brass,be,0,1.28,0);
+ const rings=Array.from({length:4},()=>{const m=new T.Mesh(new T.TorusGeometry(1,.012,8,110),new T.MeshBasicMaterial({color:0x6e1230,transparent:true,toneMapped:false}));m.rotation.x=PI/2;S.add(m);return m});
+ const V=new T.Vector3;
+ return(t,w)=>{const s0=t<1.94,s1=t>=1.94&&t<3.42,s2=t>=3.36&&t<4.86,s3=t>=4.72;
+  const goD=ss(.72,1.05,t),op=ss(1.46,1.9,t);kP.visible=s0&&t<1.6;dr.visible=s0&&t>.6;
+  if(s0){dr.position.set(-.1,mix(-9,.1,goD)*1,0);leaf.rotation.y=op*-1.75;
+   const near=ss(.8,1.12,t),tn=ss(1.14,1.4,t);/* verso la serratura */const tx=1.08,ty=-.15,tz=1.72-.0;kP.position.set(mix(.35,tx,near),mix(.35,ty,near)+Math.sin(w)*.05*(1-near),mix(0,mix(3.1,tz,ss(1.02,1.16,t)),near));
+   kP.rotation.set(0,mix(-.35+Math.sin(w*.6)*.18,PI/2,near),mix(-.35,0,near));k0.rotation.x=tn*PI*2;tag.rotation.z=mix(.35,0,near)+Math.sin(w*1.3)*.06;tag.rotation.y=0;tag.visible=true;tag.scale.setScalar(1);tag.rotation.x=-tn*PI*2;kP.visible=t<1.5}
+  bed.visible=sb.visible=s1;if(s1){bed.rotation.y=mix(-.2,.1,ss(2,3.4,t));const ex=ss(3.24,3.42,t);bed.position.y=.35-ex*9;sb.material.opacity=ss(2.05,2.3,t)*(1-ex);for(const o of lay){const k=ss(o.a-.06,o.a+.22,t);o.visible=k>0;o.position.y=o.y0+(1-k)*4.6;o.rotation.x=o.r*1+(1-k)*(o.r?1.2:.12);o.rotation.z=(1-k)*.12;const q=Math.sin(Math.min(1,Math.max(0,(t-o.a-.16)/.16))*PI)*.06;o.scale.y=1-q}}
+  tr.visible=s2;if(s2){tr.rotation.y=mix(-.5,.5,ss(3.4,4.8,t));tr.position.y=-ss(4.62,4.86,t)*7;for(const o of bk){const k=ss(o.a-.08,o.a+.16,t),[x,y,z]=o.p;o.visible=k>0;o.position.set(x,y+(1-k)*4,z);o.rotation.set((1-k)*.5,(1-k)*2,0)}stm.forEach((m,i)=>{const k=((w*.25+i/3+t)%1+1)%1;m.position.set(-.95+(i-1)*.12,.75+k*.8,.75);m.quaternion.copy(K.C.quaternion);m.rotation.y-=tr.rotation.y;m.material.opacity=Math.sin(k*PI)*ss(3.75,3.95,t)})}
+  be.visible=s3;if(s3){const a=ss(4.74,5.05,t);be.position.y=mix(5,-.55,a);be.rotation.y=w*.1;const hit=Math.pow(Math.max(0,Math.sin(w*1.6+t*5)),14);but.position.y=1.28-hit*.16;dome.rotation.z=hit*.015*Math.sin(w*70);rings.forEach((m,i)=>{const k=((w*.35+i/4+t*.6)%1+1)%1;m.visible=a>.98;m.position.set(0,-.1+k*1.4,0);m.scale.setScalar(1.6+k*1.1);m.material.opacity=(1-k)*.5*Math.min(1,k*6)})}else rings.forEach(m=>m.visible=false)}}});
+}
+</script>
+</body></html>

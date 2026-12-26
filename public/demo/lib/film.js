@@ -45,6 +45,8 @@ const K={T,S,C,R,sun,small,calm,ss,mix,key,pop,rnd,smin,sdf,clear:0,side:0,port:
  mesh(g,m,p,x=0,y=0,z=0,sh=1){const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=!!sh;q.position.set(x,y,z);p&&p.add(q);return q},
  grp(p){const g=new T.Group();(p||S).add(g);return g},
  lathe:(p,n=72,a=0,l=Math.PI*2)=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n,a,l),
+ /* come lathe, ma con profilo ammorbidito */
+ slathe:(p,n=72,k=60)=>new T.LatheGeometry(new T.SplineCurve(p.map(q=>new T.Vector2(q[0],q[1]))).getPoints(k).map(v=>(v.x=Math.max(0,v.x),v)),n),
  box:(x,y,z)=>new T.BoxGeometry(x,y,z),
  rbox(x,y,z,r=.05){const s=new T.Shape(),a=x/2-r,b=y/2-r;s.absarc(a,b,r,0,Math.PI/2);s.absarc(-a,b,r,Math.PI/2,Math.PI);s.absarc(-a,-b,r,Math.PI,Math.PI*1.5);s.absarc(a,-b,r,Math.PI*1.5,Math.PI*2);const q=Math.min(r,z/2)*.6,g=new T.ExtrudeGeometry(s,{depth:z-2*q,bevelSize:0,bevelThickness:q,bevelOffset:0,bevelSegments:1,curveSegments:5});g.translate(0,0,-z/2+q);return g},
  inst(g,m,n,p){const q=new T.InstancedMesh(g,m,n);q.frustumCulled=false;q.castShadow=q.receiveShadow=true;(p||S).add(q);q.d=Array.from({length:n},()=>[rnd(),rnd(),rnd(),rnd(),rnd()]);return q},

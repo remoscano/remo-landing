@@ -11,19 +11,27 @@ export interface Model3d {
 }
 export const models: Model3d[] = [
   {
+    slug: 'lucciola', name: 'Lucciola', sectors: ['authors'], color: '#17393b',
+    kind: { it: 'Casa editrice', en: 'Publishing house' },
+    text: {
+      it: 'Una libreria al buio e la lampada in mano a te. Trascini lungo lo scaffale, tiri fuori un libro, lo apri e leggi l’inizio.',
+      en: 'A dark bookshelf, and you hold the lamp. Drag along the shelf, pull out a book, open it and read the first lines.',
+    },
+  },
+  {
+    slug: 'portatutto', name: 'Portatutto', sectors: ['car-rental'], color: '#2a2278',
+    kind: { it: 'Noleggio furgoni', en: 'Van rental' },
+    text: {
+      it: 'Il sito è una città e tu guidi il furgone. A ogni fermata carichi un mobile e trovi un’informazione: mezzi, prezzi, documenti, prenotazione.',
+      en: 'The site is a town and you drive the van. At every stop you load a piece of furniture and find what you need: vans, prices, documents, booking.',
+    },
+  },
+  {
     slug: 'bosco-tondo', name: 'Bosco Tondo', sectors: ['food-wine'], color: '#f5b52e',
     kind: { it: 'Produttore alimentare', en: 'Food producer' },
     text: {
       it: 'Una crema di nocciole e cacao. Il vasetto si svita, entri nella crema, la nocciola si apre e tutto finisce sul pane. In fondo, ricetta e ordine.',
       en: 'A hazelnut and cocoa spread. The jar unscrews, you dive into the cream, the nut cracks open and it all lands on bread. Then the recipe and the order form.',
-    },
-  },
-  {
-    slug: 'cala-mirta', name: 'Cala Mirta', sectors: ['tours'], color: '#7fd3dc',
-    kind: { it: 'Escursioni in barca', en: 'Boat trips' },
-    text: {
-      it: 'Un gozzo a vela latina prende il largo, l’ancora scende tra i pesci e si arriva in una caletta. In fondo, la giornata ora per ora e la prenotazione.',
-      en: 'A lateen-sail boat heads out, the anchor drops among the fish and you reach a hidden cove. Then the day hour by hour and the booking form.',
     },
   },
   {
