@@ -14,8 +14,8 @@ export const models: Model3d[] = [
     slug: 'notturna', name: 'Notturna', sectors: ['hotels'], color: '#f0c564',
     kind: { it: 'Piccolo albergo', en: 'Small hotel' },
     text: {
-      it: 'Un giorno intero in albergo: scorrendo la camera va avanti, giù, a destra, su, a sinistra e indietro, dall’alba alla notte. Poi le foto volano sulla pianta dell’albergo, si arriva dall’aeroporto alla porta e si prenota.',
-      en: 'A whole day at the hotel: as you scroll the camera goes forward, down, right, up, left and back, from dawn to night. Then the photos fly onto the hotel plan, you travel from the airport to the door, and you book.',
+      it: 'Un giorno intero in albergo: scorrendo la camera va avanti, giù, a destra, su, a sinistra e indietro, dall’alba alla notte. Poi le foto a tutto schermo, la pianta che si apre piano per piano, la strada dall’aeroporto alla porta e la prenotazione.',
+      en: 'A whole day at the hotel: as you scroll the camera goes forward, down, right, up, left and back, from dawn to night. Then full-screen photos, a plan that opens floor by floor, the road from the airport to the door, and booking.',
     },
   },
   {
