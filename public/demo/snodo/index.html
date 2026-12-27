@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Snodo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Fisioterapia: un manichino di legno fa gli esercizi mentre scorri. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/bricolage-grotesque-700.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/figtree-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/figtree-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Un corpo solo, su un palco vuoto. Lo scroll gli fa fare gli esercizi. */
+body{--bg:#f4c6d0;--fg:#3b0f1e;--ac:#3b0f1e;--on:#fff;--r:14px}
+section{min-height:150vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:max(20px,6vw);top:50%;transform:translateY(-50%);width:min(430px,38vw)}
+section:nth-child(even) .w{left:auto;right:max(20px,6vw)}h2{font-size:clamp(38px,5vw,74px);letter-spacing:-.04em;margin-bottom:16px}.w p{font-size:19px}.w .b{margin-top:14px}
+@media(max-width:760px){.w,section:nth-child(even) .w{left:20px;right:20px;width:auto;top:auto;bottom:24px;transform:none}h2{font-size:36px;margin-bottom:8px}.w p{font-size:17px}.w .cr{font-size:13px;margin-top:10px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Snodo</b><button class="b" data-go="-1">Prima visita</button></header>
+<main>
+<section><div class="w"><h2>Dove ti fa male?</h2><p>Quasi sempre alla schiena, quasi mai per colpa della schiena. Scorri, lo mettiamo in moto.</p></div></section>
+<section><div class="w"><h2>Giù piano, poi su</h2><p>La prima seduta dura un’ora: ti guardiamo camminare, piegarti e sederti. Poi si decide insieme.</p></div></section>
+<section><div class="w"><h2>Le spalle non sono orecchie</h2><p>Terapia manuale 55 €, onde d’urto 45 €. Quattro sedute, di solito bastano. Se non bastano te lo diciamo.</p></div></section>
+<section><div class="w"><h2>Ginocchia come nuove, quasi</h2><p>Dopo un intervento si ricomincia qui: palestra, elastici e molta pazienza, soprattutto nostra.</p></div></section>
+<section><div class="w"><h2>E poi si corre</h2><p>Viale dei Tigli 9, lunedì–venerdì 8–20.</p><form style="margin-top:12px"><label>Il tuo telefono<input type="tel" required></label><button class="b" style="margin:0">Chiamatemi voi</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xf4c6d0,fog:[16,34],fov:26,fovM:36,exp:1.12});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp}=K,P=Math.PI;
+K.env([.62,.5,.52],[[-6,6,4,5,7,4.4,3.9,3.6],[7,3,-2,3,6,1.4,.6,.7]]);const hm=K.hemi(0xffffff,0xd98a9a,.7);K.sun(0xfff0e0,3,-5,9,6,6);
+const fl=mesh(new T.PlaneGeometry(80,80),mat(0xf4c6d0,.95));fl.rotation.x=-P/2;const disc=mesh(K.cyl(2.3,2.35,.16,80),mat(0xd8405e,.6),S,0,.08,0);
+const wd=K.tex(256,512,(g,w,h)=>{g.fillStyle='#e2b078';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.strokeStyle=`rgba(130,75,30,${K.rnd(.06,.26)})`;g.lineWidth=K.rnd(.6,3);const x=K.rnd(w);g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+K.rnd(-26,26),h*.3,x+K.rnd(-26,26),h*.7,x+K.rnd(-10,10),h);g.stroke()}});const W=mat(0xffffff,.42,0,{map:wd}),J=[];const jm=()=>{const m=mat(0x8a5028,.4,0,{emissive:0xff2a1a,emissiveIntensity:0});J.push(m);return m};
+const part=(pr,p,y=0)=>mesh(K.lathe(pr,40),W,p,0,y,0);
+/* bacino -> tronco (3 vertebre) -> collo -> testa ; anche, ginocchia, caviglie ; spalle, gomiti */
+const root=grp(),hip=grp(root),jt={};const pel=part([[.001,-.3],[.3,-.26],[.44,-.02],[.36,.16],[.001,.2]],hip);pel.scale.z=.72;const mb=jm();let p=grp(hip,0,.24,0);jt.s1=p;mesh(K.ball(.2),mb,p);const b1=part([[.001,.06],[.28,.1],[.33,.26],[.27,.4],[.001,.44]],p);b1.scale.z=.74;p=grp(p,0,.5,0);jt.s2=p;mesh(K.ball(.19),mb,p);const ch=part([[.001,.04],[.3,.1],[.5,.44],[.55,.74],[.4,.94],[.14,1.02],[.001,1.03]],p);ch.scale.z=.64;const mn=jm();const nk=grp(p,0,1.08,0);jt.n=nk;mesh(K.ball(.13),mn,nk);mesh(K.cyl(.09,.1,.2),W,nk,0,.1,0);const hd=part([[.001,.0],[.2,.04],[.3,.3],[.31,.5],[.2,.74],[.001,.8]],nk,.14);hd.scale.z=1.1;
+const ms=jm(),me=jm(),mk2=jm(),mh=jm();for(const s of[-1,1]){const k=s<0?'l':'r';const a=grp(p,s*.64,.8,0);jt[k+'a']=a;mesh(K.ball(.17),ms,a);part([[.001,-.08],[.13,-.14],[.155,-.4],[.1,-.74],[.001,-.78]],a);const e=grp(a,0,-.84,0);jt[k+'e']=e;mesh(K.ball(.115),me,e);part([[.001,-.06],[.105,-.12],[.12,-.32],[.075,-.68],[.001,-.72]],e);const hn=part([[.001,.0],[.08,-.04],[.11,-.2],[.05,-.38],[.001,-.4]],e,-.74);hn.scale.z=.5;
+ const l=grp(hip,s*.25,-.2,0);jt[k+'h']=l;mesh(K.ball(.19),mh,l);part([[.001,-.1],[.18,-.18],[.22,-.45],[.13,-1.0],[.001,-1.04]],l);const n=grp(l,0,-1.12,0);jt[k+'k']=n;mesh(K.ball(.14),mk2,n);part([[.001,-.08],[.12,-.14],[.155,-.4],[.08,-.98],[.001,-1.02]],n);const f=grp(n,0,-1.08,0);jt[k+'f']=f;mesh(K.ball(.095),me,f);const ft=mesh(K.rb(.24,.15,.56,.1),W,f,0,-.17,.14)}
+/* pose: [ruota x, z] in radianti */
+const Z=[0,0],po={dolo:{s1:[.42,.0],s2:[.34,0],n:[.3,.1],la:[-.35,-.12],le:[-1.5,0],ra:[.55,.55],re:[-1.7,-.0],lh:[-.28,-.02],rh:[-.18,.04],lk:[.42,0],rk:[.3,0]},giu:{s1:[.85,0],s2:[.72,0],n:[.45,0],la:[-1.35,-.05],ra:[-1.35,.05],le:[-.1,0],re:[-.1,0],lh:[-.62,-.05],rh:[-.62,.05],lk:[.1,0],rk:[.1,0]},su:{s1:[-.12,0],s2:[-.2,0],n:[-.3,0],la:[-.1,-2.75],ra:[-.1,2.75],le:[0,-.15],re:[0,.15],lh:[0,-.12],rh:[0,.12],lk:[0,0],rk:[0,0]},tira:{s1:[0,.42],s2:[0,.36],n:[0,.2],la:[0,-.35],le:[-.6,0],ra:[-.0,2.75],re:[0,.5],lh:[0,-.32],rh:[0,.32],lk:[0,0],rk:[0,0]},squat:{s1:[.38,0],s2:[.12,0],n:[-.25,0],la:[-1.55,-.05],ra:[-1.55,.05],le:[-.05,0],re:[-.05,0],lh:[-1.6,-.24],rh:[-1.6,.24],lk:[1.75,0],rk:[1.75,0]},aff:{s1:[.02,0],s2:[-.06,0],n:[0,0],la:[-2.9,-.1],ra:[-2.9,.1],le:[0,0],re:[0,0],lh:[-1.35,0],rh:[.55,0],lk:[1.35,0],rk:[.62,0]}};
+const seq=[[0,'dolo'],[.45,'dolo'],[.95,'giu'],[1.35,'giu'],[1.75,'su'],[2.1,'tira'],[2.45,'tira'],[2.8,'su'],[3.05,'squat'],[3.3,'squat'],[3.55,'aff'],[3.75,'aff'],[4,'run']];
+const run=w=>{const a=w*7,s=Math.sin(a),c=Math.cos(a);return{s1:[.16,0],s2:[.08,0],n:[-.1,0],la:[s*.95,-.12],ra:[-s*.95,.12],le:[-1.55,0],re:[-1.55,0],lh:[-s*.95-.22,0],rh:[s*.95-.22,0],lk:[.35+Math.max(0,-c)*1.35,0],rk:[.35+Math.max(0,c)*1.35,0]}};
+let ph=0;K.run((t,dt,w)=>{ph+=dt;let i=1;while(i<seq.length-1&&t>seq[i][0])i++;const A=seq[i-1],B=seq[i],k=K.seg(A[0],B[0],t),g=n=>n==='run'?run(K.calm?.35:ph):po[n],a=g(A[1]),b=g(B[1]),r=seg(3.8,4);for(const j in jt){if(!a[j]&&!b[j])continue;const x=a[j]||Z,y=b[j]||Z;jt[j].rotation.set(lerp(x[0],y[0],k)+(j==='s2'?.018*Math.sin(w*1.6):0),0,lerp(x[1],y[1],k))}
+ for(const q of['l','r']){const h=jt[q+'h'].rotation,n=jt[q+'k'].rotation;jt[q+'f'].rotation.x=lerp(-h.x-n.x,.25,r*.7);jt[q+'f'].rotation.z=-h.z}
+ /* i piedi restano a terra */let lo=9;const v=new T.Vector3;root.position.y=0;root.updateMatrixWorld(true);for(const q of['l','r']){jt[q+'f'].getWorldPosition(v);lo=Math.min(lo,v.y)}root.position.y=.16+.17-lo+r*Math.abs(Math.sin(ph*7))*.12;
+ const heat=(m,v)=>{m.emissiveIntensity=v*(1.2+.8*Math.sin(w*4));m.color.set(v>.05?0xe03a2a:0x8a5028)};heat(J[0],1-seg(1.2,1.7));heat(J[2],seg(1.7,2)*(1-seg(2.5,2.8)));heat(J[4],seg(2.7,3)*(1-seg(3.5,3.8)));
+ root.rotation.y=kf([[0,.75],[1,1.25],[1.75,.1],[2.4,-.25],[3,-1.05],[3.6,-1.25],[4,.95]]);disc.scale.y=1;
+ const c=K.po?[0,2.7,15.5]:[0,2.7,14.4],sx=K.po?0:kf([[0,-1.9],[.5,-1.9],[1,1.9],[1.5,1.9],[2,-1.9],[2.5,-1.9],[3,1.9],[3.5,1.9],[4,-1.9]]);C.position.set(sx+K.mx*.6,c[1]+K.my*.3,c[2]);C.lookAt(sx+K.mx*.1,K.po?1.35:2.35,0)})}
+}
+</script></body></html>

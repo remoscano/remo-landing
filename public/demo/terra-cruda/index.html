@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Terra Cruda</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Ceramiche al tornio: scorrendo, un pezzo di argilla diventa un vaso. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/fraunces-600.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/figtree-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/figtree-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Un tornio solo. Lo scroll è la mano che alza l'argilla. */
+body{--bg:#cbb394;--fg:#2b1a10;--ac:#1f5f5b;--on:#fff6e6}
+section{min-height:150vh;position:relative}section:last-child{min-height:100vh}
+section>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:78px max(20px,4vw) max(28px,4vh);opacity:0;transition:opacity .16s}.on>div{opacity:1;transition:opacity .4s .16s}
+h2{font-size:clamp(64px,13.5vw,210px);letter-spacing:-.045em;line-height:.82}
+.d{align-self:flex-end;max-width:330px;font-size:18px}.d ul{margin-top:10px}.d li{display:flex;justify-content:space-between;gap:20px;border-top:1.5px solid #2b1a1055;padding:7px 0}.d .b{margin-top:14px}
+@media(max-width:760px){h2{font-size:21vw}.d{align-self:stretch;max-width:none;font-size:17px;background:#cbb394d9;margin:0 -20px -28px;padding:16px 20px 26px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Terra Cruda</b><button class="b" data-go="-1">Vieni a provare</button></header>
+<main>
+<section><div><h2>Centra</h2><p class="d">Tutto comincia da un chilo di argilla e da due mani ferme. Scorri piano: il tornio lo muovi tu.</p></div></section>
+<section><div><h2>Apri</h2><p class="d">Il pollice scende al centro e la terra si apre. Ogni ciotola nasce qui, una alla volta, mai due uguali.</p></div></section>
+<section><div><h2>Alza</h2><div class="d"><p>Tre passaggi e la parete sale.</p><ul><li><span>Tazza</span><span>18 €</span></li><li><span>Ciotola grande</span><span>34 €</span></li><li><span>Vaso alto</span><span>70 €</span></li></ul></div></div></section>
+<section><div><h2>Smalta</h2><p class="d">Lo smalto lo facciamo noi con cenere di ulivo e rame. Cola come vuole lui, e ci fidiamo.</p></div></section>
+<section><div><h2>Portalo via</h2><div class="d"><p>Laboratorio aperto dal martedì al sabato, 10–18. Via del Forno 4. Al giovedì sera il tornio è tuo: due ore, un pezzo cotto e smaltato, 45 €.</p><a class="b" href="#" onclick="this.textContent='È una demo, ma l’idea è questa';return false">Prenota il giovedì</a><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xcbb394,fog:[14,34],fov:27,exp:1.12});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp}=K;
+K.env([.5,.42,.32],[[-6,5,3,5,6,5,4.4,3.6],[6,3,-4,3,5,1.2,.9,.6]]);K.hemi(0xfff0d8,0x7a5236,.5);
+const sun=K.sun(0xffe2b8,3.4,-6,7,4.5,6);
+/* parete con ombra di finestra */
+const plaster=K.tex(1024,1024,(g,w)=>{g.fillStyle='#d8c2a3';g.fillRect(0,0,w,w);for(let i=0;i<2600;i++){g.fillStyle=K.rnd()<.5?'rgba(255,245,225,.05)':'rgba(120,80,40,.035)';const r=K.rnd(8,60);g.beginPath();g.ellipse(K.rnd(w),K.rnd(w),r,r*.4,K.rnd(3),0,7);g.fill()}});
+const wall=mesh(new T.PlaneGeometry(40,20),mat(0xffffff,.95,0,{map:plaster}),S,0,6,-5);const tab=mesh(K.box(40,.4,9),mat(0x8a5a38,.7),S,0,-.72,-.6);
+/* telaio di finestra fuori campo: disegna luce sul muro */
+const fr=grp(S,-5,6.2,2.6);fr.rotation.y=-.9;for(let i=0;i<3;i++)mesh(K.box(.12,4.6,.1),mat(0x553322),fr,-1.5+i*1.5,0,0);for(let i=0;i<4;i++)mesh(K.box(3.2,.12,.1),mat(0x553322),fr,0,-2.2+i*1.45,0);
+/* tornio */
+const wh=grp();mesh(K.cyl(1.55,1.55,.14,72),mat(0x9a9389,.35,.7),wh,0,-.12,0);mesh(K.cyl(.5,.6,.5,40),mat(0x4a4038,.5,.5),wh,0,-.4,0);for(let i=0;i<4;i++){const r=mesh(new T.TorusGeometry(.5+i*.3,.008,6,80),mat(0x5c554c,.5,.6),wh,0,-.048,0);r.rotation.x=Math.PI/2}
+/* vaso: profilo interpolato */
+const N=46,SG=96,hn=24,pro={lump:[y=>.62*Math.sqrt(Math.max(0,1-(y*.98)**2.6))+.02,.78,0],bowl:[y=>.42+.62*Math.pow(y,.6),.72,.62],vase:[y=>.5+.42*Math.sin(Math.PI*Math.min(1,y*1.12)**.8)-.1*y+(y>.8?(y-.8)*1.0:0),2.15,2.0]};
+const g=new T.BufferGeometry(),rows=N+hn,pos=new Float32Array((rows)*(SG+1)*3),ix=[];for(let i=0;i<rows-1;i++)for(let j=0;j<SG;j++){const a=i*(SG+1)+j,b=a+SG+1;ix.push(a,b,a+1,b,b+1,a+1)}g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(ix);
+const U={lv:{value:9},wet:{value:0}};const cm=mat(0xb06a45,.62,0,{side:2});cm.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 oP;').replace('#include <begin_vertex>','#include <begin_vertex>\noP=position;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 oP;uniform float lv,wet;float gz;').replace('#include <color_fragment>','#include <color_fragment>\nfloat an=atan(oP.z,oP.x);float e=lv+.11*sin(an*5.)+.07*sin(an*11.+1.)+.05*sin(an*17.);gz=smoothstep(e-.02,e+.02,oP.y);float th=smoothstep(e+.5,e,oP.y);vec3 gc=mix(vec3(.04,.27,.27),vec3(.10,.44,.38),.5+.5*sin(oP.y*9.+sin(an*3.)));gc=mix(gc,vec3(.01,.10,.13),th*.55);diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.12*sin(oP.y*70.)*wet),gc,gz);').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.72,.38,wet),.1,gz);')};
+const pot=mesh(g,cm,wh,0,-.04,0);
+const shape=(a,b,c,w)=>{/* pesi lump,bowl,vase */const P=[pro.lump,pro.bowl,pro.vase],W=[a,b,c],h=P.reduce((s,p,i)=>s+p[1]*W[i],0),dep=P.reduce((s,p,i)=>s+p[2]*W[i],0),R=y=>P.reduce((s,p,i)=>s+p[0](y)*W[i],0);let k=0;const put=(r,y,i)=>{for(let j=0;j<=SG;j++){const q=j/SG*Math.PI*2,o=1+.008*Math.sin(q*2+y*3)*a;pos[k++]=Math.cos(q)*r*o;pos[k++]=y;pos[k++]=Math.sin(q)*r*o}};
+ for(let i=0;i<N;i++){const y=i/(N-1);put(Math.max(.001,R(y)+.011*Math.sin(y*46+w*0)*(b+c)),y*h)}
+ const th=.085,open=Math.min(1,dep*2.2);for(let i=0;i<hn;i++){const u=i/(hn-1);const y=1-u*(dep/h||0)*.96;const top=R(1);let r=i===0?Math.max(.001,top-.04):Math.max(.001,(R(y)-th))*(u>.86?Math.sqrt(Math.max(0,1-((u-.86)/.14)**2)):1);if(open<.02)r=.001*(1-u)+.0005;put(Math.max(.0005,r*open),i===0?h+.02*open:y*h)}g.attributes.position.needsUpdate=true;g.computeVertexNormals()};
+/* fratelli sullo scaffale, alla fine */
+const shelf=grp(S,0,0,-3.2);const sm=[[-3.6,.62,.55,0x2f6f68],[-2.3,.9,.4,0xb06a45],[2.5,1.35,.48,0xe6d6ba],[3.8,.7,.62,0x274a50],[-4.9,1.2,.45,0xe6d6ba],[5,1.0,.4,0xb06a45]];for(const[x,h,r,c]of sm){const p=[];for(let i=0;i<=14;i++){const y=i/14;p.push([r*(.6+.5*Math.sin(Math.PI*Math.min(1,y*1.05)))+(y>.85?(y-.85)*.5:0),y*h*1.5])}for(let i=14;i>2;i--)p.push([p[i][0]-.05,p[i][1]]);mesh(K.latheS(p),mat(c,.25,0,{side:2}),shelf,x,-.5,0)}
+/* gocce di smalto e spugna */
+mesh(K.rb(.7,.3,.45,.14),mat(0xe0b04a,.95),S,2.35,-.52,.9);const bowl=mesh(K.latheS([[.0,0],[.36,0],[.58,.4],[.54,.4],[.32,.05],[0,.05]]),mat(0x7a4a30,.6,0,{side:2}),S,-2.45,-.52,.5);mesh(K.cyl(.5,.5,.02),mat(0x4a7f86,.08),S,-2.45,-.2,.5);
+let a=0;K.run((t,dt,w)=>{const b1=seg(.45,1.15),b2=seg(1.35,2.2);shape((1-b1),b1*(1-b2),b2,w);U.wet.value=1-seg(2.6,3);U.lv.value=lerp(2.6,.22,seg(2.65,3.35));
+ const sp=kf([[0,5.5],[2.2,7],[2.9,1.1],[4,.25]]);a+=dt*(K.calm?0:sp);wh.rotation.y=-a;wh.position.x=K.po?0:kf([[0,.55],[1,.2],[2,-.1],[3,-.3],[4,-.6]]);
+ const c=kf(K.po?[[0,[0,2.3,8.6,.5]],[1,[0,3.6,7.4,.5]],[2,[0,2,10.4,.85]],[3,[.6,1.6,9.8,.7]],[4,[0,2.2,12.6,.25]]]:[[0,[0,1.9,7.4,.55]],[1,[-.4,3.5,6,.35]],[2,[.3,1.5,8,.95]],[3,[1.4,1.4,6.8,.95]],[4,[0,1.9,10,.9]]]);K.cam(c[0]+K.mx*.25,c[1]+K.my*.12,c[2],c[0]*.3,c[3],0);
+ sun.position.set(-6+t*.7,7-t*.35,4.5)})}
+}
+</script></body></html>

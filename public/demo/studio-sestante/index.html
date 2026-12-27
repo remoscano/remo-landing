@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Studio Sestante</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Studio legale: si cammina in una navata di marmo e ogni lastra è una materia. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/cinzel-500.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/hanken-grotesk-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/hanken-grotesk-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Si cammina dritti. Le parole sono scolpite nello spazio. */
+body{--bg:#14130f;--fg:#f1eadb;--ac:#d8b26a;--on:#17150f}
+section{min-height:150vh}section:last-child{min-height:100vh}
+.w::before{content:'';position:absolute;z-index:-1;inset:-90px -50vw -10vh;background:linear-gradient(#14130f00,#14130fe6 45%)}
+.w{position:fixed;z-index:1;left:50%;bottom:max(26px,5vh);transform:translateX(-50%);width:min(620px,calc(100vw - 40px));text-align:center;;text-shadow:0 0 18px #14130f,0 0 6px #14130f}
+h1{font-size:clamp(34px,5vw,68px);margin-bottom:14px}.w p{font-size:18px}.w .b{margin-top:14px;text-shadow:none}.w .cr{margin-inline:auto}form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;text-align:left}form input{margin-bottom:0}form .b{margin:0}.ms{grid-column:1/-1;text-align:center}
+@media(max-width:760px){form{grid-template-columns:1fr}.w p{font-size:17px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Studio Sestante</b><button class="b" data-go="-1">Primo colloquio</button></header>
+<main>
+<section><div class="w"><h1>La strada è lunga. La facciamo con te.</h1><p>Studio legale dal 1987. Scorri per entrare.</p></div></section>
+<section><div class="w"><p>Separazioni, affidi, eredità. Prima si prova a parlare, poi eventualmente si litiga. Lo diciamo noi che di mestiere litighiamo.</p></div></section>
+<section><div class="w"><p>Licenziamenti, dimissioni, contratti scritti male. Il primo parere arriva entro due giorni lavorativi.</p></div></section>
+<section><div class="w"><p>Compravendite, condominio, affitti. Leggiamo noi le clausole piccole, anche quelle a pagina trentuno.</p></div></section>
+<section><div class="w"><p>Il primo colloquio dura quaranta minuti e non si paga. Alla fine sai se hai ragione, e quanto costa averla.</p><form><label>Il tuo telefono<input type="tel" autocomplete="tel" required></label><button class="b">Richiamatemi</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0x1b1812,fog:[10,46],fov:42,fovM:58,exp:1.25});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp}=K,P=Math.PI;
+K.env([.09,.08,.06],[[0,9,0,4,14,3.4,2.8,2],[-9,3,0,8,3,.5,.4,.3]]);K.hemi(0xffe9c6,0x2a2016,.38);
+const marb=(a,b,n)=>K.tex(1024,1024,(g,w)=>{g.fillStyle=a;g.fillRect(0,0,w,w);for(let i=0;i<n;i++){let x=K.rnd(w),y=K.rnd(w);g.strokeStyle=b;g.globalAlpha=K.rnd(.04,.3);g.lineWidth=K.rnd(.5,4);g.beginPath();g.moveTo(x,y);const d=K.rnd(6);for(let k=0;k<14;k++){x+=Math.cos(d+K.rnd(-1,1))*46;y+=Math.sin(d+K.rnd(-1,1))*46;g.lineTo(x,y)}g.stroke()}g.globalAlpha=1});
+const lt=marb('#e9e1d0','#8c7f6a',60),dk=marb('#2b2820','#c2a673',40);dk.wrapS=dk.wrapT=T.RepeatWrapping;dk.repeat.set(3,30);
+const L=84,fl=mesh(new T.PlaneGeometry(16,L+30),mat(0xffffff,.16,.25,{map:dk}),S,0,0,-L/2+8);fl.rotation.x=-P/2;for(let i=0;i<26;i++)mesh(K.box(5.4,.012,.05),mat(0xc79a4b,.3,1),S,0,.004,4-i*3.6,0);
+/* colonne scanalate */const sh=new T.Shape,fn=20;for(let i=0;i<=fn*8;i++){const q=i/(fn*8)*P*2,r=.62-.055*Math.abs(Math.sin(q*fn/2))**.6;sh[i?'lineTo':'moveTo'](Math.cos(q)*r,Math.sin(q)*r)}const cg=new T.ExtrudeGeometry(sh,{depth:7,bevelEnabled:false,curveSegments:1});cg.rotateX(-P/2);const mm=mat(0xf3ead8,.42,0,{map:lt}),n=11,col=K.inst(cg,mm,n*2),bs=K.inst(K.latheS([[0,0],[1,0],[1,.22],[.8,.28],[.86,.42],[.72,.55],[.64,.6]],48),mm,n*2),cp=K.inst(K.latheS([[.6,0],[.66,.08],[.62,.16],[.95,.5],[1,.5],[1,.8],[0,.8]],48),mm,n*2);
+for(let i=0;i<n;i++)for(const s of[-1,1]){const k=i*2+(s>0),z=2-i*7.2;col.put(k,s*3.7,.5,z);bs.put(k,s*3.7,0,z);cp.put(k,s*3.7,7.4,z)}
+for(const s of[-1,1]){mesh(K.box(1.7,1.3,L+20),mm,S,s*3.7,8.85,-L/2+8);mesh(K.box(.5,10,L+30),mat(0x4a4234,.9),S,s*8.6,5,-L/2+8)}for(let i=0;i<n;i++)mesh(K.box(8,.5,1),mm,S,0,9.3,2-i*7.2);
+/* raggi */const ray=K.tex(64,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(255,225,170,.75)');q.addColorStop(1,'rgba(255,225,170,0)');g.fillStyle=q;g.fillRect(0,0,w,h);const e=g.createLinearGradient(0,0,w,0);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(.3,'rgba(0,0,0,0)');e.addColorStop(.7,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=e;g.fillRect(0,0,w,h)}),rays=[];for(let i=0;i<n-1;i++){const m=new T.Mesh(new T.PlaneGeometry(2.6,13),new T.MeshBasicMaterial({map:ray,transparent:true,opacity:.2,blending:T.AdditiveBlending,depthWrite:false,side:2,fog:false}));m.position.set(-.8,4.4,-1.6-i*7.2);m.rotation.z=-.5;S.add(m);rays.push(m)}
+/* lastre scolpite */const slab=(txt,x,z,ry,w=4.4,h=2.5)=>{const g=grp(S,x,0,z);g.rotation.y=ry;mesh(K.box(w,h+1.6,.42),mat(0xffffff,.4,0,{map:lt}),g,0,(h+1.6)/2,0);const a=K.text(txt,w*.94,h,{size:210,color:'#4b3a1c',p:g}),b=K.text(txt,w*.94,h,{size:210,color:'#fffaf0',p:g});b.position.set(.012,1.25+h/2-.016,.212);a.position.set(0,1.25+h/2,.216);const c=K.text(txt,w*.94,h,{size:210,color:'#b98a3c',lit:1,p:g});c.material.metalness=.9;c.material.roughness=.35;c.position.set(0,1.25+h/2,.22);const l=new T.SpotLight(0xffd9a0,90,13,.55,.7,1.6);l.position.set(0,8,4.5);l.target=c;g.add(l);return g};
+slab('Famiglia',-2.05,-15.5,.62);slab('Lavoro',2.05,-31.5,-.62);slab('Casa',-2.05,-47.5,.62);
+/* bilancia in fondo */const sc=grp(S,0,0,-68),br=mat(0xc79a4b,.24,1);mesh(K.cyl(1.7,2,.7,8),mm,sc,0,.35,0);mesh(K.lathe([[.001,0],[.7,.02],[.5,.16],[.14,.4],[.1,1.4],[.16,1.5],[.07,1.7],[.06,3.4],[.13,3.55],[.001,3.75]]),br,sc,0,.7,0);const bm=grp(sc,0,4.05,0);const b1=mesh(K.cyl(.05,.05,3.6,12),br,bm);b1.rotation.z=P/2;const pans=[-1,1].map(s=>{const g=grp(sc);for(let k=0;k<3;k++){const q=k*2.09,A=new T.Vector3(0,0,0),B=new T.Vector3(Math.cos(q)*.62,-1.7,Math.sin(q)*.62),l=mesh(K.cyl(.01,.01,A.distanceTo(B),6),br,g);l.position.copy(A).lerp(B,.5);l.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().normalize())}mesh(K.latheS([[0,-.2],[.35,-.16],[.66,0],[.68,0],[.36,-.2],[0,-.24]]),mat(0xc79a4b,.24,1,{side:2}),g,0,-1.7,0);g.s=s;return g});const sl=new T.SpotLight(0xffe2b0,420,22,.42,.8,1.5);sl.position.set(1.5,13,-62);sl.target=sc;S.add(sl);sl.castShadow=!K.small;K.glow(0xffc877,9,S,0,5,-73,.35);
+const N=240,dg=new T.BufferGeometry,dp=new Float32Array(N*3);for(let i=0;i<N;i++){dp[i*3]=K.rnd(-3.5,3.5);dp[i*3+1]=K.rnd(0,7);dp[i*3+2]=K.rnd(-16,0)}dg.setAttribute('position',new T.BufferAttribute(dp,3));const du=new T.Points(dg,new T.PointsMaterial({color:0xffe0a8,size:.025,transparent:true,opacity:.55,depthWrite:false,blending:T.AdditiveBlending}));S.add(du);
+const lp=K.pt(0xffd9a0,16,0,3,0,12,1.7);
+K.run((t,dt,w)=>{const z=kf([[0,8.5],[.55,2],[1,-9.6],[1.3,-10.4],[2,-25.6],[2.3,-26.4],[3,-41.6],[3.3,-42.4],[4,-54.5]]),po=K.po,lk=kf([[.4,0],[1,-1],[1.35,-1],[2,1],[2.35,1],[3,-1],[3.4,-1],[4,0]]);const bob=K.calm?0:Math.sin(z*1.7)*.035;C.position.set(-lk*(po?.75:1)+K.mx*.12,1.75+bob+seg(3.4,4)*.6,z+(po?2.6*Math.abs(lk):1.3*Math.abs(lk)));C.lookAt(lk*(po?1.75:1.05)+K.mx*.5,kf([[0,3.3],[.6,1.7],[3.4,2.0],[4,po?1.0:1.75]])+K.my*.3,z-6);
+ rays.forEach((r,i)=>r.material.opacity=.17+.05*Math.sin(w*.4+i*2));du.position.z=z;du.position.y=Math.sin(w*.15)*.3;lp.position.set(0,3.6,z-3);const a=.16*Math.sin(w*.8)*Math.exp(-0)*(1-seg(3.7,4)*.8);bm.rotation.z=a;pans.forEach(p=>p.position.set(p.s*1.75*Math.cos(a),4.05+p.s*1.75*Math.sin(a),0))})}
+}
+</script></body></html>

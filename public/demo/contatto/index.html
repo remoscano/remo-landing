@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Contatto</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Impianti elettrici: scorrendo, la corrente corre nel filo e accende la casa stanza per stanza. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/rubik-mono-one-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/barlow-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/barlow-600.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Si segue la corrente. La casa è spenta finché non passa lei. */
+body{--bg:#10201c;--fg:#f4ffe9;--ac:#d6ff4a;--on:#10201c;--r:4px}
+section{min-height:160vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:max(20px,4vw);bottom:max(26px,5vh);width:min(440px,calc(100vw - 40px))}.w::before{content:'';position:absolute;z-index:-1;inset:-90px -120px -80px -80px;background:radial-gradient(closest-side,#10201cf2 45%,#10201c00)}
+h2{font-size:clamp(26px,3.3vw,46px);line-height:1.04;margin-bottom:12px}.w p{font-size:18px}.w .b{margin-top:14px}header b{font-size:19px}
+.w ul{margin-top:8px}.w li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #d6ff4a66}
+@media(max-width:760px){.w p{font-size:16.5px}h2{font-size:25px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Contatto</b><button class="b" data-go="-1">Chiama</button></header>
+<main>
+<section><div class="w"><h2>Tutto parte da qui</h2><p>Un contatore e quaranta metri di filo dietro i muri. Scorri e accendi la casa.</p></div></section>
+<section><div class="w"><h2>Il quadro che non salta</h2><p>Forno, lavatrice e phon insieme. Rifacciamo il quadro in un giorno, con certificato.</p></div></section>
+<section><div class="w"><h2>Luce dove serve</h2><ul><li><span>Uscita e diagnosi</span><b>45 €</b></li><li><span>Punto luce nuovo</span><b>60 €</b></li><li><span>Quadro completo</span><b>da 480 €</b></li></ul></div></section>
+<section><div class="w"><h2>Casa che obbedisce</h2><p>Tapparelle, clima e allarme da un interruttore solo. Oppure dal telefono, se ti piace farlo dal divano.</p></div></section>
+<section><div class="w"><h2>Sei al buio?</h2><p>Rispondiamo anche di notte, tutti i giorni.</p><form style="margin-top:12px"><label>Il tuo numero<input type="tel" required></label><button class="b" style="margin:0">Richiamatemi subito</button><p class="ms" role="status"></p></form><p class="cr">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0x10201c,fog:[22,50],fov:26,fovM:36,exp:1.2});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp,rb,box}=K,P=Math.PI;
+K.env([.05,.08,.07],[[-6,6,6,4,5,.8,1,.9]]);K.hemi(0x9fd8c4,0x0a1512,.42);const mo=K.sun(0xa8e0d0,.55,-6,10,12,11);
+const wl=[0x2f6b5c,0xc96f4a,0xd9a441,0x3f6f8f,0x8f5a7a,0x55804a].map(c=>mat(c,.9)),sl=mat(0xe6dcc6,.85),dk=mat(0x1b2f2a,.7),wd=mat(0x9a6238,.6),wt=mat(0xf4efe2,.5),me=mat(0xcfd6d2,.3,.8);
+/* casa in sezione: 2 colonne x 3 piani, stanza 4.6 x 2.8 x 3 */
+const RW=4.7,RH=2.9,RD=3.1,rooms=[];const rm=(c,r)=>{const g=grp(S,(c-.5)*RW,r*RH,0);mesh(box(RW,RH,.16),wl[r*2+c],g,0,RH/2,-RD/2);mesh(box(RW,.16,RD),wd,g,0,-.08,0);const o={g,on:0,ls:[],em:[]};rooms.push(o);return o};for(let r=0;r<3;r++)for(let c=0;c<2;c++)rm(c,r);
+for(const x of[-RW,0,RW])mesh(box(.18,RH*3+.1,RD),sl,S,x,RH*1.5,0);mesh(box(RW*2+.5,.2,RD+.2),sl,S,0,RH*3,0);const ro=new T.Shape;ro.moveTo(-RW-.5,0);ro.lineTo(RW+.5,0);ro.lineTo(0,2.7);const rg=new T.ExtrudeGeometry(ro,{depth:RD+.3,bevelEnabled:false});mesh(rg,mat(0xa8432f,.85),S,0,RH*3+.1,-RD/2-.15);const pv=grp(S,-RW*.52,RH*3+1.55,0);pv.rotation.z=.51;for(let i=0;i<3;i++){mesh(rb(1.25,.06,2.6,.03),mat(0x14284a,.15,.4),pv,-1.35+i*1.35,.08,0)}
+const gr=mesh(box(60,.6,14),mat(0x1c3a2e,.95),S,0,-.46,0);for(let i=0;i<7;i++){const x=[-9,-12.5,8.5,11,14,-15.5,17][i];mesh(K.cyl(.12,.16,1.2,8),wd,S,x,.4,-1+i%3);mesh(new T.IcosahedronGeometry(1.1+i%3*.3,2),mat(0x2b5f45,.95,0,{flatShading:true}),S,x,2+i%2*.4,-1+i%3)}
+const lampAt=(o,x,y,z,c=0xffc46a,i=26)=>{const l=K.pt(c,0,x,y,z,7,1.5,o.g);l.i=i;o.ls.push(l);const h=K.glow(c,1.5,o.g,x,y,z,0);h.o=.8;o.em.push(h);return l},em=(o,c,i=1.6)=>{const m=mat(0x333a36,.5,0,{emissive:c,emissiveIntensity:0});m.i=i;o.em.push(m);return m};
+const pend=(o,x,z,c)=>{mesh(K.cyl(.012,.012,.8,6),dk,o.g,x,RH-.5,z);mesh(new T.CylinderGeometry(.07,.38,.3,30,1,true),mat(c,.5,0,{side:2}),o.g,x,RH-.98,z);mesh(K.ball(.1,14),em(o,0xffd890,4),o.g,x,RH-1.08,z);lampAt(o,x,RH-1.25,z)};
+/* 0 cantina/garage: quadro e auto */{const o=rooms[0],g=o.g;const q=grp(g,-1.5,1.35,-1.42);mesh(rb(1,1.2,.16,.04),wt,q,0,-.6,0).rotation.x=0;for(let i=0;i<8;i++)mesh(box(.09,.16,.06),em(o,i%3?0xd6ff4a:0xff7a4a,1.5),q,-.36+(i%4)*.24,.25-(i>>2)*.42,.12);const c=grp(g,.75,.0,.1);mesh(rb(2.3,.5,1.25,.24),mat(0xd6ff4a,.25,.2),c,0,.22,0);mesh(rb(1.35,.48,1.1,.24),mat(0xd6ff4a,.25,.2),c,-.05,.66,0);mesh(rb(1.38,.3,1.12,.16),mat(0x0e1a18,.08,.5),c,-.05,.72,0);for(const x of[-.72,.72])for(const z of[-.6,.6]){const w=mesh(K.cyl(.26,.26,.16,24),mat(0x111514,.8),c,x,.26,z);w.rotation.x=P/2;mesh(K.cyl(.14,.14,.17,16),me,c,x,.26,z).rotation.x=P/2}for(const z of[-.4,.4])mesh(K.ball(.1,12),em(o,0xfff2c0,3),c,1.12,.5,z);lampAt(o,0,2.2,.3,0xffe0a0,20)}
+/* 1 cucina */{const o=rooms[1],g=o.g;mesh(rb(3.8,.9,.7,.03),mat(0x2f6b5c,.6),g,.1,0,-1.1);mesh(rb(3.9,.07,.76,.02),wt,g,.1,.9,-1.1);mesh(box(.8,.55,.03),em(o,0xff7a2a,1.8),g,.6,.45,-.73);mesh(box(.86,.62,.02),dk,g,.6,.45,-.745);mesh(rb(.8,2.1,.75,.05),wt,g,-1.75,0,-1.05);mesh(box(.03,.7,.04),me,g,-1.45,1.4,-.66);for(let i=0;i<3;i++)mesh(rb(.7,.6,.35,.03),mat(0xd9a441,.6),g,-.4+i*.78,1.75,-1.3);mesh(K.lathe([[.001,0],[.2,0],[.22,.2],[.12,.3],[.001,.32]]),me,g,.6,.97,-1.1);mesh(K.cyl(.75,.75,.06,40),wd,g,.5,.78,.6);mesh(K.cyl(.06,.09,.78,12),dk,g,.5,.39,.6);for(const x of[-.55,1.5]){mesh(K.cyl(.26,.26,.06,24),mat(0xc96f4a),g,x,.48,.6);mesh(K.cyl(.035,.05,.46,8),dk,g,x,.23,.6)}pend(o,.5,.6,0xc94a2f)}
+/* 2 soggiorno */{const o=rooms[2],g=o.g;const m=mat(0x3f7f8a,.95);mesh(rb(2.2,.42,.95,.14),m,g,-.7,.12,-.6);mesh(rb(2.2,.85,.28,.12),m,g,-.7,.2,-1.05);for(const x of[-1.75,.35])mesh(rb(.26,.6,.95,.12),m,g,x,.12,-.6);mesh(rb(.5,.36,.16,.07),mat(0xf0b45c),g,-1.25,.56,-.72).rotation.x=-.3;mesh(rb(1.7,1,.07,.03),dk,g,1.35,1.0,-1.38);const tv=mesh(new T.PlaneGeometry(1.58,.88),em(o,0x4ad0ff,1.3),g,1.35,1.5,-1.3);mesh(rb(1.7,.4,.4,.03),wd,g,1.35,0,-1.25);mesh(K.cyl(.025,.025,1.5,8),me,g,-2.05,.75,.3);mesh(new T.CylinderGeometry(.16,.3,.34,28,1,true),em(o,0xffc070,1.4),g,-2.05,1.6,.3);lampAt(o,-1.9,1.55,.5);lampAt(o,1.35,1.4,-.6,0x6ad4ff,8)}
+/* 3 bagno */{const o=rooms[3],g=o.g;const t=mesh(K.lathe([[.001,.0],[.62,.02],[.8,.5],[.86,.62],[.8,.64],[.7,.4],[.001,.14]]),wt,g,-.9,.02,-.2);t.scale.x=1.45;const wa=mesh(K.cyl(.76,.7,.02,40),mat(0x8fe0e6,.05),g,-.9,.52,-.2);wa.scale.x=1.42;for(let i=0;i<14;i++)mesh(K.ball(K.rnd(.07,.15),12),wt,g,-.9+K.rnd(-.8,.8),.56,-.2+K.rnd(-.4,.4));mesh(rb(1,.12,.55,.05),wt,g,1.4,.85,-1.2);mesh(rb(.9,.8,.5,.04),wd,g,1.4,.05,-1.2);const mi=mesh(new T.TorusGeometry(.46,.04,10,50),em(o,0xfff0c8,3),g,1.4,1.75,-1.44);mesh(new T.CircleGeometry(.44,40),mat(0xbcd8d8,.05,.9),g,1.4,1.75,-1.45);mesh(rb(.6,1.1,.4,.18),wt,g,-1.9,1.5,-1.3);mesh(K.ball(.05,10),em(o,0xff5a3a,3),g,-1.9,1.75,-1.08);lampAt(o,1.2,1.8,-.7,0xffe6b8,22)}
+/* 4 camera */{const o=rooms[4],g=o.g;mesh(rb(2.3,.4,1.6,.1),wd,g,.6,.05,-.5);mesh(rb(2.2,.3,1.5,.12),wt,g,.6,.4,-.5);mesh(rb(1.5,.12,1.56,.06),mat(0xd9a441,.95),g,.95,.64,-.5);mesh(rb(.42,.2,.9,.1),wt,g,-.25,.68,-.5);mesh(rb(.14,1.2,1.6,.06),wd,g,-.62,.05,-.5);mesh(rb(.5,.55,.5,.04),wd,g,-1.2,0,-.9);mesh(K.lathe([[.001,0],[.12,0],[.05,.12],[.05,.26],[.001,.28]]),me,g,-1.2,.55,-.9);mesh(new T.CylinderGeometry(.1,.22,.24,24,1,true),em(o,0xffb45a,2),g,-1.2,.95,-.9);lampAt(o,-1.1,1.05,-.6,0xffa850,24)}
+/* 5 studio con tapparella */{const o=rooms[5],g=o.g;mesh(rb(2,.07,.8,.02),wd,g,-.6,.78,-.9);for(const x of[-1.5,.3])mesh(box(.06,.78,.7),dk,g,x,.39,-.9);mesh(rb(1,.62,.05,.03),dk,g,-.6,.98,-1.15);mesh(new T.PlaneGeometry(.92,.54),em(o,0xd6ff4a,1.1),g,-.6,1.29,-1.09);for(let i=0;i<3;i++){mesh(box(1.3,.05,.34),wd,g,1.45,.9+i*.62,-1.3);for(let k=0;k<7;k++)mesh(box(.1,.34+k%3*.07,.24),mat([0xc94a2f,0xd9a441,0xf4efe2,0x3f7f8a][(k+i)%4],.8),g,.95+k*.15,1.12+i*.62,-1.3)}mesh(rb(.6,.1,.6,.05),mat(0xc94a2f),g,-.6,.48,.0);mesh(rb(.6,.6,.1,.05),mat(0xc94a2f),g,-.6,.55,.32);mesh(K.cyl(.04,.04,.46,8),me,g,-.6,.24,0);pend(o,-.6,-.2,0xd6ff4a)}
+/* il filo: gira davanti alle stanze */const f=1.72,X=c=>(c-.5)*RW,pts=[[-9.5,.3,2.6],[-7,.35,2.4],[-5.6,1.0,f],[-4.6,1.5,f],[X(0)-1.4,1.35,f-.2],[X(0)-.3,2.5,f],[X(0)+1.6,2.45,f],[X(1)-1.4,2.5,f],[X(1)+.5,2.35,f],[X(1)+1.9,2.7,f],[X(1)+1.9,RH+1.6,f],[X(1)+.6,RH+2.5,f],[X(1)-1.5,RH+2.45,f],[X(0)+1.3,RH+2.3,f],[X(0)-1.2,RH+2.5,f],[X(0)-2,RH*2-.1,f],[X(0)-1.9,RH*2+1.4,f],[X(0)-.9,RH*2+2.4,f],[X(0)+1.5,RH*2+2.45,f],[X(1)-1.4,RH*2+2.4,f],[X(1)+.6,RH*2+2.5,f],[X(1)+2,RH*3+.3,f],[X(1)+.4,RH*3+1.7,f+.05],[0,RH*3+2.9,f],[-1.2,RH*3+2.2,f]].map(a=>new T.Vector3(...a)),cu=new T.CatmullRomCurve3(pts,false,'centripetal'),SEG=700;cu.arcLengthDivisions=1200;const tg=new T.TubeGeometry(cu,SEG,.045,8);mesh(tg,mat(0x3d5850,.5));const hot=mesh(tg.clone(),K.flatM(new T.Color(1.6,2.1,.5),{fog:false}),S,0,0,0,0);hot.scale.setScalar(1);const hg=new T.TubeGeometry(cu,SEG,.056,8);hot.geometry=hg;const tip=K.glow(0xd6ff4a,2.6),t2=K.glow(0xffffff,.8),tl=K.pt(0xd6ff4a,30,0,0,0,7,1.6);
+const sparks=Array.from({length:20},()=>{const s=K.glow(0xeaff9a,.16);s.v=new T.Vector3;s.l=0;return s});
+/* quando passa davanti a ogni stanza */const ord=[[0,.19],[1,.36],[3,.52],[2,.62],[4,.75],[5,.87]];ord.forEach(([i,u])=>rooms[i].u=u);
+const p=new T.Vector3,q=new T.Vector3;let sk=0;const L=new T.Vector3(-6,1.5,0);
+K.run((t,dt,w)=>{const u=kf([[0,.045],[.5,.12],[1,.27],[1.5,.4],[2,.5],[2.5,.62],[3,.76],[3.5,.9],[3.9,1],[4,1]]);cu.getPointAt(u,p);hg.setDrawRange(0,Math.floor(u*SEG)*48);const fk=.85+.15*Math.sin(w*31)*Math.sin(w*17);tip.position.copy(p);t2.position.copy(p);tl.position.copy(p).z+=.5;tip.scale.setScalar(2.4*fk);tl.intensity=26*fk*(1-seg(3.8,4)*.6);
+ sk+=dt;for(const s of sparks){s.l-=dt*1.8;if(s.l<=0&&sk>.03&&Math.abs(K.v)>.02){sk=0;s.l=1;s.position.copy(p);s.v.set((Math.random()-.5)*2.4,Math.random()*2.2,Math.random()*1.4)}s.visible=s.l>0;if(s.visible){s.v.y-=dt*6;s.position.addScaledVector(s.v,dt);s.material.opacity=s.l}}
+ for(const o of rooms){const tgt=u>o.u?1:0;o.on+=(tgt-o.on)*Math.min(1,dt*4);const k=o.on*(o.on<.92&&tgt?(Math.sin(w*47)>-.2?1:.35):1);o.ls.forEach(l=>l.intensity=l.i*k);o.em.forEach(m=>{if(m.isSprite)m.material.opacity=m.o*k;else m.emissiveIntensity=m.i*k})}
+ const e=seg(3.45,4),b=seg(0,.35),po=K.po;q.set(lerp(p.x,-.0,e),lerp(p.y,4.6,e),0);const d=lerp(po?15:12.5,po?44:33,e);const ox=po?0:lerp(-1.6,-4.6,e),oy=po?lerp(-1.3,-5.2,e):lerp(-.5,-.3,e);C.position.set(q.x+ox+K.mx*.8+lerp(1.2,2.5,e),q.y+oy+1.2+K.my*.4,d);C.lookAt(q.x+ox,q.y+oy,0);S.fog.near=lerp(22,50,e);S.fog.far=lerp(50,110,e)})}
+}
+</script></body></html>

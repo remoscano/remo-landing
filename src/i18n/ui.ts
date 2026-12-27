@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'it';
-export type PageKey = 'home' | 'services' | 'industries' | 'work' | 'insights' | 'about' | 'contact' | 'checkup' | 'privacy';
+export type PageKey = 'home' | 'services' | 'industries' | 'work' | 'models' | 'insights' | 'about' | 'contact' | 'checkup' | 'privacy';
 
 // Evento da 30 minuti: il modulo del check-up passa qui nome, email e note
 export const CAL_URL = 'https://cal.com/remoscano/30min';
@@ -10,6 +10,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   services: { it: '/servizi/', en: '/en/services/' },
   industries: { it: '/settori/', en: '/en/industries/' },
   work: { it: '/lavori/', en: '/en/work/' },
+  models: { it: '/siti-3d/', en: '/en/3d-websites/' },
   insights: { it: '/articoli/', en: '/en/insights/' },
   about: { it: '/chi-sono/', en: '/en/about/' },
   contact: { it: '/contatti/', en: '/en/contact/' },
@@ -24,6 +25,7 @@ export const t = {
     services: 'Services',
     industries: 'Industries',
     work: 'Work',
+    models: '3D websites',
     insights: 'Insights',
     about: 'About',
     contact: 'Contact',
@@ -45,6 +47,7 @@ export const t = {
     services: 'Servizi',
     industries: 'Settori',
     work: 'Lavori',
+    models: 'Siti 3D',
     insights: 'Articoli',
     about: 'Chi sono',
     contact: 'Contatti',

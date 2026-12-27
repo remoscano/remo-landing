@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Un filo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Studio di psicoterapia: un groviglio di lana che scorrendo si scioglie. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/newsreader-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/hanken-grotesk-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/hanken-grotesk-700.woff2) format('woff2');font-display:swap}@font-face{font-family:Tit;font-style:italic;src:url(../lib/newsreader-400i.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Un filo solo, mai tagliato. Tutto il resto è silenzio. */
+body{--bg:#e7e3d8;--fg:#26231d;--ac:#26231d;--on:#e7e3d8;--r:99px}
+section{min-height:170vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:0;right:0;bottom:max(34px,7vh);text-align:center;padding:0 20px}
+h2{font-style:italic;font-size:clamp(34px,5vw,70px);line-height:1.02;max-width:20ch;margin:auto}.w p{margin:14px auto 0;max-width:46ch;font-size:18px}form{max-width:340px;margin:14px auto 0}
+@media(max-width:760px){.w{bottom:28px}.w p{font-size:17px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Un filo</b><button class="b" data-go="-1">Scrivimi</button></header>
+<main>
+<section><div class="w"><h2>A volte è tutto insieme</h2><p>Lavoro, sonno, famiglia, quella frase di tre anni fa. Scorri piano.</p></div></section>
+<section><div class="w"><h2>Si parte da un capo qualsiasi</h2><p>Il primo incontro serve a conoscersi. Cinquanta minuti, in studio o in video, senza impegno a continuare.</p></div></section>
+<section><div class="w"><h2>Non si tira, si allenta</h2><p>Di solito una volta a settimana. 60 € a seduta, detraibili. Coppie e adolescenti il pomeriggio.</p></div></section>
+<section><div class="w"><h2>Poi un giorno è solo un filo</h2><p>Dottoressa Anna Lorenzi, psicoterapeuta. Via dei Mille 7, terzo piano, c’è l’ascensore.</p></div></section>
+<section><div class="w"><h2>E ci fai quello che vuoi</h2><form><label>La tua email<input type="email" required></label><button class="b">Scrivimi, rispondo io</button><p class="ms" role="status"></p></form><p class="cr" style="margin-inline:auto">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0xe7e3d8,fov:26,fovM:36,exp:1.06});if(K){const{T,S,C,mat,mesh,kf,lerp,seg}=K,P=Math.PI;
+K.env([.55,.54,.5],[[-5,6,4,5,5,3,2.8,2.4]]);K.hemi(0xffffff,0xd6cdb8,.85);K.sun(0xfff0d8,2.6,-5,7,8,7);
+const wall=mesh(new T.PlaneGeometry(60,40),mat(0xe7e3d8,1),S,0,0,-1.6);
+/* lana: due capi ritorti, disegnati nella texture */const yarn=K.tex(256,64,(g,w,h)=>{g.fillStyle='#c8371f';g.fillRect(0,0,w,h);for(let i=-2;i<10;i++){const x=i*32,q=g.createLinearGradient(x,0,x+32,0);q.addColorStop(0,'rgba(70,5,0,.65)');q.addColorStop(.5,'rgba(255,150,110,.35)');q.addColorStop(1,'rgba(70,5,0,.65)');g.fillStyle=q;g.beginPath();g.moveTo(x,0);g.lineTo(x+32,0);g.lineTo(x+72,h);g.lineTo(x+40,h);g.fill()}for(let i=0;i<240;i++){g.strokeStyle=K.rnd()<.5?'rgba(255,190,150,.25)':'rgba(90,10,0,.25)';g.lineWidth=1;const x=K.rnd(w),y=K.rnd(h);g.beginPath();g.moveTo(x,y);g.lineTo(x+14,y+K.rnd(16,26));g.stroke()}});yarn.wrapS=yarn.wrapT=T.RepeatWrapping;yarn.repeat.set(58,1);
+const N=K.small?520:760,RS=9,n=(i,k)=>Math.sin(i*k*1.7+k*3)*.6+Math.sin(i*k*3.1+k)*.4;
+const shp=[u=>{const a=u*P*2;const r=1.55+.32*n(a,3)+.2*Math.sin(a*23);return[r*Math.cos(a*11+1.1*Math.sin(a*3))*Math.sin(a*7.3+.6),r*Math.sin(a*11+1.1*Math.sin(a*3))*Math.sin(a*7.3+.6),r*Math.cos(a*7.3+.6)*.85]},
+u=>{const a=u*P*2,k=Math.sin(u*P);return[lerp(-5.4,5.4,u)+1.9*k*Math.sin(a*6+.4),1.55*k*Math.cos(a*5.2)+.4*k*Math.sin(a*9),.75*k*Math.sin(a*7.7)]},
+u=>{const a=u*P*2,k=Math.sin(u*P)**.6;return[lerp(-6.8,6.8,u)+.95*k*Math.sin(a*4),.72*k*Math.cos(a*4)-.1,.22*k*Math.sin(a*4+1)]},
+u=>[lerp(-9,9,u),.10*Math.sin(u*P*4)-.0,0],null];
+/* ultima forma: una casa disegnata con lo stesso filo */const H=[[-9,-1.15],[-1.55,-1.15],[-1.55,.35],[-1.95,.2],[0,1.75],[1.95,.2],[1.55,.35],[1.55,-1.15],[.45,-1.15],[.45,-.1],[-.4,-.1],[-.4,-1.15],[.45,-1.15],[9,-1.15]],Hl=[0];for(let i=1;i<H.length;i++)Hl.push(Hl[i-1]+Math.hypot(H[i][0]-H[i-1][0],H[i][1]-H[i-1][1]));shp[4]=u=>{const d=u*Hl[Hl.length-1];let i=1;while(i<H.length-1&&d>Hl[i])i++;const k=(d-Hl[i-1])/(Hl[i]-Hl[i-1]);return[lerp(H[i-1][0],H[i][0],k),lerp(H[i-1][1],H[i][1],k),(i>9&&i<13?.12:0)]};
+const pre=shp.map(f=>{const a=new Float32Array((N+1)*3);for(let i=0;i<=N;i++)a.set(f(i/N),i*3);return a});
+/* smussa la casa */{const a=pre[4];for(let r=0;r<5;r++)for(let i=1;i<N;i++)for(let k=0;k<2;k++)a[i*3+k]=(a[i*3-3+k]+a[i*3+k]*2+a[i*3+3+k])/4}
+const g=new T.BufferGeometry,V=(N+1)*(RS+1),ps=new Float32Array(V*3),nr=new Float32Array(V*3),uv=new Float32Array(V*2),ix=[];for(let i=0;i<=N;i++)for(let j=0;j<=RS;j++){const k=i*(RS+1)+j;uv[k*2]=i/N;uv[k*2+1]=j/RS;if(i<N&&j<RS){const b=k+RS+1;ix.push(k,b,k+1,b,b+1,k+1)}}g.setAttribute('position',new T.BufferAttribute(ps,3));g.setAttribute('normal',new T.BufferAttribute(nr,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(ix);const ym=mesh(g,mat(0xffffff,.95,0,{map:yarn,bumpMap:yarn,bumpScale:2}));ym.frustumCulled=false;
+const L=new Float32Array((N+1)*3),t1=new T.Vector3,nn=new T.Vector3(0,0,1),bb=new T.Vector3;
+K.run((t,dt,w)=>{const i0=Math.min(3,Math.floor(t)),A=pre[i0],B=pre[i0+1],f=t-i0,mx=K.mx*4*(C.aspect>1?1:.5),my=K.my*2.2;for(let i=0;i<=N;i++){const u=i/N,k=K.seg(.12+.0*u,.88,K.cl(f*1.35-(i0<3?Math.abs(u-.5)*0+u*.35:Math.abs(u-.5)*.6))),q=i*3;let x=lerp(A[q],B[q],k),y=lerp(A[q+1],B[q+1],k),z=lerp(A[q+2],B[q+2],k);if(!K.calm){const br=1-seg(2.5,3);x+=.035*br*Math.sin(w*.8+u*40);y+=.04*Math.sin(w*.7+u*31)*(.35+br);const dx=x-mx,dy=y-my,d=Math.exp(-(dx*dx+dy*dy)*1.1);z+=d*.5;y+=d*dy*.35;x+=d*dx*.35}L[q]=x;L[q+1]=y;L[q+2]=z}
+ nn.set(0,0,1);const rad=kf([[0,.135],[1,.125],[3,.115],[4,.1]]);for(let i=0;i<=N;i++){const a=Math.max(0,i-1)*3,b=Math.min(N,i+1)*3;t1.set(L[b]-L[a],L[b+1]-L[a+1],L[b+2]-L[a+2]).normalize();nn.addScaledVector(t1,-nn.dot(t1)).normalize();bb.crossVectors(t1,nn);for(let j=0;j<=RS;j++){const q=j/RS*P*2,c=Math.cos(q),s=Math.sin(q),o=(i*(RS+1)+j)*3,X=nn.x*c+bb.x*s,Y=nn.y*c+bb.y*s,Z=nn.z*c+bb.z*s;nr[o]=X;nr[o+1]=Y;nr[o+2]=Z;ps[o]=L[i*3]+X*rad;ps[o+1]=L[i*3+1]+Y*rad;ps[o+2]=L[i*3+2]+Z*rad}}g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;
+ ym.rotation.y=(1-seg(.4,1))*(w*.12);const po=K.po;C.position.set(K.mx*.3,K.my*.2,po?14.5:kf([[0,12],[1,13.5],[3,12.5],[4,15]]));C.lookAt(0,po?kf([[0,-1.3],[4,-1.5]]):kf([[0,-.95],[3,-.95],[4,-1.75]]),0)})}
+}
+</script></body></html>

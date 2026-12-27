@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Lucciola Edizioni</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Casa editrice: una libreria al buio da esplorare con una lampada. Modello dimostrativo di Remo Scano, marchio e libri inventati.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Una stanza sola: si cammina lungo lo scaffale, la luce è in mano a chi guarda. Niente scroll. */
+@font-face{font-family:Lume;src:url(../lib/instrument-serif-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lume;font-style:italic;src:url(../lib/instrument-serif-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:400;src:url(../lib/hanken-grotesk-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:700;src:url(../lib/hanken-grotesk-700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0c1a1c;color:#f3ead9;font:16px/1.5 Hanken,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas.over{cursor:pointer}canvas.drag{cursor:grabbing}
+button,.b{font:700 15px/1 Hanken,system-ui,sans-serif;min-height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+h1,h2,h3{font-family:Lume,Georgia,serif;font-weight:400;margin:0;line-height:1}p{margin:0}a{color:inherit}
+header{position:fixed;inset:0 0 auto;padding:14px max(16px,2.5vw);display:flex;align-items:center;gap:6px;pointer-events:none;z-index:3}header>*{pointer-events:auto}
+header h1{font-size:28px;margin-right:auto}
+#hint{position:fixed;left:0;right:0;bottom:26px;text-align:center;font:italic 24px/1.2 Lume,Georgia,serif;padding:0 20px;pointer-events:none;transition:opacity .6s}
+#sheet{position:fixed;z-index:2;right:max(24px,6vw);top:50%;width:min(390px,36vw);transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .5s .35s,visibility 0s .9s}
+.open #sheet{opacity:1;visibility:visible;transition:opacity .5s .45s}.open #hint{opacity:0}
+#sheet::before{content:'';position:absolute;z-index:-1;inset:-70px -120px -70px -70px;background:radial-gradient(closest-side,rgba(7,15,17,.94) 55%,rgba(7,15,17,0))}#sheet h2{font-size:clamp(38px,4.4vw,62px)}#sheet .a{font:italic 24px/1.2 Lume,Georgia,serif;margin:10px 0 20px}
+#sheet .m{color:#c3cbbf;margin:16px 0 20px;font-size:15px}
+.main{background:#ffd98a;color:#0c1a1c;border-radius:3px;padding:0 20px}
+#cat{position:fixed;inset:0;z-index:4;background:#f3ead9;color:#0c1a1c;overflow:auto;padding:84px max(20px,8vw) 60px}
+#cat[hidden]{display:none}#cat h2{font-size:clamp(44px,8vw,110px);margin-bottom:28px}
+#cat ul{list-style:none;margin:0;padding:0;border-top:1px solid}#cat li button{width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px;border-bottom:1px solid;padding:16px 0;text-align:left;font-weight:400;font-size:16px;line-height:1.3}
+#cat li b{font:400 clamp(22px,3vw,34px)/1.05 Lume,Georgia,serif}
+#cat footer{margin-top:36px;max-width:56ch}.cat header{color:#0c1a1c}
+#bag{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ #sheet::before{inset:-60px -40px -40px;background:linear-gradient(rgba(7,15,17,0),rgba(7,15,17,.95) 30%)}#sheet{left:20px;right:20px;width:auto;top:auto;bottom:18px;transform:none}#sheet::before{content:'';position:absolute;z-index:-1;inset:-70px -120px -70px -70px;background:radial-gradient(closest-side,rgba(7,15,17,.94) 55%,rgba(7,15,17,0))}#sheet h2{font-size:36px}#sheet .a{font-size:20px;margin:6px 0 10px}#sheet .m{margin:8px 0 12px;font-size:14px}#sheet .t{font-size:15px}
+ header h1{font-size:23px}header button{padding:0 9px}#hint{font-size:21px}
+ #cat li button{grid-template-columns:minmax(0,1fr) auto}#cat li span:nth-child(2){grid-row:2;grid-column:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Scaffale: frecce per spostarti, Invio per aprire il libro al centro"></canvas>
+<header><h1>Lucciola</h1><button id="bc" type="button" aria-expanded="false">Catalogo</button><button id="bag" type="button">Borsa 0</button></header>
+<p id="hint">La luce la tieni tu. Scorri lungo lo scaffale, tocca un libro.</p>
+<section id="sheet" aria-live="polite"><h2></h2><p class="a"></p><p class="t" hidden></p><p class="m"></p><button class="main" id="back" type="button">Rimettilo a posto</button><button id="rd" type="button">Leggi l’inizio</button><button id="add" type="button"></button></section>
+<section id="cat" hidden><h2>Quattordici libri, tutti in ristampa</h2><ul></ul><footer>Concept dimostrativo: casa editrice, titoli e autori sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></footer></section>
+<script src="../lib/three-0.160.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),T=THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* titolo, autore, colore tela, inchiostro, altezza, spessore, pagine, prezzo, disegno, inizio */
+const B=[
+['Il custode dei fari spenti','Ada Morelli','#c8452d','#f6e3c0',2.35,.36,248,18,'faro','Nessuno mi aveva detto che un faro spento pesa più di uno acceso. Lo scoprii la prima notte, contando i gradini al buio.'],
+['Sale','Ivo Cardin','#e9dcc0','#1c3a4a',1.95,.2,112,14,'onde','Mio padre misurava le estati in sacchi. Quella in cui smise di parlare furono quarantuno.'],
+['Manuale per perdersi in città','Teresa Lanfranchi','#1f5a50','#f2c14e',2.2,.42,304,20,'mappa','Prima regola: esci senza chiedere l’ora. Seconda regola: gira sempre verso il rumore di piatti.'],
+['Otto finestre','Bruno Sasso','#22395b','#f0a58f',2.1,.28,176,16,'finestre','Dalla mia finestra ne vedevo altre otto. In cinque non succedeva niente, ed erano quelle che guardavo di più.'],
+['La zia che riparava orologi','Nives Contarini','#d8a23a','#3a1713',2.3,.5,352,21,'cerchi','Zia Olga diceva che un orologio fermo non è rotto: sta solo aspettando che qualcuno smetta di avere fretta.'],
+['Piccola teoria del pane','Marta Ghedini','#b98a5e','#fff3dc',1.85,.24,128,15,'pane','La farina ascolta. Se entri in cucina arrabbiato, lei lo sa prima di te.'],
+['Volevo solo il mare','Elio Tarquini','#2f7f97','#fbeecb',2.25,.33,216,17,'sole','Partimmo in tre con una cartina sbagliata. Fu la cosa migliore che ci capitò quell’anno.'],
+['Nomi di alberi','Livia Sorrentino','#3f5b2e','#e9e2b6',2.4,.46,320,22,'foglie','Quando dimenticava i nostri nomi, mia nonna ricordava ancora quelli degli alberi. Così diventammo un bosco.'],
+['Silenzio, si smonta','Corrado Bini','#161616','#e4532f',2.05,.3,192,16,'righe','L’ultimo spettacolo è quello che nessuno vede: venti minuti, sei uomini, e il palazzo del re torna compensato.'],
+['Lettere a un vicino','Rosa Achilli','#d98c8a','#4a1420',1.9,.22,120,14,'buste','Gentile signor Neri, il suo gatto dorme sul mio balcone da undici giorni. Non gliene chiedo la restituzione.'],
+['Geografia delle scale','Dario Fumagalli','#6b4a7a','#f5d9a0',2.3,.38,264,19,'scale','Ogni palazzo ha una scala che scende un piano più del necessario. Io le cerco per mestiere.'],
+['Inverno, istruzioni','Kaja Brandt','#c9d3d6','#22395b',2.15,.26,152,16,'neve','Metti l’acqua. Accendi la luce piccola. Lascia che la neve faccia il resto: è pagata per questo.'],
+['Il mestiere di aspettare','Pietro Valsecchi','#8c2b2f','#f3d6b8',2.2,.44,296,19,'punti','Ho fatto il guardiano, il pescatore e il marito. In fondo è sempre stato lo stesso lavoro.'],
+['Tutto quello che luccica','Ines Caruso','#274a3a','#ffd98a',2.35,.34,232,18,'lucciole','La prima lucciola la trovai in ascensore. Salimmo insieme fino al sesto.']];
+
+let R;try{R=new T.WebGLRenderer({canvas:$('#c'),antialias:true})}catch(e){}
+const cat=$('#cat'),bc=$('#bc');$('#cat ul').innerHTML=B.map((b,i)=>`<li><button type="button" data-i="${i}"><b>${b[0]}</b><span>${b[1]}</span><span>${b[7]} €</span></button></li>`).join('');
+const showCat=v=>{cat.hidden=!v;document.body.classList.toggle('cat',v);bc.setAttribute('aria-expanded',v);bc.textContent=v?'Torna allo scaffale':'Catalogo'};bc.onclick=()=>showCat(cat.hidden);
+let bag=0;const euro=n=>n+' €';
+
+if(!R)showCat(true);else{
+const small=innerWidth<760,S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,60);S.background=new T.Color(0x070f11);S.fog=new T.Fog(0x070f11,11,24);
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.25;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.redo=()=>{f(g,w,h);t.needsUpdate=true};return t},P=o=>new T.MeshStandardMaterial(o),mesh=(g,m,p,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;p&&p.add(q);return q};
+{const e=new T.Scene();e.background=new T.Color(.02,.035,.04);const p=new T.Mesh(new T.PlaneGeometry(5,3),new T.MeshBasicMaterial({color:new T.Color(3,2.2,1.3),side:2}));p.position.set(-3,4,3);p.lookAt(0,0,0);e.add(p);S.environment=new T.PMREMGenerator(R).fromScene(e,.05).texture}
+/* tela, legno, muro */
+const weave=tex(256,256,(c,w)=>{c.fillStyle='#808080';c.fillRect(0,0,w,w);for(let i=0;i<w;i+=4)for(let j=0;j<w;j+=4){const k=(i+j)/4%2;c.fillStyle=k?`rgba(255,255,255,${.25+rnd()*.3})`:`rgba(0,0,0,${.25+rnd()*.3})`;c.fillRect(i,j,4,k?3:4)}});weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(4,5);
+const wood=tex(2048,256,(c,w,h)=>{c.fillStyle='#5b3522';c.fillRect(0,0,w,h);for(let i=0;i<260;i++){const y=rnd()*h,a=rnd()*20-10;c.strokeStyle=rnd()<.6?'#321a10':'#8a5636';c.globalAlpha=.12+rnd()*.35;c.lineWidth=.6+rnd()*2.6;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(w*.3,y+a,w*.6,y-a,w,y+a*.5);c.stroke()}c.globalAlpha=1});wood.wrapS=T.RepeatWrapping;wood.repeat.set(2,1);
+const wall=tex(1024,1024,(c,w)=>{c.fillStyle='#17393b';c.fillRect(0,0,w,w);for(let i=0;i<5200;i++){c.fillStyle=rnd()<.5?'rgba(255,255,255,.022)':'rgba(0,0,0,.05)';const r=4+rnd()*34;c.beginPath();c.ellipse(rnd()*w,rnd()*w,r,r*.35,rnd()*3,0,7);c.fill()}});wall.wrapS=wall.wrapT=T.RepeatWrapping;wall.repeat.set(5,2);
+mesh(new T.PlaneGeometry(60,20),P({map:wall,roughness:.95}),S,0,2,-1.15);
+const wm=P({map:wood,roughness:.45}),LEN=30;for(const y of[-.09,3.35]){mesh(new T.BoxGeometry(LEN,.18,2),wm,S,0,y,0)}mesh(new T.BoxGeometry(LEN,.05,.05),P({color:0xc79a4b,metalness:1,roughness:.3}),S,0,-.02,1.01);
+
+/* disegni di copertina */
+const art=(c,w,h,k,a,b)=>{c.fillStyle=b;c.strokeStyle=b;c.lineWidth=w*.012;c.lineCap='round';const X=w/2,Y=h*.62,L=(x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()},O=(x,y,r,f=1)=>{c.beginPath();c.arc(x,y,r,0,7);f?c.fill():c.stroke()};
+ ({faro(){c.beginPath();c.moveTo(X-w*.1,h*.92);c.lineTo(X-w*.06,h*.5);c.lineTo(X+w*.06,h*.5);c.lineTo(X+w*.1,h*.92);c.fill();c.fillRect(X-w*.08,h*.46,w*.16,h*.02);c.fillRect(X-w*.045,h*.41,w*.09,h*.045);c.globalAlpha=.22;c.beginPath();c.moveTo(X,h*.43);c.lineTo(w,h*.33);c.lineTo(w,h*.55);c.fill();c.globalAlpha=1},
+ onde(){for(let j=0;j<11;j++){c.beginPath();for(let x=0;x<=w;x+=6)c.lineTo(x,h*(.46+j*.045)+Math.sin(x/w*12+j*.7)*h*.012*(1+j*.15));c.stroke()}},
+ mappa(){for(let i=0;i<9;i++){L(w*(.12+i*.1),h*.42,w*(.05+i*.115),h*.92)}for(let i=0;i<7;i++)L(w*.08,h*(.45+i*.075),w*.92,h*(.42+i*.08));c.fillStyle=a;O(w*.6,h*.66,w*.1);c.fillStyle=b;O(w*.6,h*.66,w*.045)},
+ finestre(){for(let i=0;i<8;i++){const x=w*(.16+(i%4)*.18),y=h*(.44+(i>>2)*.24);i===5?c.fillRect(x,y,w*.13,h*.18):c.strokeRect(x,y,w*.13,h*.18)}},
+ cerchi(){for(let i=1;i<9;i++)O(X,h*.67,w*.042*i,0);for(let i=0;i<12;i++){const q=i*.5236;L(X+Math.cos(q)*w*.36,h*.67+Math.sin(q)*w*.36,X+Math.cos(q)*w*.4,h*.67+Math.sin(q)*w*.4)}L(X,h*.67,X+w*.12,h*.57)},
+ pane(){c.beginPath();c.ellipse(X,h*.68,w*.34,h*.14,0,0,7);c.fill();c.strokeStyle=a;for(let i=-2;i<3;i++)L(X+i*w*.11-w*.03,h*.74,X+i*w*.11+w*.05,h*.61)},
+ sole(){c.beginPath();c.arc(X,h*.68,w*.24,Math.PI,0);c.fill();for(let i=0;i<7;i++)c.fillRect(w*(.1+i*.03),h*(.7+i*.032),w*(.8-i*.06),h*.012)},
+ foglie(){for(let i=0;i<12;i++){c.save();c.translate(w*(.2+(i%4)*.2),h*(.48+(i/4|0)*.16));c.rotate((i*1.7)%3-1.4);c.beginPath();c.moveTo(0,-h*.055);c.quadraticCurveTo(w*.09,0,0,h*.055);c.quadraticCurveTo(-w*.09,0,0,-h*.055);c.fill();c.restore()}},
+ righe(){for(let i=0;i<14;i++)c.fillRect(w*(.08+i*.062),h*.44,w*(i%3?.012:.034),h*.48*(1-((i*7)%5)*.12))},
+ buste(){for(let i=0;i<4;i++){const x=w*(.18+i*.07),y=h*(.46+i*.1);c.fillStyle=i%2?a:b;c.fillRect(x,y,w*.46,h*.17);c.strokeRect(x,y,w*.46,h*.17);L(x,y,x+w*.23,y+h*.09);L(x+w*.23,y+h*.09,x+w*.46,y)}},
+ scale(){c.beginPath();c.moveTo(w*.1,h*.92);for(let i=0;i<8;i++){c.lineTo(w*(.1+i*.1),h*(.92-i*.06));c.lineTo(w*(.2+i*.1),h*(.92-i*.06))}c.lineTo(w*.9,h*.92);c.fill()},
+ neve(){for(let i=0;i<70;i++)O(rnd()*w,h*(.4+rnd()*.55),w*(.004+rnd()*.012));c.lineWidth=w*.009;for(let i=0;i<6;i++){const q=i*1.047;L(X,h*.67,X+Math.cos(q)*w*.24,h*.67+Math.sin(q)*w*.24)}},
+ punti(){for(let i=0;i<9;i++)for(let j=0;j<9;j++)O(w*(.14+i*.09),h*(.46+j*.053),w*.024*(1-Math.hypot(i-6,j-3)/9))},
+ lucciole(){for(let i=0;i<26;i++){const x=rnd()*w,y=h*(.4+rnd()*.54),r=w*(.02+rnd()*.05),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,b);g.addColorStop(1,'rgba(255,217,138,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}}})[k]()};
+const wrapT=(c,t,x,y,w,l,al)=>{let r='';for(const q of t.split(' ')){if(c.measureText(r+q).width>w&&r){c.fillText(r.trim(),x,y);y+=l;r=''}r+=q+' '}c.fillText(r.trim(),x,y);return y+l};
+const books=[],txs=[];let x=-LEN/2+1.6;const W=1.52,paper=P({color:0xeadfc6,roughness:.9}),edge=P({roughness:.9,map:tex(64,256,(c,w,h)=>{c.fillStyle='#e6d9bb';c.fillRect(0,0,w,h);for(let i=0;i<w;i++){c.fillStyle=`rgba(90,60,30,${rnd()*.28})`;c.fillRect(i,0,1,h)}})});
+/* riempitivi: libri senza titolo che danno corpo allo scaffale */
+const filler=(px,n)=>{const cols=['#3b2a25','#51402f','#28393a','#5d2f2a','#39402c','#6b5a44','#23272f'];let q=px;for(let i=0;i<n;i++){const t=.16+rnd()*.3,h=1.6+rnd()*.75,m=mesh(new T.BoxGeometry(t-.012,h,1.35+rnd()*.15),P({color:cols[rnd()*7|0],roughness:.85,bumpMap:weave,bumpScale:1.2}),S,q+t/2,h/2,-.12-rnd()*.12);if(rnd()<.6){const g=P({color:0xb98f4a,metalness:.8,roughness:.4});for(const y of[.3,-.3])mesh(new T.BoxGeometry(t-.01,.018,.01),g,m,0,y*h,.68+.05)}q+=t}return q};
+x=filler(x,5)+.03;
+B.forEach((b,i)=>{const[ti,au,a,k,h,t,,,dr,inc]=b,g=new T.Group(),cl=P({color:a,roughness:.8,bumpMap:weave,bumpScale:1.6}),rs=i*37+5;
+ const spine=tex(128*Math.max(1,Math.round(t*8)),1024,(c,w,H)=>{c.fillStyle=a;c.fillRect(0,0,w,H);c.fillStyle=k;c.fillRect(0,H*.045,w,H*.006);c.fillRect(0,H*.95,w,H*.006);c.save();c.translate(w/2,H*.075);c.rotate(Math.PI/2);c.textBaseline='middle';let s=Math.min(w*.62,120);c.font=`${s}px Lume,Georgia,serif`;const mw=H*.62;while(c.measureText(ti).width>mw){s-=2;c.font=`${s}px Lume,Georgia,serif`}c.fillText(ti,0,0);c.textAlign='right';let z=Math.min(s*.55,44);c.font=`italic ${z}px Lume,Georgia,serif`;c.fillText(au,H*.85,0);c.restore()});
+ const cover=tex(768,1100,(c,w,H)=>{sd=rs;c.fillStyle=a;c.fillRect(0,0,w,H);art(c,w,H,dr,a,k);c.fillStyle=k;c.font='104px Lume,Georgia,serif';const y=wrapT(c,ti,w*.09,H*.13,w*.82,98);c.font='italic 46px Lume,Georgia,serif';c.fillText(au,w*.09,y-22)});
+ const page=tex(768,1100,(c,w,H)=>{c.fillStyle='#f1e7cf';c.fillRect(0,0,w,H);const g=c.createLinearGradient(0,0,w*.22,0);g.addColorStop(0,'rgba(70,45,20,.5)');g.addColorStop(1,'rgba(70,45,20,0)');c.fillStyle=g;c.fillRect(0,0,w*.22,H);c.fillStyle='#1d120a';c.font='italic 40px Lume,Georgia,serif';c.fillText('1',w*.5,H*.16);c.font='52px Lume,Georgia,serif';wrapT(c,inc,w*.14,H*.28,w*.74,66)});
+ txs.push(spine,cover,page);
+ const pt=t-.06;mesh(new T.BoxGeometry(W-.05,h-.08,pt),[edge,paper,edge,edge,paper,paper],g,W/2-.015,0,0);
+ mesh(new T.BoxGeometry(.03,h,t),[cl,P({map:spine,roughness:.72,bumpMap:weave,bumpScale:1.1}),cl,cl,cl,cl],g,0,0,0);mesh(new T.BoxGeometry(W,h,.03),cl,g,W/2,0,-t/2+.015);
+ const pg=mesh(new T.PlaneGeometry(W-.06,h-.08),P({map:page,roughness:.9}),g,W/2-.015,0,pt/2+.003);
+ const f=new T.Group();f.position.set(0,0,t/2-.015);g.add(f);mesh(new T.BoxGeometry(W,h,.03),[cl,cl,cl,cl,P({map:cover,roughness:.72,bumpMap:weave,bumpScale:1.1}),P({color:k,roughness:.9})],f,W/2,0,0);
+ g.f=f;g.t=t;g.h=h;g.home=[x+t/2,h/2,.62];g.k=0;g.o=0;g.hv=0;g.i=i;g.position.set(...g.home);g.rotation.y=Math.PI/2;S.add(g);g.traverse(q=>q.bk=g);books.push(g);x+=t+.015;
+ if(i===2||i===5||i===8||i===11){x+=.12;x=filler(x,2+(i%3))+.14}});
+filler(x+.05,4);
+document.fonts&&Promise.all(['100px Lume','italic 40px Lume'].map(f=>document.fonts.load(f))).then(()=>txs.forEach(t=>t.redo()));
+/* ripiano sopra, solo ombre */
+{let q=-LEN/2+1;while(q<LEN/2-2)q=filler(q,3)+rnd()*.5;S.children.slice(-0)}
+S.children.forEach(o=>{});
+/* luce in mano */
+const lamp=new T.SpotLight(0xffc47a,95,16,.42,.85,1.7);lamp.castShadow=true;lamp.shadow.mapSize.set(small?1024:2048,small?1024:2048);lamp.shadow.bias=-.0004;lamp.shadow.normalBias=.02;S.add(lamp,lamp.target);
+S.add(new T.HemisphereLight(0x5f8f96,0x120a06,.55));const fly=new T.PointLight(0xe9ff8a,1.6,2.6,1.8);S.add(fly);const fm=new T.Mesh(new T.SphereGeometry(.018,10,8),new T.MeshBasicMaterial({color:0xf4ffb0}));S.add(fm);
+const halo=new T.Sprite(new T.SpriteMaterial({map:tex(128,128,(c)=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(240,255,160,.9)');g.addColorStop(.2,'rgba(230,255,130,.35)');g.addColorStop(1,'rgba(220,255,120,0)');c.fillStyle=g;c.fillRect(0,0,128,128)}),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.setScalar(.34);S.add(halo);
+const dN=small?90:180,dg=new T.BufferGeometry(),dp=new Float32Array(dN*3);for(let i=0;i<dN;i++){dp[i*3]=(rnd()-.5)*9;dp[i*3+1]=rnd()*3.6;dp[i*3+2]=1+rnd()*3}dg.setAttribute('position',new T.BufferAttribute(dp,3));const dust=new T.Points(dg,new T.PointsMaterial({color:0xffd9a0,size:.012,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false}));S.add(dust);
+
+const lim=[books[0].home[0]+.2,books[B.length-1].home[0]-.2];let rdg=false,cx=books[1].home[0],tx=books[2].home[0]+.1,mx=.12,my=.1,lx=mx,ly=my,sel=null,W0,H0,port,last=0,drag=null,moved=0,hov=null,fx=0,fy=1.5;
+const size=()=>{W0=innerWidth;H0=innerHeight;port=W0<761;R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(W0,H0,false);C.aspect=W0/H0;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+const pick=(X,Y)=>{const r=new T.Raycaster;r.setFromCamera(new T.Vector2(X/W0*2-1,1-Y/H0*2),C);const h=r.intersectObjects(books,true)[0];return h?h.object.bk:null};
+const open=g=>{sel=g;const b=B[g.i];tx=g.home[0];$('#sheet h2').textContent=b[0];$('#sheet .a').textContent='di '+b[1];$('#sheet .t').textContent='«'+b[9]+'»';$('#sheet .t').hidden=true;$('#sheet .m').textContent=`${b[6]} pagine, cucito a filo, copertina in tela`;$('#add').textContent='Metti nella borsa, '+euro(b[7]);rdg=false;$('#rd').textContent='Leggi l’inizio';document.body.classList.add('open');showCat(false)},close=()=>{sel=null;document.body.classList.remove('open')};
+$('#rd').onclick=()=>{rdg=!rdg;$('#rd').textContent=rdg?'Chiudilo':'Leggi l’inizio';$('#sheet .t').hidden=!rdg};$('#back').onclick=()=>{close();$('#c').focus()};$('#add').onclick=()=>{bag++;$('#bag').textContent='Borsa '+bag;$('#add').textContent='Nella borsa'};$('#bag').onclick=()=>{$('#hint').textContent=bag?'Questa è una demo: la borsa resta qui, niente si compra.':'La borsa è vuota. Tocca un libro.';close()};
+$('#cat ul').onclick=e=>{const b=e.target.closest('button');if(b)open(books[+b.dataset.i])};
+const cv=$('#c');cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:tx};moved=0;try{cv.setPointerCapture(e.pointerId)}catch(q){}});cv.addEventListener('pointermove',e=>{mx=e.clientX/W0*2-1;my=1-e.clientY/H0*2;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.abs(dy)>Math.abs(dx)?dy:dx;moved=Math.max(moved,Math.abs(d));if(moved>6){if(sel){close();drag.t=tx;drag.x=e.clientX;drag.y=e.clientY}tx=drag.t-d*(port?.0085:.0058);cv.classList.add('drag')}}else{hov=pick(e.clientX,e.clientY);cv.classList.toggle('over',!!hov)}});
+const up=e=>{if(drag&&moved<=6){const g=pick(e.clientX,e.clientY);sel?(g===sel&&!rdg?$('#rd').click():close()):g&&open(g)}drag=null;cv.classList.remove('drag')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>drag=null);
+addEventListener('wheel',e=>{if(!cat.hidden)return;if(sel)close();tx+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*.0026},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();showCat(false)}if(!cat.hidden||e.target.closest('button'))return;const n=books.reduce((a,b)=>Math.abs(b.home[0]-tx)<Math.abs(a.home[0]-tx)?b:a);const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(s){const g=books[Math.min(B.length-1,Math.max(0,n.i+s))];sel?open(g):(tx=g.home[0],hov=g)}if(e.key==='Enter')open(hov||n)});
+const V=new T.Vector3,ea=(a,b,k)=>a+(b-a)*k;
+const loop=ms=>{requestAnimationFrame(loop);const dt=Math.min(.05,(ms-last)/1000||0),w=calm?0:ms/1000;last=ms;const q=r=>calm?1:1-Math.exp(-dt*r);
+ tx=Math.min(lim[1],Math.max(lim[0],tx));cx=ea(cx,tx,q(4.5));lx=ea(lx,mx,q(6));ly=ea(ly,my,q(6));
+ const zoom=sel?1:0,D=port?9.4:7.6;C.position.set(cx+lx*.35,1.55+ly*.12+(port?-.1:0),D);C.lookAt(cx+lx*.12,port?.95:1.38,0);C.updateMatrixWorld();
+ V.set(lx,ly,.5).unproject(C).sub(C.position).normalize();const tt=(.7-C.position.z)/V.z,px=C.position.x+V.x*tt,py=C.position.y+V.y*tt;
+ const gx=sel?ea(px,cx+(port?.2:-.75),.85):px,gy=sel?ea(py,port?1.9:1.3,.85):py;lamp.target.position.set(gx,gy,sel?1.6:.4);lamp.position.set(ea(cx,gx,.6)-.9,gy+1.7,6.6);lamp.angle=sel?.3:.36+.02*Math.sin(w*1.7);lamp.intensity=(sel?50:120)*(1+.02*Math.sin(w*9));
+ for(const g of books){const on=g===sel;g.k=ea(g.k,on?1:0,q(on?3.6:4.6));g.o=ea(g.o,on&&rdg&&g.k>.82?1:0,q(on?2.6:7));g.hv=ea(g.hv,g===hov&&!sel?1:0,q(9));const k=g.k,s=k*k*(3-2*k),out=Math.min(1,k*2.2),h=g.home,L=-1.5+g.o*.45;
+  const X=ea(h[0],cx+(port?-.72+g.o*.35:L),Math.max(0,s*1.25-.25)),Y=ea(h[1],port?1.72:1.36,s)+Math.sin(w*.9)*.02*s,Z=h[2]+g.hv*.22+out*1.5+s*(port?.2:.35);g.position.set(X,Y,Z);g.rotation.set(g.hv*.05*(1-k),ea(Math.PI/2,.16+lx*.12,Math.max(0,s*1.3-.3)),g.hv*0);g.f.rotation.y=-g.o*2.55;const z=port?ea(1,.8,s):ea(1,.92,s);g.scale.setScalar(z)}
+ const a=w*.35;fx=cx+Math.sin(a*1.3)*2.2+Math.sin(a*3.1)*.5;fy=1.6+Math.sin(a*1.9)*.9;fly.position.set(fx,fy,1.35+Math.sin(a*2.3)*.3);const bl=.35+.65*Math.max(0,Math.sin(w*2.1));fly.intensity=1.7*bl;fm.position.copy(fly.position);halo.position.copy(fly.position);halo.material.opacity=bl;
+ dust.position.x=cx;const p=dg.attributes.position;for(let i=0;i<dN;i++){p.array[i*3+1]+=dt*.03*(1+i%3);p.array[i*3]+=Math.sin(w*.4+i)*dt*.03;if(p.array[i*3+1]>3.6)p.array[i*3+1]=0}p.needsUpdate=true;
+ R.render(S,C)};requestAnimationFrame(loop);window.__open=i=>open(books[i])}
+}
+</script></body></html>

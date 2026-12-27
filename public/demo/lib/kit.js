@@ -1,0 +1,50 @@
+/* Attrezzi comuni delle demo 3D: scroll, luce, materiali. Nessuna composizione: quella sta in ogni pagina.
+   t = numero di sezione (0 = cima della prima, 1 = cima della seconda...), morbido. */
+window.KIT=function(o){
+const T=THREE,D=document,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=D.getElementById('c'),K={T,calm,t:0,mx:0,my:0,v:0};
+if(window.__still)D.documentElement.classList.add('still');
+D.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ms').textContent='Questa è una demo: non è stato inviato nulla.'}));
+const secs=[...D.querySelectorAll('main>section')];let tops=[],H=1;
+const meas=()=>{H=innerHeight;tops=secs.map(s=>s.offsetTop);const m=D.documentElement.scrollHeight-H;tops=tops.map((y,i)=>Math.min(y,m-(secs.length-1-i)*2))};
+const now=()=>{const y=scrollY;for(let i=tops.length-1;i>0;i--)if(y>=tops[i-1])return i-1+Math.min(1,(y-tops[i-1])/Math.max(1,tops[i]-tops[i-1]));return 0};
+let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){D.body.classList.add('flat');return null}
+const S=K.S=new T.Scene,C=K.C=new T.PerspectiveCamera(o.fov||32,1,.1,o.far||200);K.R=R;
+R.toneMapping=o.flat?T.NoToneMapping:T.ACESFilmicToneMapping;R.toneMappingExposure=o.exp||1.1;if(o.shadow!==0){R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap}
+if(o.bg!=null)S.background=new T.Color(o.bg);if(o.fog)S.fog=new T.Fog(o.fog[2]??o.bg,o.fog[0],o.fog[1]);
+K.small=innerWidth<760;
+let sd=o.seed||7;K.rnd=(a=1,b)=>{sd=(sd*16807)%2147483647;const r=sd/2147483647;return b===undefined?r*a:a+r*(b-a)};
+K.lerp=(a,b,k)=>a+(b-a)*k;K.cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));K.seg=(a,b,t=K.t)=>{const x=K.cl((t-a)/(b-a));return x*x*(3-2*x)};K.lin=(a,b,t=K.t)=>K.cl((t-a)/(b-a));K.back=x=>{const c=1.5;return x<=0?0:x>=1?1:1+(c+1)*(x-1)**3+c*(x-1)**2};
+/* valori per chiavi: K.kf([[0,v],[1,v2]]) con numeri o vettori */
+K.kf=(k,t=K.t)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const e=K.seg(k[i-1][0],k[i][0],t),a=k[i-1][1],b=k[i][1];return Array.isArray(a)?a.map((x,j)=>x+(b[j]-x)*e):a+(b-a)*e}return k[k.length-1][1]};
+K.mat=(c,r=.6,m=0,x={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...x});K.glowM=(c,i=2)=>new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i});K.flatM=(c,x={})=>new T.MeshBasicMaterial({color:c,...x});
+K.mesh=(g,m,p,x=0,y=0,z=0,s=1)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=!!s;(p||S).add(q);return q};K.grp=(p,x=0,y=0,z=0)=>{const g=new T.Group;g.position.set(x,y,z);(p||S).add(g);return g};
+K.rb=(x,y,z,r=.1)=>{const s=new T.Shape,a=x/2-r,b=z/2-r,P=Math.PI;s.absarc(a,b,r,0,P/2);s.absarc(-a,b,r,P/2,P);s.absarc(-a,-b,r,P,P*1.5);s.absarc(a,-b,r,P*1.5,P*2);const e=Math.min(r,y/2,.08)*.7,g=new T.ExtrudeGeometry(s,{depth:y-2*e,bevelSize:e,bevelOffset:-e,bevelThickness:e,bevelSegments:3,curveSegments:6});g.rotateX(-P/2);g.translate(0,e,0);return g};
+K.lathe=(p,n=48)=>new T.LatheGeometry(new T.SplineCurve(p.map(a=>new T.Vector2(...a))).getPoints(p.length*6),n);K.latheS=(p,n=48)=>new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),n);
+K.cyl=(a,b,h,n=32)=>new T.CylinderGeometry(a,b,h,n);K.ball=(r,n=32)=>new T.SphereGeometry(r,n,n*.7|0);K.box=(x,y,z)=>new T.BoxGeometry(x,y,z);
+K.tube=(p,r=.05,n=80,cl=false)=>new T.TubeGeometry(new T.CatmullRomCurve3(p.map(a=>a.isVector3?a:new T.Vector3(...a)),cl),n,r,10,cl);
+const txs=[];K.tex=(w,h,f,font)=>{const c=D.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.redo=()=>{g.clearRect(0,0,w,h);f(g,w,h);t.needsUpdate=true};t.g=g;if(font)txs.push([t,font]);return t};
+/* piano con testo: str può avere \n */
+K.text=(str,w,h,{font='Tit',size=120,color='#fff',align='center',bg,lit,p,weight=400}={})=>{const W=1024,Hh=Math.round(W*h/w),L=str.split('\n');const t=K.tex(W,Hh,g=>{if(bg){g.fillStyle=bg;g.fillRect(0,0,W,Hh)}g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';let s=size;g.font=`${weight} ${s}px ${font}`;const m=Math.max(...L.map(l=>g.measureText(l).width));if(m>W*.94){s*=W*.94/m;g.font=`${weight} ${s}px ${font}`}L.forEach((l,i)=>g.fillText(l,align==='center'?W/2:align==='left'?W*.03:W*.97,Hh/2+(i-(L.length-1)/2)*s*1.08))},font);const m=lit?K.mat(0xffffff,.8,0,{map:t,transparent:!bg}):K.flatM(0xffffff,{map:t,transparent:!bg,depthWrite:!!bg});const q=K.mesh(new T.PlaneGeometry(w,h),m,p,0,0,0,0);q.tx=t;return q};
+K.halo=K.tex(128,128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.25,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128)});
+K.glow=(c,s=1,p,x=0,y=0,z=0,op=1)=>{const q=new T.Sprite(new T.SpriteMaterial({map:K.halo,color:c,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,fog:false}));q.scale.setScalar(s);q.position.set(x,y,z);(p||S).add(q);return q};
+/* cielo sfumato: K.sky(['#..','#..']) dal basso in alto, K.sky.set(a,b) */
+K.sky=(a,b,m)=>{const u={a:{value:new T.Color(a)},b:{value:new T.Color(b)},m:{value:m??.35}},q=new T.Mesh(new T.SphereGeometry((o.far||200)*.9,24,16),new T.ShaderMaterial({side:1,depthWrite:false,fog:false,uniforms:u,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b;uniform float m;varying vec3 p;void main(){gl_FragColor=vec4(mix(a,b,smoothstep(-.05,m,p.y)),1.);\n#include <colorspace_fragment>\n}'}));q.renderOrder=-9;q.frustumCulled=false;q.onBeforeRender=()=>q.position.copy(C.position);q.u=u;S.add(q);return q};
+/* ambiente di riflessi: pannelli luminosi [x,y,z,w,h,r,g,b] */
+K.env=(amb,ps)=>{const e=new T.Scene;e.background=new T.Color(...amb);for(const[x,y,z,w,h,r,g,b]of ps){const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(r,g,b),side:2}));q.position.set(x,y,z);q.lookAt(0,0,0);e.add(q)}const old=S.environment;S.environment=new T.PMREMGenerator(R).fromScene(e,.04).texture;old&&old.dispose()};
+K.hemi=(a,b,i)=>{const l=new T.HemisphereLight(a,b,i);S.add(l);return l};
+K.sun=(c,i,x,y,z,r=8,b=-.0006)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);l.castShadow=true;const q=K.small?1024:2048;l.shadow.mapSize.set(q,q);Object.assign(l.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.5,far:Math.hypot(x,y,z)+r*2.5});l.shadow.bias=b;l.shadow.normalBias=.03;S.add(l,l.target);return l};
+K.pt=(c,i,x,y,z,d=0,k=2,p)=>{const l=new T.PointLight(c,i,d,k);l.position.set(x,y,z);(p||S).add(l);return l};
+K.inst=(g,m,n,p,s=1)=>{const q=new T.InstancedMesh(g,m,n);q.castShadow=q.receiveShadow=!!s;q.frustumCulled=false;q.instanceMatrix.setUsage(T.DynamicDrawUsage);const d=new T.Object3D;q.put=(i,x,y,z,sx=1,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>{d.position.set(x,y,z);d.scale.set(sx,sy,sz);d.rotation.set(rx,ry,rz);d.updateMatrix();q.setMatrixAt(i,d.matrix)};(p||S).add(q);return q};
+/* unisce i pezzi fermi di un gruppo in pochi oggetti: stesso aspetto, molte meno chiamate */
+K.bake=G=>{G.updateMatrixWorld(true);const inv=G.matrixWorld.clone().invert(),B={},rm=[];G.traverse(o=>{const m=o.material;if(!o.isMesh||o.isInstancedMesh||Array.isArray(m)||m.type!=='MeshStandardMaterial'||m.map||m.bumpMap||m.transparent||m.vertexColors||m.emissive.getHex()||!o.visible)return;const k=[m.roughness.toFixed(1),m.metalness.toFixed(1),m.flatShading,m.side,o.castShadow].join();(B[k]=B[k]||{m,s:o.castShadow,l:[]}).l.push(o);rm.push(o)});
+ for(const k in B){const b=B[k],P=[],Q=[],V=[];for(const o of b.l){const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(inv.clone().multiply(o.matrixWorld)),c=o.material.color,p=g.attributes.position,n=g.attributes.normal,fl=o.matrixWorld.determinant()<0;for(let i=0;i<p.count;i++){const j=fl?i-i%3+2-i%3:i;P.push(p.getX(j),p.getY(j),p.getZ(j));Q.push(n.getX(j),n.getY(j),n.getZ(j));V.push(c.r,c.g,c.b)}}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Q,3));g.setAttribute('color',new T.Float32BufferAttribute(V,3));const m=b.m.clone();m.color.set(0xffffff);m.vertexColors=true;const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=b.s;G.add(q)}rm.forEach(o=>o.parent.remove(o));return G};
+K.cam=(x,y,z,a=0,b=0,c=0)=>{C.position.set(x,y,z);C.lookAt(a,b,c)};
+const size=()=>{const w=innerWidth,h=cv.clientHeight||innerHeight;K.w=w;K.h=h;K.po=w/h<.8;R.setPixelRatio(Math.min(devicePixelRatio||1,o.dpr||(K.po?1.6:1.75)));R.setSize(w,h,false);C.aspect=w/h;C.fov=K.po?(o.fovM||(o.fov||32)*1.35):(o.fov||32);C.updateProjectionMatrix();meas();K.onsize&&K.onsize()};
+let px=0,py=0;addEventListener('pointermove',e=>{K.ptr=e.pointerType!=='touch';px=e.clientX/innerWidth*2-1;py=1-e.clientY/innerHeight*2},{passive:true});
+let cur=-1,last=0,W=0;const step=(dt,snap)=>{W+=dt;const g=now(),k=snap||calm?1:1-Math.exp(-dt*(o.soft||6)),p0=K.t;K.t+=(g-K.t)*k;K.v+=((dt?(K.t-p0)/dt:0)-K.v)*Math.min(1,dt*8);const q=1-Math.exp(-dt*5);K.mx+=(px-K.mx)*q;K.my+=(py-K.my)*q;const c=Math.min(secs.length-1,Math.floor(g+1-(o.sw||.5)));if(c!==cur){cur=c;secs.forEach((s,i)=>s.classList.toggle('on',i===c));K.onsec&&K.onsec(c)}};
+K.n=secs.length;K.go=i=>scrollTo({top:tops[i],behavior:calm?'auto':'smooth'});
+D.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>K.go(+b.dataset.go<0?secs.length-1:+b.dataset.go));
+K.run=f=>{size();addEventListener('resize',size);D.fonts&&Promise.all(txs.map(([,a])=>D.fonts.load(`100px ${a}`).catch(()=>0))).then(()=>{txs.forEach(([t])=>t.redo());meas()});addEventListener('load',meas);
+ const loop=ms=>{requestAnimationFrame(loop);const dt=Math.min(.05,(ms-last)/1000||0);last=ms;step(dt);f(K.t,dt,calm?0:W);R.render(S,C)};
+ window.__at=(t,n=30)=>{meas();const i=Math.min(tops.length-2,t|0);scrollTo(0,tops[i]+(tops[i+1]-tops[i])*(t-i));step(0,1);for(let j=0;j<n;j++){step(.04,1);f(K.t,.04,W)}R.render(S,C)};if(!window.__still)requestAnimationFrame(loop)};
+return K};

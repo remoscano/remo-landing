@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Mille Luci</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Associazione: ogni donazione è una lanterna che sale sul lago. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/young-serif-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/figtree-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/figtree-700.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Una lanterna da sola non fa luce. Poi arrivano le altre. */
+body{--bg:#0b1a33;--fg:#fff1d6;--ac:#ffb44a;--on:#1a1206;--r:99px}
+section{min-height:160vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:0;right:0;bottom:max(30px,6vh);text-align:center;padding:0 20px}.w::before{content:'';position:absolute;z-index:-1;inset:-90px 0 -10vh;background:linear-gradient(#0b1a3300,#0b1a33e0 55%)}h2{font-size:clamp(34px,5vw,74px);line-height:1}.w p{margin:12px auto 0;max-width:46ch;font-size:18px}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}form .o{background:none;color:inherit;border:2px solid var(--ac)}form .o[aria-pressed=true]{background:var(--ac);color:var(--on)}
+@media(max-width:760px){.w p{font-size:17px}h2{font-size:36px}form .o{padding:0 16px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Mille Luci</b><button class="b" data-go="-1">Accendine una</button></header>
+<main>
+<section><div class="w"><h2>Una non basta</h2><p>Ma da qualche parte si comincia. Nel 2011 eravamo in quattro, con un furgone in prestito.</p></div></section>
+<section><div class="w"><h2>Poi qualcuno si aggiunge</h2><p>Oggi portiamo la spesa a 312 famiglie, ogni venerdì, senza fare domande.</p></div></section>
+<section><div class="w"><h2>E si vede da lontano</h2><p>Di ogni euro, 91 centesimi diventano cibo. Gli altri nove sono benzina, bollette e nastro adesivo.</p></div></section>
+<section><div class="w"><h2>Manca la tua</h2><form><button type="button" class="b o" aria-pressed="false">10 €</button><button type="button" class="b o" aria-pressed="true">25 €</button><button type="button" class="b o" aria-pressed="false">50 €</button><button class="b" id="dona">Accendi la tua lanterna</button><p class="ms" role="status"></p></form><p class="cr" style="margin-inline:auto">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+document.querySelectorAll('.o').forEach(b=>b.onclick=()=>document.querySelectorAll('.o').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+const K=KIT({bg:0x0b1a33,fov:36,fovM:52,exp:1.15,fog:[30,130],far:300,shadow:0});if(K){const{T,S,C,mat,mesh,grp,kf,lerp,rnd,seg}=K,P=Math.PI;
+const sky=K.sky(0x3a4a7a,0x070f24,.5);K.hemi(0x6a80c0,0x0a1020,.7);
+/* montagne e lago */for(let j=0;j<3;j++){const s=new T.Shape;s.moveTo(-160,0);for(let i=0;i<=44;i++)s.lineTo(-160+i*7.3,6+j*5+Math.abs(Math.sin(i*1.7+j*4)*Math.sin(i*.61+j))*(13+j*7));s.lineTo(160,0);const m=mesh(new T.ShapeGeometry(s),K.flatM([0x0a1630,0x142448,0x24365f][j],{fog:false}),S,0,-.2,-70-j*22,0);const r=mesh(m.geometry,K.flatM([0x081228,0x0d1a38,0x16264a][j],{fog:false}),S,0,.1,-70-j*22,0);r.scale.y=-.55;r.renderOrder=-3}
+const wa=mesh(new T.PlaneGeometry(400,240),new T.MeshBasicMaterial({color:0x0b1a38,transparent:true,opacity:.62,fog:false}),S,0,0,-70,0);wa.rotation.x=-P/2;wa.renderOrder=-1;
+/* lanterne: corpo + bagliore, con riflesso */const N=K.small?620:1000,lg=K.latheS([[.0,-.62],[.36,-.6],[.5,-.2],[.52,.25],[.36,.62],[.0,.7]],14),cl=lg.attributes.position,vc=new Float32Array(cl.count*3);for(let i=0;i<cl.count;i++){const y=(cl.getY(i)+.62)/1.32,k=Math.pow(1-y,1.3);vc.set([1.5*k+.55,.62*k+.13,.18*k+.03],i*3)}lg.setAttribute('color',new T.BufferAttribute(vc,3));const lm=new T.MeshBasicMaterial({vertexColors:true}),A=K.inst(lg,lm,N,S,0),B=K.inst(lg,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.35}),N,S,0);B.renderOrder=-2;
+const mkP=(op,sz)=>{const g=new T.BufferGeometry,p=new Float32Array(N*3),a=new Float32Array(N);g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('a',new T.BufferAttribute(a,1));const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{s:{value:1},o:{value:op}},vertexShader:`attribute float a;varying float v;uniform float s;void main(){v=a;vec4 q=modelViewMatrix*vec4(position,1.);gl_PointSize=min(420.,s*${sz}*a/-q.z);gl_Position=projectionMatrix*q;}`,fragmentShader:'varying float v;uniform float o;void main(){float l=length(gl_PointCoord-.5)*2.;float k=pow(max(0.,1.-l),2.4);gl_FragColor=vec4(vec3(1.,.55,.18)*k*o*v,1.);}'});const q=new T.Points(g,m);q.frustumCulled=false;S.add(q);return q};const gA=mkP(.55,'4.2'),gB=mkP(.28,'3.6');gB.renderOrder=-2;
+/* traguardi: libere nel cielo, poi la parola */const free=[],word=[];for(let i=0;i<N;i++){const z=-Math.pow(rnd(),.7)*70+2;free.push([rnd(-1,1)*(9+Math.abs(z)*.62),rnd(2,7+Math.abs(z)*.42),z,rnd(6.3),rnd()])}free[0]=[0,2.2,4,0,0];
+{const c=document.createElement('canvas');c.width=520;c.height=150;const g=c.getContext('2d',{willReadFrequently:true});const go=()=>{word.length=0;g.clearRect(0,0,520,150);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';const tall=innerWidth/innerHeight<.8;c.width=tall?300:520;c.height=tall?230:150;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=(tall?'104px':'112px')+' Tit,serif';if(tall){g.font='150px Tit,serif';g.fillText('Noi',150,115)}else g.fillText('Insieme',260,78);const d=g.getImageData(0,0,c.width,c.height).data,o=[];for(let y=0;y<c.height;y+=1)for(let x=0;x<c.width;x+=1)if(d[(y*c.width+x)*4+3]>128)o.push([x,y]);const W=c.width;let sd=3;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<N;i++){const q=o[R()*o.length|0]||[0,0];const s=tall?.052:.062;word.push([(q[0]-W/2)*s,(c.height*.5-q[1])*s+(tall?14.6:13.4),-22+R()*1.2])}};go();document.fonts&&document.fonts.load('100px Tit').then(go)}
+let mine=0;document.getElementById('dona').addEventListener('click',()=>{mine=.001});const p=[0,0,0];
+K.run((t,dt,w)=>{const po=K.po,pa=gA.geometry.attributes.position.array,pb=gB.geometry.attributes.position.array,aa=gA.geometry.attributes.a.array,ab=gB.geometry.attributes.a.array;if(mine)mine+=dt;const cnt=t<.35?1:lerp(1,N,Math.pow(K.lin(.3,2.1,t),2.2));for(let i=0;i<N;i++){const f=free[i],on=i<cnt?1:0,st=i===0?0:.3+1.8*Math.pow(i/N,1/2.2),r=i===0?1:K.lin(st,st+.55,t),e=r*r*(3-2*r),wd=K.seg(2.2+f[4]*.25,2.72+f[4]*.25,t);const dr=(K.calm?0:1);let x=f[0]+Math.sin(w*.25+f[3])*.6*dr,y=lerp(.6,f[1],e)+Math.sin(w*.5+f[3]*2)*.25*dr+(i===0?seg(0,1)*1.6:0),z=f[2];const m=word[i];x=lerp(x,m[0],wd);y=lerp(y,m[1],wd)+Math.sin(w*.9+f[3])*.05*wd;z=lerp(z,m[2],wd);let s=(on||r>0?K.cl(r*5):0)*lerp(1,po?.36:.42,wd);if(i===0){s=lerp(1.15,.42,wd);if(mine){/* la tua lanterna riparte da vicino e raggiunge le altre */const k=K.cl(mine/4.5),q=k*k*(3-2*k);x=lerp(0,m[0],q)+Math.sin(mine*2)*.2*(1-q);y=lerp(1.2,m[1],q);z=lerp(6,m[2],q);s=lerp(1.2,.42,q)}}
+  const tl=Math.sin(w*.6+f[3])*.08;A.put(i,x,y,z,s,s,s,0,f[3],tl);B.put(i,x,-y*.9,z,s,-s,s,0,f[3],tl);const fl=.85+.15*Math.sin(w*7+f[3]*9);pa[i*3]=x;pa[i*3+1]=y-.25*s;pa[i*3+2]=z;pb[i*3]=x;pb[i*3+1]=-y*.9;pb[i*3+2]=z;aa[i]=ab[i]=s*fl*lerp(1,1.15,wd)}A.instanceMatrix.needsUpdate=B.instanceMatrix.needsUpdate=true;for(const q of[gA,gB]){q.geometry.attributes.position.needsUpdate=q.geometry.attributes.a.needsUpdate=true;q.material.uniforms.s.value=K.h*K.R.getPixelRatio()/(2*Math.tan(C.fov*P/360))}gA.material.uniforms.o.value=lerp(.55,.2,seg(2.2,2.9));gB.material.uniforms.o.value=lerp(.28,.12,seg(2.2,2.9));
+ C.position.set(K.mx*.8,kf([[0,2],[1,3],[2,4.2],[3,4.6]])+K.my*.3,kf([[0,12.5],[1,16],[2,18],[3,po?20:15]]));C.lookAt(K.mx*.3,kf([[0,po?1.3:1.5],[1,3.6],[2,6],[3,po?6.6:8]]),-22)})}
+}
+</script></body></html>

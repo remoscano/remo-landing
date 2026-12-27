@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ModelCard from '../components/ModelCard.astro';
+import { models } from '../data/models3d';
+import { routes, t, CAL_URL, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const c = {
+  it: {
+    title: 'Siti web 3D interattivi: modelli da provare | Remo Scano',
+    desc: 'Modelli di siti 3D da provare sul telefono: una stanza d’albergo in ventiquattro ore, un vaso al tornio, un motore che gira. Demo con marchi inventati, da adattare alla tua attività.',
+    label: 'Siti 3D', h: 'Il tuo prodotto,<br>da <em>dentro.</em>',
+    lead: 'Trentaquattro siti, uno diverso dall’altro. Basta scorrere: la scena si muove e le informazioni arrivano da sole. Provali dal telefono, sono demo vere e non video.',
+    models: 'Modelli da provare', mlead: 'I marchi sono inventati, così puoi immaginare il tuo al loro posto.',
+    how: 'Dal modello al <em>tuo sito</em>',
+    steps: [['Scegliamo l’oggetto', 'Un prodotto, un luogo, uno strumento: la cosa che i tuoi clienti devono capire o desiderare.'], ['Troviamo il gesto', 'Che cosa fa chi visita, e che cosa scopre facendolo. Approvi l’idea prima che io costruisca.'], ['Lo costruisco', 'Modello 3D, colori e testi tuoi, provati su telefono e computer.'], ['Lo colleghiamo', 'Prenotazioni, ordini o contatti: la visita finisce sempre con qualcosa da fare.']],
+    faq: 'Prima di sceglierlo',
+    qs: [['Va bene per ogni attività?', 'No. Funziona quando c’è qualcosa da mostrare: un prodotto, un luogo, un lavoro fatto a mano. Se i tuoi clienti cercano solo orari e telefono, un sito semplice li serve meglio.'], ['Google e le AI riescono a leggerlo?', 'I testi restano testo vero nella pagina, non immagini. Il 3D è uno strato in più. Per farsi trovare servono comunque pagine chiare per ogni servizio.'], ['È pesante sul telefono?', 'Più di una pagina normale. Per questo uso forme leggere, riduco gli elementi sugli schermi piccoli e lascio sempre raggiungibile il pulsante principale.'], ['Cosa ti serve da me?', 'Foto del prodotto da più lati, il logo e le tre cose che i clienti ti chiedono più spesso.']],
+    cta: 'Vuoi vederlo con il tuo marchio?', ctal: 'Raccontami cosa vendi. In 30 minuti capiamo se il 3D ti serve davvero.',
+  },
+  en: {
+    title: 'Interactive 3D websites: demos to try | Remo Scano',
+    desc: 'Demo 3D websites you can try on your phone: a hotel room over twenty-four hours, a vase on the wheel, a running engine. Invented brands, ready to adapt to your business.',
+    label: '3D websites', h: 'Your product,<br>from the <em>inside.</em>',
+    lead: 'Thirty-four websites, no two alike. Just scroll: the scene moves and the information comes to you. Try them on your phone, they are working demos, not videos.',
+    models: 'Demos to try', mlead: 'The brands are invented, so you can picture yours in their place.',
+    how: 'From demo to <em>your site</em>',
+    steps: [['We choose the object', 'A product, a place, a tool: the thing your clients need to understand or want.'], ['We find the gesture', 'What visitors do, and what they discover by doing it. You approve the idea before I build.'], ['I build it', 'Your 3D model, colours and words, tested on phone and computer.'], ['We connect it', 'Bookings, orders or enquiries: the visit always ends with something to do.']],
+    faq: 'Before you choose it',
+    qs: [['Is it right for every business?', 'No. It works when there is something to show: a product, a place, handmade work. If your clients only want opening hours and a phone number, a simple site serves them better.'], ['Can Google and AI read it?', 'The words stay real text on the page, not images. The 3D is an extra layer. To get found you still need clear pages for each service.'], ['Is it heavy on a phone?', 'Heavier than a normal page. That’s why I use light shapes, show fewer elements on small screens and keep the main button within reach.'], ['What do you need from me?', 'Photos of the product from several sides, your logo and the three things clients ask you most often.']],
+    cta: 'Want to see it with your brand?', ctal: 'Tell me what you sell. In 30 minutes we’ll work out whether you really need 3D.',
+  },
+}[lang];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.label, serviceType: 'Web Design', description: c.desc, url: new URL(routes.models[lang], Astro.site).href, provider: { '@id': `${Astro.site!.origin}/#remo` } }];
+---
+<Base lang={lang} title={c.title} description={c.desc} page="models" jsonLd={ld}>
+  <main>
+    <PageHero label={c.label} title={c.h} lead={c.lead} hue={40} />
+    <section class="band first"><div class="wrap">
+      <h2 class="h2 reveal">{c.models}</h2>
+      <p class="lead reveal ml">{c.mlead}</p>
+      <div class="list">{models.map((m, i) => <ModelCard m={m} lang={lang} eager={i < 3} stack />)}</div>
+    </div></section>
+    <section class="band iris"><div class="wrap">
+      <h2 class="h2 reveal" set:html={c.how} />
+      <ol class="steps">{c.steps.map(([h, x]) => <li class="reveal"><h3 class="h3">{h}</h3><p>{x}</p></li>)}</ol>
+    </div></section>
+    <section class="band"><div class="wrap faq">
+      <h2 class="h2 reveal">{c.faq}</h2>
+      <dl>{c.qs.map(([q, a]) => <div class="reveal"><dt class="h3">{q}</dt><dd>{a}</dd></div>)}</dl>
+    </div></section>
+    <section class="band last"><div class="wrap cta reveal">
+      <div><h2 class="h2">{c.cta}</h2><p class="lead">{c.ctal}</p></div>
+      <a class="btn" href={CAL_URL}>{L.book} →</a>
+    </div></section>
+  </main>
+</Base>
+<style>
+  .first{padding-top:clamp(56px,7vw,96px)}
+  .ml{margin:14px 0 clamp(28px,4vw,44px)}
+  .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+  .steps li{display:grid;gap:12px;align-content:start;padding-top:22px;border-top:1px solid var(--line)}
+  .steps p,dd{color:var(--ink2);font-size:16px}
+  .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px}
+  dl>div{padding:24px 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .last{padding-top:0}
+  .cta{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .cta .lead{margin-top:12px}
+  @media (max-width:980px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.list{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.steps,.faq{grid-template-columns:minmax(0,1fr)}}
+</style>

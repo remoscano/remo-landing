@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Dopotutto</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Matrimoni e feste: si cammina lungo una tavolata mentre si accendono le luci. Modello dimostrativo di Remo Scano, marchio inventato.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/kit.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/limelight-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:400;src:url(../lib/jost-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Txt;font-weight:700;src:url(../lib/jost-500.woff2) format('woff2');font-display:swap}
+:root{--h:Tit;--t:Txt}
+/* Una tavola lunghissima. Le luci si accendono al passaggio. */
+body{--bg:#2a1836;--fg:#ffeeda;--ac:#ffb35a;--on:#2a1836;--r:99px}
+section{min-height:150vh}section:last-child{min-height:100vh}
+.w{position:fixed;z-index:1;left:0;right:0;top:max(82px,12vh);text-align:center;padding:0 20px}
+h2{font-size:clamp(40px,6.6vw,100px);line-height:.95}.w{text-shadow:0 0 22px #2a1836cc,0 0 5px #2a183699}.w .b{text-shadow:none}.w p{margin:14px auto 0;max-width:44ch;font-size:19px}form{display:flex;gap:10px;justify-content:center;align-items:end;margin-top:14px;flex-wrap:wrap}form input{margin:0;width:190px}.ms{width:100%}
+@media(max-width:760px){h2{font-size:12vw}.w{top:74px}.w p{font-size:17px}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b>Dopotutto</b><button class="b" data-go="-1">La vostra data</button></header>
+<main>
+<section><div class="w"><h2>Manca solo la gente</h2><p>Matrimoni, compleanni, feste senza motivo. Noi apparecchiamo, voi arrivate. Scorri.</p></div></section>
+<section><div class="w"><h2>Una tavola sola</h2><p>Da trenta a duecento persone, tutte allo stesso tavolo. Così nessuno finisce con gli zii.</p></div></section>
+<section><div class="w"><h2>Fiori, luci, musica</h2><p>Pacchetto completo da 95 € a persona. Il gruppo suona fino all’una, poi il volume scende e restano gli amici.</p></div></section>
+<section><div class="w"><h2>E il piano per la pioggia</h2><p>C’è sempre: fienile riscaldato a venti passi, pronto lo stesso giorno, senza supplemento.</p></div></section>
+<section><div class="w"><h2>Ditelo a noi</h2><form><label>Quando?<input type="date" required></label><button class="b">È libera?</button><p class="ms" role="status"></p></form><p class="cr" style="margin-inline:auto">Concept dimostrativo: attività, indirizzi e prezzi sono inventati. <a href="/siti-3d/">Un modello di Remo Scano</a></p></div></section>
+</main>
+<script src="../lib/three-0.160.min.js"></script>
+<script src="../lib/kit.js"></script>
+<script>
+{
+const K=KIT({bg:0x2a1836,fog:[14,62],fov:38,fovM:52,exp:1.2,far:160});if(K){const{T,S,C,mat,mesh,grp,seg,kf,lerp,rnd,inst}=K,P=Math.PI;
+const sky=K.sky(0xd8607a,0x1c1238,.55);K.env([.2,.12,.2],[[0,6,-8,14,4,1.8,.8,.7],[0,8,2,4,30,.7,.5,.35]]);const hm=K.hemi(0xb090d8,0x2a1a14,.6);
+const gr=mesh(new T.PlaneGeometry(160,160),mat(0x33402c,1));gr.rotation.x=-P/2;const L=46,z0=4;
+/* tavola */mesh(K.box(2.5,.1,L),mat(0xf6ecdd,.95),S,0,1.5,z0-L/2);for(const s of[-1,1]){const g=new T.PlaneGeometry(L,.75,180,3),a=g.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,(.375-a.getY(i))*(.1+.12*Math.sin(a.getX(i)*3.4)));g.computeVertexNormals();const m=mesh(g,mat(0xf6ecdd,.95,0,{side:2}),S,s*1.25,1.14,z0-L/2);m.rotation.y=s*P/2}
+const n=26,wh=mat(0xffffff,.25),pl=inst(K.latheS([[0,.02],[.2,.02],[.34,.07],[.35,.09],[.2,.05],[0,.05]],36),wh,n*2),nap=inst(K.rb(.2,.05,.3,.02),mat(0xc9405a,.9),n*2),gl=inst(K.latheS([[0,0],[.09,.005],[.015,.02],[.013,.17],[.08,.25],[.095,.36],[.075,.44],[.068,.44],[.085,.36],[.07,.26],[0,.2]],18),new T.MeshPhysicalMaterial({color:0xffe8d0,roughness:.05,transparent:true,opacity:.42,side:2}),n*4,S,0),wn=inst(K.lathe([[.001,.2],[.072,.265],[.084,.33],[.001,.33]],16),mat(0x8a1230,.1),n*2,S,0),ch=inst(K.rb(.72,.07,.68,.05),mat(0x9a6238,.6),n*2),cb=inst(K.rb(.07,.8,.68,.03),mat(0x9a6238,.6),n*2),lg=inst(K.cyl(.03,.025,.9,6),mat(0x6a4026,.7),n*8);
+for(let i=0;i<n;i++)for(const s of[-1,1]){const k=i*2+(s>0),z=z0-1-i*1.72;pl.put(k,s*.84,1.55,z);nap.put(k,s*.84,1.6,z,1,1,1,0,rnd(-.2,.2));gl.put(k*2,s*.46,1.55,z+.24);gl.put(k*2+1,s*.42,1.55,z+.02,.86);wn.put(k,s*.46,1.55,z+.24);ch.put(k,s*1.75,.9,z);cb.put(k,s*2.08,.95,z);for(let q=0;q<4;q++)lg.put(k*4+q,s*1.75+(q&1?.3:-.3),.45,z+(q&2?.28:-.28))}
+/* fiori e candele al centro */const fc=[0xff8a7a,0xffd9c0,0xd8405e,0xfff4e2,0xf0a04a].map(c=>new T.Color(c)),nf=K.small?520:900,fl=inst((()=>{const g=new T.IcosahedronGeometry(.1,1),a=g.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,a.getY(i)*.75);return g})(),mat(0xffffff,.85),nf),lf=inst(K.ball(.13,7),mat(0x4f7a48,.9),nf);for(let i=0;i<nf;i++){const z=z0-.6-rnd(L-1.4),b=Math.abs(Math.sin(z*.9)),h=b*.34;fl.put(i,rnd(-.2,.2)*(1+b),1.62+rnd(0,h),z,rnd(.7,1.5));fl.setColorAt(i,fc[i%5]);lf.put(i,rnd(-.3,.3)*(1+b),1.58+rnd(0,h*.6),z+rnd(-.1,.1),1.2,.25,.5,rnd(-.5,.5),rnd(6))}
+const cn=30,cd=inst(K.cyl(.035,.04,.5,10),mat(0xfff3da,.6,0,{emissive:0xff9a40,emissiveIntensity:.25}),cn),cg=[];for(let i=0;i<cn;i++){const z=z0-1.4-i*1.48,x=(i%2?.17:-.17);cd.put(i,x,1.95,z);const f=K.glow(0xffb050,.42,S,x,2.27,z);f.i=i;cg.push(f)}
+/* fili di luci, sostenuti da pali */const np=9,bulbs=[],bz=[];for(let i=0;i<np;i++){const z=z0+1-i*5.6;for(const s of[-1,1]){mesh(K.cyl(.05,.07,5.4,8),mat(0x5a3a26,.8),S,s*4.4,2.7,z)}const a=[-4.4,5.3,z],b=[4.4,5.3,z-5.6];for(const[A,B]of[[a,b],[[4.4,5.3,z],[-4.4,5.3,z-5.6]]]){const q=[];for(let k=0;k<=16;k++){const u=k/16;q.push([lerp(A[0],B[0],u),A[1]-1.05*Math.sin(u*P),lerp(A[2],B[2],u)]);if(k%2)bulbs.push(q[k])}mesh(K.tube(q,.012,24),mat(0x1a1020,.9),S,0,0,0,0)}}
+const bm=new T.MeshBasicMaterial({color:0xffffff}),bi=inst(K.ball(.085,12),bm,bulbs.length,S,0),off=new T.Color(0x5a4450),onc=new T.Color(3.2,2.0,1.0),tc=new T.Color;bulbs.forEach((b,i)=>{bi.put(i,b[0],b[1]-.1,b[2]);bi.setColorAt(i,off)});const hl=bulbs.map(b=>K.glow(0xffa850,.9,S,b[0],b[1]-.1,b[2],0));const pls=[0,1,2,3].map(i=>K.pt(0xffb060,0,0,4.2,0,13,1.5));
+/* arco di fiori in fondo + luna */const arc=grp(S,0,0,z0-L-3);for(let i=0;i<220;i++){const u=i/219,q=P*u,x=Math.cos(q)*2.5,y=2.2+Math.sin(q)*2.5,m=mesh(i%3?new T.IcosahedronGeometry(rnd(.14,.32),1):K.ball(.26,8),i%3?mat(fc[i%5].getHex(),.9):mat(0x4f7a48,.9),arc,x+rnd(-.22,.22),(u<.02||u>.98?rnd(0,2.2):y)+rnd(-.22,.22),rnd(-.25,.25));if(!(i%3))m.scale.y=.4}for(const s of[-1,1])for(let i=0;i<34;i++)mesh(new T.IcosahedronGeometry(rnd(.12,.28),1),mat(i%3?fc[i%5].getHex():0x4f7a48,.9),arc,s*2.5+rnd(-.2,.2),rnd(0,2.3),rnd(-.25,.25));
+K.bake(arc);for(let i=0;i<26;i++){const s=i%2?1:-1,x=s*rnd(9,24),z=rnd(4,-60),h=rnd(4,9);const c=mesh(K.lathe([[.001,0],[.9,.4],[1,1.5],[.6,h*.7],[.001,h]],12),mat(0x1a1a2c,1),S,x,0,z,0)}
+/* petali e fuochi */const np2=160,pe=inst(new T.PlaneGeometry(.09,.13),mat(0xffd9d0,.9,0,{side:2}),np2,S,0),pd=Array.from({length:np2},()=>[rnd(-4,4),rnd(0,6),rnd(-7,2),rnd(6)]);
+const fw=[];for(let b=0;b<7;b++){const m=170,g=new T.BufferGeometry,p=new Float32Array(m*3),d=[];for(let i=0;i<m;i++){const th=Math.acos(rnd(-1,1)),ph=rnd(P*2),r=rnd(.75,1);d.push([Math.sin(th)*Math.cos(ph)*r,Math.cos(th)*r,Math.sin(th)*Math.sin(ph)*r])}g.setAttribute('position',new T.BufferAttribute(p,3));const q=new T.Points(g,new T.PointsMaterial({color:[0xffb35a,0xff6a7a,0xfff0c8,0x8ad0ff,0xff8af0][b%5],map:K.halo,size:.75,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));q.frustumCulled=false;q.d=d;q.o=[(b-3)*6.4+rnd(-2,2),rnd(15,23),z0-L-30];q.ph=b*.37;S.add(q);fw.push(q)}
+const lo=new T.Color,a0=new T.Color(0xf0708a),a1=new T.Color(0x3a2048),b0=new T.Color(0x3a2060),b1=new T.Color(0x0c0a20);
+K.run((t,dt,w)=>{const z=kf([[0,11],[.5,7],[1,-1],[2,-13],[3,-25],[4,z0-L+9]]),h=kf([[0,4.4],[.6,2.75],[3.3,2.75],[4,3.2]]),po=K.po,nt=seg(.4,3);lo.copy(a0).lerp(a1,nt);sky.u.a.value.copy(lo);sky.u.b.value.copy(b0).lerp(b1,nt);S.fog.color.copy(lo).multiplyScalar(.75);S.background.copy(S.fog.color);hm.intensity=lerp(.95,.3,nt);
+ C.position.set(kf([[0,2.6],[.6,1.1],[1.5,-.9],[2.5,1],[3.4,0],[4,0]])*(po?.6:1)+K.mx*.25,h+K.my*.12,z);C.lookAt(K.mx*.5,kf([[0,3.6],[.8,3.1],[3.3,3.1],[4,po?5.4:6]]),z-9);
+ const front=kf([[0,3],[.3,3],[1,-13],[2,-26],[3,-40],[3.6,-60]]);bulbs.forEach((b,i)=>{const o=K.cl((b[2]-front)*.8)*(1-.18*Math.max(0,Math.sin(w*2.3+i*1.7)));bi.setColorAt(i,tc.copy(off).lerp(onc,o));hl[i].material.opacity=o*.75});bi.instanceColor.needsUpdate=true;pls.forEach((l,i)=>{const lz=Math.round((z-3)/5.6)*5.6-i*5.6;l.position.z=lz;l.intensity=30*K.cl((lz-front)*.3)});cg.forEach(f=>{f.material.opacity=(.5+.5*nt)*(.8+.2*Math.sin(w*13+f.i*3)*Math.sin(w*7+f.i))});
+ pd.forEach((p,i)=>{const y=((p[1]-w*.45)%6+6)%6;pe.put(i,p[0]+Math.sin(w*.8+p[3])*.4,y+.3,z+p[2]-5.5,1,1,1,w*1.2+p[3],w+p[3],0)});pe.instanceMatrix.needsUpdate=true;
+ const e=seg(3.35,3.8);fw.forEach(q=>{const c=((w*.42+q.ph)%1.3),k=Math.min(1,c),r=6.4*(1-Math.pow(1-k,3)),a=q.geometry.attributes.position.array;q.d.forEach((d,i)=>{a[i*3]=q.o[0]+d[0]*r;a[i*3+1]=q.o[1]+d[1]*r-k*k*2.6;a[i*3+2]=q.o[2]+d[2]*r});q.geometry.attributes.position.needsUpdate=true;q.material.opacity=e*Math.max(0,1-k)*1;q.visible=e>.01})})}
+}
+</script></body></html>

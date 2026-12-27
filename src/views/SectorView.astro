@@ -6,6 +6,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { sectorGroups, sectors, sectorUrl, type Sector } from '../data/sectors';
 import { productById, productUrl } from '../data/products';
 import { projects } from '../data/projects';
+import { models } from '../data/models3d';
+import ModelCard from '../components/ModelCard.astro';
 import { postUrl, readingTime } from '../i18n/posts';
 import { routes, t, type Lang } from '../i18n/ui';
 interface Props { s: Sector; lang: Lang }
@@ -49,6 +51,7 @@ const prods = s.products.map((id) => productById(id)!).filter(Boolean);
 const work = (s.work ?? []).map((w) => projects.find((x) => x.slug === w)).filter((x) => !!x);
 const posts = (await getCollection('insights', (x) => x.data.lang === lang && !x.data.draft && (x.data.sectors ?? []).includes(s.id)))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const demos = models.filter((m) => m.sectors.includes(s.id));
 const others = sectors.filter((x) => x.group === s.group && x.id !== s.id);
 const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
 const title = lang === 'en' ? `SEO, AI and websites for ${n} | Remo Scano` : `SEO, AI e siti per ${n} | Remo Scano`;
@@ -121,6 +124,13 @@ const ld = [
       </div></section>
     )}
 
+    {demos.length > 0 && (
+      <section class="band"><div class="wrap">
+        <h2 class="h2 reveal demo-h">{lang === 'en' ? 'A 3D site for this field' : 'Un sito 3D per questo settore'}</h2>
+        {demos.map((m) => <ModelCard m={m} lang={lang} />)}
+      </div></section>
+    )}
+
     <section class="band warm"><div class="wrap">
       <h2 class="h2 reveal">{c.work}</h2>
       {work.length > 0
@@ -171,6 +181,7 @@ const ld = [
   .pd{font-size:15px;color:var(--ink2)}
   .warm{background:linear-gradient(var(--warm),var(--bg))}
   .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}
+  .demo-h{margin-bottom:clamp(28px,4vw,44px)}
   .nw{margin-top:16px}
   .nw a{color:var(--ink);text-decoration-color:var(--lilac);text-underline-offset:4px}
   .ctab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:32px;
