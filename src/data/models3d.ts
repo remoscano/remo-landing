@@ -19,6 +19,14 @@ export const models: Model3d[] = [
     },
   },
   {
+    slug: 'da-nives', name: 'Da Nives', sectors: ['restaurants'], color: '#f2c14a',
+    kind: { it: 'Trattoria', en: 'Trattoria' },
+    text: {
+      it: 'Dalla farina alla tavola, sempre visto dall’alto. Poi componi il conto dal menù, scegli il tavolo sulla piantina e prenoti.',
+      en: 'From flour to table, always seen from above. Then you build your bill from the menu, pick a table on the plan and book.',
+    },
+  },
+  {
     slug: 'quota-zero', name: 'Quota Zero', sectors: ['architects', 'real-estate'], color: '#5f7466',
     kind: { it: 'Studio di architettura', en: 'Architecture studio' },
     text: {
@@ -56,14 +64,6 @@ export const models: Model3d[] = [
     text: {
       it: 'Scorri e il furgone attraversa la città da solo. A ogni fermata carica un mobile e ti dà un’informazione: mezzi, prezzi, documenti, prenotazione.',
       en: 'Scroll and the van drives itself across town. At every stop it loads a piece of furniture and tells you something: vans, prices, documents, booking.',
-    },
-  },
-  {
-    slug: 'da-nives', name: 'Da Nives', sectors: ['restaurants'], color: '#f2ead8',
-    kind: { it: 'Trattoria', en: 'Trattoria' },
-    text: {
-      it: 'La pagina è una tovaglia vista dall’alto: si scorre e arrivano pane, primi, pesce e dolce.',
-      en: 'The page is a tablecloth seen from above: scroll and bread, pasta, fish and dessert arrive.',
     },
   },
   {

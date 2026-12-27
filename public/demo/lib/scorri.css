@@ -1,0 +1,6 @@
+/* Base comune dei modelli con film: posizioni e meccanica, mai colori o caratteri */
+#film{position:relative}#stage,.pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}.su{position:relative;margin-top:-100vh;margin-top:-100lvh}
+#q{position:absolute;z-index:0;isolation:isolate;overflow:hidden}#q video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rl{display:inline-flex;overflow:hidden;height:.86em}.rl i{overflow:hidden;display:block;font-style:normal;height:.86em;width:var(--cw,.6em);transition:width .5s}.rl i>span{display:block;text-align:center;transition:transform .8s cubic-bezier(.3,.9,.2,1)}.rl em{display:block;font-style:normal;height:1.2em;line-height:.86em}
+.w{position:absolute;--x:0px;--y:0px;--s:1;transform:translate(var(--x),var(--y)) scale(var(--s));transition:opacity .22s,visibility 0s .22s,transform .3s ease-in;will-change:transform}.w.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .16s,visibility 0s .16s,transform .8s .12s cubic-bezier(.2,.8,.2,1)}
+.ft{position:absolute;inset:0;margin:0;overflow:hidden;will-change:transform;visibility:hidden}.ft:first-child{visibility:visible}.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
